@@ -39,6 +39,16 @@ pnpm check:places
 
 By adding places you confirm you placed the pins yourself, not from Google, Apple or Yandex Maps, and that they are shared under the [ODbL](https://opendatacommons.org/licenses/odbl/).
 
+## Add other names for a place
+
+Many places go by a short form or nickname, such as Presec or UPSA. Add them to [`data/aliases.json`](data/aliases.json) under the place's id, which the API returns as `id`:
+
+```json
+"gh_pl_0123456789ab": { "name": "Presbyterian Boys' Senior High School", "aliases": ["PRESEC"] }
+```
+
+`name` only helps people reading the file. Once the change is merged, the next deploy adds the names. Taking one out of the file doesn't remove it from the database.
+
 ## Add a category
 
 Edit a YAML file in `packages/categories/categories/`.

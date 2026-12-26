@@ -1,3 +1,4 @@
+export * from './add-aliases';
 export * from './areas';
 export * from './client';
 export * from './ids';

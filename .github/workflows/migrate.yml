@@ -9,11 +9,13 @@ on:
   pull_request:
     paths:
       - packages/db/**
+      - data/aliases.json
       - .github/workflows/migrate.yml
   push:
     branches: [main]
     paths:
       - packages/db/**
+      - data/aliases.json
       - .github/workflows/migrate.yml
 
 permissions:
@@ -49,8 +51,9 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
 
-      # Applies every migration in order against the empty database.
-      - name: Apply migrations
+      # Applies every migration in order against the empty database, then reads
+      # data/aliases.json the way a deploy does, so a malformed file fails here.
+      - name: Apply migrations and aliases
         run: pnpm --filter @placesgh/db exec tsx src/migrate.ts
         env:
           DATABASE_URL: postgres://placesgh:placesgh@localhost:5432/placesgh

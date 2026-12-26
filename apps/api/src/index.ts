@@ -5,20 +5,23 @@ import { env } from './env';
 import { closeDb } from './lib/db';
 import { migrateOnStart } from './lib/migrate-on-start';
 import { redis } from './lib/redis';
+import { startOneTimeImports } from './lib/start-one-time-imports';
 import { startSweeping } from './modules/review/publish';
 
-const migrationsFolder = fileURLToPath(new URL('../../../packages/db/migrations', import.meta.url));
+const pathTo = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
-await migrateOnStart(migrationsFolder);
+await migrateOnStart(pathTo('../../../packages/db/migrations'));
 
 const server = serve({ fetch: createApp().fetch, port: env.PORT }, (info) => {
   console.log(`PlacesGH API on http://localhost:${info.port}  (docs: /docs)`);
 });
 
 const stopSweeping = startSweeping();
+const stopImports = startOneTimeImports(pathTo('../../../packages/ingest'));
 
 async function shutDown() {
   stopSweeping();
+  stopImports();
   await closeDb();
   await redis?.quit().catch(() => {});
   process.exit(0);

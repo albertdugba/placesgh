@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "ingest": "tsx --env-file=../../.env src/run.ts",
+    "pending": "tsx --env-file=../../.env src/one-time/run.ts",
     "typecheck": "tsc",
     "test": "vitest run",
     "verify:pharmacies": "tsx --env-file=../../.env src/verify/pharmacy-council.ts",

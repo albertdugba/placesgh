@@ -149,6 +149,16 @@ fetch ─▶ normalise ─▶ validate ─▶ match ─▶ upsert places + place
       ─▶ record ingest_run stats
 ```
 
+**Getting a change into every database.** Never edit the data by hand or upload a local database: write the change in git, and each database applies it once.
+
+| Change                        | Write                                                 | Runs                                    |
+| ----------------------------- | ----------------------------------------------------- | --------------------------------------- |
+| New or changed column         | A migration (`pnpm db:generate`)                      | On deploy, once                         |
+| Fix or fill in some values    | A migration (`pnpm db:generate --custom`)             | On deploy, once                         |
+| Import or refresh many places | An entry in `packages/ingest/src/one-time/imports.ts` | After a deploy, once, in the background |
+
+Preview an import with `pnpm --filter @placesgh/ingest dry-run <source>` first. Locally, `pnpm db:migrate` applies the migrations and `pnpm ingest:pending` runs the imports. `ingest_runs` records each one as `once:<id>`. A failed import runs again on the next start, so an import must be safe to repeat.
+
 **Matching** (`packages/ingest/src/match.ts`, tested in `match.test.ts`):
 
 1. By `(source, source_id)`: re-running an import updates its own records.

@@ -36,7 +36,7 @@ export const commonQuery = {
     .default(2000)
     .openapi({ description: 'Search radius in metres when `near` is set (max 50 km).' }),
   region: z.string().optional().openapi({ description: 'Region id or slug', example: 'greater-accra' }),
-  district: z.string().optional().openapi({ description: 'District id or slug', example: 'accra-metropolitan' }),
+  district: z.string().optional().openapi({ description: 'District id or slug, like `accra-metropolitan`.' }),
   locality: z
     .string()
     .regex(/^gh_lc_[0-9a-z]{12}$/)
@@ -53,8 +53,7 @@ export const commonQuery = {
     .regex(/^[A-Za-z][A-Za-z0-9]-?\d{3,5}-?\d{4}$/, 'expected a GhanaPostGPS address like GA-183-8164')
     .optional()
     .openapi({
-      description: 'GhanaPostGPS address, with or without dashes: the place recorded at it.',
-      example: 'GA-183-8164',
+      description: 'GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it.',
     }),
   min_confidence: z.coerce
     .number()

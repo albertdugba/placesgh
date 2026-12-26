@@ -34,13 +34,13 @@ export interface paths {
                     radius?: number;
                     /** @description Region id or slug */
                     region?: string;
-                    /** @description District id or slug */
+                    /** @description District id or slug, like `accra-metropolitan`. */
                     district?: string;
                     /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
-                    /** @description GhanaPostGPS address, with or without dashes: the place recorded at it. */
+                    /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
@@ -173,13 +173,13 @@ export interface paths {
                     radius?: number;
                     /** @description Region id or slug */
                     region?: string;
-                    /** @description District id or slug */
+                    /** @description District id or slug, like `accra-metropolitan`. */
                     district?: string;
                     /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
-                    /** @description GhanaPostGPS address, with or without dashes: the place recorded at it. */
+                    /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
@@ -305,13 +305,13 @@ export interface paths {
                     radius?: number;
                     /** @description Region id or slug */
                     region?: string;
-                    /** @description District id or slug */
+                    /** @description District id or slug, like `accra-metropolitan`. */
                     district?: string;
                     /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
-                    /** @description GhanaPostGPS address, with or without dashes: the place recorded at it. */
+                    /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
@@ -437,13 +437,13 @@ export interface paths {
                     radius?: number;
                     /** @description Region id or slug */
                     region?: string;
-                    /** @description District id or slug */
+                    /** @description District id or slug, like `accra-metropolitan`. */
                     district?: string;
                     /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
-                    /** @description GhanaPostGPS address, with or without dashes: the place recorded at it. */
+                    /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
@@ -581,13 +581,13 @@ export interface paths {
                     radius?: number;
                     /** @description Region id or slug */
                     region?: string;
-                    /** @description District id or slug */
+                    /** @description District id or slug, like `accra-metropolitan`. */
                     district?: string;
                     /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
-                    /** @description GhanaPostGPS address, with or without dashes: the place recorded at it. */
+                    /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
@@ -710,13 +710,13 @@ export interface paths {
                     radius?: number;
                     /** @description Region id or slug */
                     region?: string;
-                    /** @description District id or slug */
+                    /** @description District id or slug, like `accra-metropolitan`. */
                     district?: string;
                     /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
-                    /** @description GhanaPostGPS address, with or without dashes: the place recorded at it. */
+                    /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
@@ -791,13 +791,13 @@ export interface paths {
                     radius?: number;
                     /** @description Region id or slug */
                     region?: string;
-                    /** @description District id or slug */
+                    /** @description District id or slug, like `accra-metropolitan`. */
                     district?: string;
                     /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
-                    /** @description GhanaPostGPS address, with or without dashes: the place recorded at it. */
+                    /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
@@ -879,13 +879,13 @@ export interface paths {
                     radius?: number;
                     /** @description Region id or slug */
                     region?: string;
-                    /** @description District id or slug */
+                    /** @description District id or slug, like `accra-metropolitan`. */
                     district?: string;
                     /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
-                    /** @description GhanaPostGPS address, with or without dashes: the place recorded at it. */
+                    /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
@@ -1017,13 +1017,13 @@ export interface paths {
                     radius?: number;
                     /** @description Region id or slug */
                     region?: string;
-                    /** @description District id or slug */
+                    /** @description District id or slug, like `accra-metropolitan`. */
                     district?: string;
                     /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
-                    /** @description GhanaPostGPS address, with or without dashes: the place recorded at it. */
+                    /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
@@ -1145,13 +1145,13 @@ export interface paths {
                     radius?: number;
                     /** @description Region id or slug */
                     region?: string;
-                    /** @description District id or slug */
+                    /** @description District id or slug, like `accra-metropolitan`. */
                     district?: string;
                     /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
-                    /** @description GhanaPostGPS address, with or without dashes: the place recorded at it. */
+                    /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
@@ -1275,13 +1275,13 @@ export interface paths {
                     radius?: number;
                     /** @description Region id or slug */
                     region?: string;
-                    /** @description District id or slug */
+                    /** @description District id or slug, like `accra-metropolitan`. */
                     district?: string;
                     /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
-                    /** @description GhanaPostGPS address, with or without dashes: the place recorded at it. */
+                    /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
@@ -1407,13 +1407,13 @@ export interface paths {
                     radius?: number;
                     /** @description Region id or slug */
                     region?: string;
-                    /** @description District id or slug */
+                    /** @description District id or slug, like `accra-metropolitan`. */
                     district?: string;
                     /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
-                    /** @description GhanaPostGPS address, with or without dashes: the place recorded at it. */
+                    /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
@@ -1538,13 +1538,13 @@ export interface paths {
                     radius?: number;
                     /** @description Region id or slug */
                     region?: string;
-                    /** @description District id or slug */
+                    /** @description District id or slug, like `accra-metropolitan`. */
                     district?: string;
                     /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
-                    /** @description GhanaPostGPS address, with or without dashes: the place recorded at it. */
+                    /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
@@ -1671,13 +1671,13 @@ export interface paths {
                     radius?: number;
                     /** @description Region id or slug */
                     region?: string;
-                    /** @description District id or slug */
+                    /** @description District id or slug, like `accra-metropolitan`. */
                     district?: string;
                     /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
-                    /** @description GhanaPostGPS address, with or without dashes: the place recorded at it. */
+                    /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
@@ -1754,13 +1754,13 @@ export interface paths {
                     radius?: number;
                     /** @description Region id or slug */
                     region?: string;
-                    /** @description District id or slug */
+                    /** @description District id or slug, like `accra-metropolitan`. */
                     district?: string;
                     /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
-                    /** @description GhanaPostGPS address, with or without dashes: the place recorded at it. */
+                    /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
@@ -1886,13 +1886,13 @@ export interface paths {
                     radius?: number;
                     /** @description Region id or slug */
                     region?: string;
-                    /** @description District id or slug */
+                    /** @description District id or slug, like `accra-metropolitan`. */
                     district?: string;
                     /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
-                    /** @description GhanaPostGPS address, with or without dashes: the place recorded at it. */
+                    /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
@@ -2021,13 +2021,13 @@ export interface paths {
                     radius?: number;
                     /** @description Region id or slug */
                     region?: string;
-                    /** @description District id or slug */
+                    /** @description District id or slug, like `accra-metropolitan`. */
                     district?: string;
                     /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
-                    /** @description GhanaPostGPS address, with or without dashes: the place recorded at it. */
+                    /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
@@ -2154,13 +2154,13 @@ export interface paths {
                     radius?: number;
                     /** @description Region id or slug */
                     region?: string;
-                    /** @description District id or slug */
+                    /** @description District id or slug, like `accra-metropolitan`. */
                     district?: string;
                     /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
-                    /** @description GhanaPostGPS address, with or without dashes: the place recorded at it. */
+                    /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
@@ -2235,13 +2235,13 @@ export interface paths {
                     radius?: number;
                     /** @description Region id or slug */
                     region?: string;
-                    /** @description District id or slug */
+                    /** @description District id or slug, like `accra-metropolitan`. */
                     district?: string;
                     /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
-                    /** @description GhanaPostGPS address, with or without dashes: the place recorded at it. */
+                    /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
@@ -2316,13 +2316,13 @@ export interface paths {
                     radius?: number;
                     /** @description Region id or slug */
                     region?: string;
-                    /** @description District id or slug */
+                    /** @description District id or slug, like `accra-metropolitan`. */
                     district?: string;
                     /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
-                    /** @description GhanaPostGPS address, with or without dashes: the place recorded at it. */
+                    /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
@@ -2398,13 +2398,13 @@ export interface paths {
                     radius?: number;
                     /** @description Region id or slug */
                     region?: string;
-                    /** @description District id or slug */
+                    /** @description District id or slug, like `accra-metropolitan`. */
                     district?: string;
                     /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
-                    /** @description GhanaPostGPS address, with or without dashes: the place recorded at it. */
+                    /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
@@ -2484,13 +2484,13 @@ export interface paths {
                     radius?: number;
                     /** @description Region id or slug */
                     region?: string;
-                    /** @description District id or slug */
+                    /** @description District id or slug, like `accra-metropolitan`. */
                     district?: string;
                     /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
-                    /** @description GhanaPostGPS address, with or without dashes: the place recorded at it. */
+                    /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;

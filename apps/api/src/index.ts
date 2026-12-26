@@ -2,16 +2,14 @@ import { fileURLToPath } from 'node:url';
 import { serve } from '@hono/node-server';
 import { createApp } from './app';
 import { env } from './env';
-import { addAliasesOnStart } from './lib/add-aliases-on-start';
 import { closeDb } from './lib/db';
 import { migrateOnStart } from './lib/migrate-on-start';
 import { redis } from './lib/redis';
 import { startSweeping } from './modules/review/publish';
 
-const pathTo = (path: string) => fileURLToPath(new URL(path, import.meta.url));
+const migrationsFolder = fileURLToPath(new URL('../../../packages/db/migrations', import.meta.url));
 
-await migrateOnStart(pathTo('../../../packages/db/migrations'));
-await addAliasesOnStart(pathTo('../../../data/aliases.json'));
+await migrateOnStart(migrationsFolder);
 
 const server = serve({ fetch: createApp().fetch, port: env.PORT }, (info) => {
   console.log(`PlacesGH API on http://localhost:${info.port}  (docs: /docs)`);

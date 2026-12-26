@@ -78,6 +78,13 @@
       "when": 1798320221883,
       "tag": "0010_place_aliases",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1798320541246,
+      "tag": "0011_church_bodies",
+      "breakpoints": true
     }
   ]
 }

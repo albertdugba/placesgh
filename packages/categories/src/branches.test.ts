@@ -53,6 +53,26 @@ describe('searching for a church body', () => {
   });
 });
 
+describe('churches known by a short form', () => {
+  const bodies = {
+    'PCG Trinity Congregation': 'presbyterian',
+    'Seraphim EP Church, Ghana': 'evangelical_presbyterian',
+    'Strong Tower Chapel AG - Tamale': 'assemblies_of_god',
+    'Agape A/G Church': 'assemblies_of_god',
+    'CACI North Legon': 'christ_apostolic',
+  };
+  for (const [name, body] of Object.entries(bodies)) test(name, () => assert.equal(denominationFromName(name), body));
+
+  test('not a different body with the same letters', () => {
+    assert.equal(denominationFromName('Christ Alone Chapel International - CACI'), null);
+    assert.equal(denominationFromName('Agape House'), null);
+  });
+  test('searching by short form and place', () => {
+    assert.deepEqual(denominationSearch('pcg osu'), { denominations: ['presbyterian'], rest: 'osu' });
+    assert.deepEqual(denominationSearch('A/G Tamale'), { denominations: ['assemblies_of_god'], rest: 'tamale' });
+  });
+});
+
 describe('Church of Pentecost names', () => {
   const cop = [
     'COP Millenium City Assembly',

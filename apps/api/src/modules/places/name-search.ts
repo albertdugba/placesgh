@@ -53,7 +53,7 @@ const nameSimilarity = (query: string) =>
           THEN GREATEST(similarity(${places.name}, ${query}), (SELECT max(similarity(a, ${query})) FROM unnest(${places.altNames}) a))
           ELSE similarity(${places.name}, ${query}) END)::float8`;
 
-const areaFirst = (areaHit: SQL, similarity: SQL) => sql<number>`(CASE WHEN ${areaHit} THEN 2 ELSE 0 END + ${similarity})`;
+const matchFirst = (match: SQL, similarity: SQL) => sql<number>`(CASE WHEN ${match} THEN 2 ELSE 0 END + ${similarity})`;
 
 export function nameSearch(query: string): NameSearch {
   const school = spellOutSchool(query);
@@ -72,12 +72,12 @@ export function nameSearch(query: string): NameSearch {
 
   const inBody = inChurchBody(church.denominations);
 
-  if (!church.rest) return { condition: or(nameMatches(query), inBody)!, rank: similarity };
+  if (!church.rest) return { condition: or(nameMatches(query), inBody)!, rank: matchFirst(inBody, similarity) };
 
   // The fuzzy match is too loose here ("icgc osu" resembles every "ICGC"), so
   // only the exact phrase in the name counts besides the area.
   const areaHit = areaMatches(church.rest);
   const condition = or(sql`${places.name} ILIKE ${containsPattern(query)}`, and(inBody, areaHit))!;
 
-  return { condition, rank: areaFirst(areaHit, similarity) };
+  return { condition, rank: matchFirst(areaHit, similarity) };
 }

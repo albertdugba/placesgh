@@ -14,12 +14,12 @@ const WRITES_PER_MINUTE = env.RATE_LIMIT_WRITES_PER_MINUTE;
 const PER_MINUTE: Record<Tier | 'keyless', number> = {
   keyless: env.RATE_LIMIT_PER_MINUTE,
   demo: 30,
-  free: 120,
+  free: env.RATE_LIMIT_FREE_PER_MINUTE,
 };
 const PER_DAY: Record<Tier | 'keyless', number> = {
   keyless: env.RATE_LIMIT_PER_DAY,
   demo: 5_000,
-  free: 20_000,
+  free: env.RATE_LIMIT_FREE_PER_DAY,
 };
 
 function makeLimiter(name: string, points: number, duration: number) {

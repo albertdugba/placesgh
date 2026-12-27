@@ -187,7 +187,7 @@ path.
 | ------- | ---------- | ----- | ------------------------------------ |
 | keyless | 60         | —     | per IP; blocked once key-required    |
 | `demo`  | 30         | 5k    | origin-locked; the website's own key |
-| `free`  | 120        | 20k   | every signed-in key                  |
+| `free`  | 300        | 50k   | every signed-in key                  |
 | writes  | 10 / min   | —     | suggestions, reports                 |
 
 Standard headers already emitted (`RateLimit-*`, `Retry-After`) — keep them.

@@ -6,6 +6,8 @@ export const API_HOST = import.meta.env.PUBLIC_API_HOST ?? 'https://api.placesgh
 
 export const DOCS_URL = import.meta.env.PUBLIC_DOCS_URL ?? 'https://docs.placesgh.dev';
 
+export const GA_MEASUREMENT_ID = import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? 'G-T0WE927HE4';
+
 export const GITHUB_URL = 'https://github.com/albertdugba/placesgh';
 
 export const KEYS_URL = '/keys';

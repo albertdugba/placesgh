@@ -1,0 +1,268 @@
+[
+  {
+    "id": "Q4055198",
+    "name": "Aburi Botanical Gardens",
+    "category": "tourism.attraction",
+    "lat": 5.866667,
+    "lng": -0.183333,
+    "image": "Aburi Palms Ghana.jpg"
+  },
+  {
+    "id": "Q115696016",
+    "name": "Asomdwee Park",
+    "category": "tourism.attraction",
+    "lat": 5.547621,
+    "lng": -0.187268,
+    "image": "Atta Mills Mausoleum, Korle-Klottey (IMG 20230201 133041 1).jpg"
+  },
+  { "id": "Q24697068", "name": "Atangwen Falls", "category": "tourism.attraction", "lat": 5.7, "lng": -2.55 },
+  {
+    "id": "Q106956881",
+    "name": "Densu Delta Protected Area",
+    "category": "tourism.attraction",
+    "lat": 5.52473,
+    "lng": -0.28084,
+    "image": "Canoe man.jpg"
+  },
+  { "id": "Q98409552", "name": "Kparia Waterfalls", "category": "tourism.attraction", "lat": 9.999999, "lng": -1.419891 },
+  { "id": "Q19605578", "name": "Kyenku water falls", "category": "tourism.attraction", "lat": 5.877529, "lng": -0.115677 },
+  {
+    "id": "Q106960857",
+    "name": "Legon Botanical Gardens",
+    "category": "tourism.attraction",
+    "lat": 5.66,
+    "lng": -0.1875,
+    "website": "https://www.legonbotanicalgardens.com/",
+    "image": "Botanical Garden in Legon.jpg"
+  },
+  {
+    "id": "Q64657899",
+    "name": "Obosomase Waterfalls",
+    "category": "tourism.attraction",
+    "lat": 5.86433,
+    "lng": -0.160332,
+    "image": "Obosomase Waterfalls 05.jpg"
+  },
+  { "id": "Q98409379", "name": "Polzen Waterfalls", "category": "tourism.attraction", "lat": 9.5, "lng": -2.0 },
+  {
+    "id": "Q20089013",
+    "name": "Tsenku Waterfall",
+    "category": "tourism.attraction",
+    "lat": 5.877796,
+    "lng": -0.115731,
+    "image": "Tsenku Falls 2.jpg"
+  },
+  {
+    "id": "Q51881406",
+    "name": "Bojo Beach",
+    "category": "tourism.beach",
+    "lat": 5.50667,
+    "lng": -0.32972,
+    "image": "Beautiful Clouds.jpg"
+  },
+  { "id": "Q124746377", "name": "Coco Beach", "category": "tourism.beach", "lat": 5.585442, "lng": -0.088148 },
+  {
+    "id": "Q121698287",
+    "name": "Ambariya Mosque",
+    "category": "tourism.heritage",
+    "lat": 9.414437,
+    "lng": -0.841635,
+    "image": "Afa Jarjaa Tafsir Session at Anbariya Mosque, Tamale.jpg"
+  },
+  {
+    "id": "Q116025235",
+    "name": "Fort Beekestein",
+    "category": "tourism.heritage",
+    "lat": 5.085386,
+    "lng": -1.355031,
+    "image": "Plattegrond en standteekening van het fort Coenraadsburg op den berg St. Jago (1830).jpg"
+  },
+  {
+    "id": "Q104534098",
+    "name": "Fort Carolusburg",
+    "category": "tourism.heritage",
+    "lat": 5.10356,
+    "lng": -1.24115,
+    "image": "Southeast Battery of Cape Coast Castle (22193546492).jpg"
+  },
+  {
+    "id": "Q1438862",
+    "name": "Fort De Veer",
+    "category": "tourism.heritage",
+    "lat": 5.080785,
+    "lng": -1.35607,
+    "image": "Plattegrond en standteekening van het fort Coenraadsburg op den berg St. Jago (1830).jpg"
+  },
+  {
+    "id": "Q28969684",
+    "name": "Fort Elize Carthago",
+    "category": "tourism.heritage",
+    "lat": 4.895,
+    "lng": -2.268,
+    "image": "AMH-7678-NA Floor plan of Ankobra Fort..jpg"
+  },
+  {
+    "id": "Q11970014",
+    "name": "Fort Fredensborg",
+    "category": "tourism.heritage",
+    "lat": 5.744639,
+    "lng": 0.183333,
+    "image": "The National Archives UK - CO 1069-34-28-2-001.jpg"
+  },
+  {
+    "id": "Q42606867",
+    "name": "Fort Fredericksburg",
+    "category": "tourism.heritage",
+    "lat": 4.866667,
+    "lng": -1.783333,
+    "image": "Looking into the Gulf of Guinea from Elmina Castle.JPG"
+  },
+  {
+    "id": "Q896065",
+    "name": "Fort Gross Fredericksburg",
+    "category": "tourism.heritage",
+    "lat": 4.791111,
+    "lng": -2.133889,
+    "image": "Groß Friedrichsburg.JPG"
+  },
+  {
+    "id": "Q1438574",
+    "name": "Fort Java",
+    "category": "tourism.heritage",
+    "lat": 5.0881,
+    "lng": -1.35,
+    "image": "Elmina Castle Museum (4 of 22).jpg"
+  },
+  {
+    "id": "Q1438586",
+    "name": "Fort Kongenstein",
+    "category": "tourism.heritage",
+    "lat": 5.783333,
+    "lng": 0.633333,
+    "image": "Kongensteen 300dpi.jpg"
+  },
+  {
+    "id": "Q16267969",
+    "name": "Fort McCarthy",
+    "category": "tourism.heritage",
+    "lat": 5.1,
+    "lng": -1.25,
+    "image": "Fort McCarthy.jpg"
+  },
+  {
+    "id": "Q1427246",
+    "name": "Fort Metal Cross",
+    "category": "tourism.heritage",
+    "lat": 4.79342,
+    "lng": -1.94504,
+    "image": "Fort Metal Cross.jpg"
+  },
+  {
+    "id": "Q504406",
+    "name": "Fort Nassau",
+    "category": "tourism.heritage",
+    "lat": 5.133333,
+    "lng": -1.2,
+    "image": "FortNassauMouri.JPG"
+  },
+  {
+    "id": "Q910356",
+    "name": "Fort Ruychaver",
+    "category": "tourism.heritage",
+    "lat": 5.03333,
+    "lng": -2.2,
+    "image": "Fort Ruijghaver 010.svg"
+  },
+  {
+    "id": "Q1998460",
+    "name": "Fort Saint Anthony",
+    "category": "tourism.heritage",
+    "lat": 4.868,
+    "lng": -2.2444,
+    "image": "Fort Saint Anthony in Axim, Western Region, Ghana.jpg"
+  },
+  {
+    "id": "Q1318387",
+    "name": "Fort São Sebastião de Xama",
+    "category": "tourism.heritage",
+    "lat": 5.010825,
+    "lng": -1.629199,
+    "image": "Fort St. Sebastian (Shama, Ghana 2013).jpg"
+  },
+  {
+    "id": "Q2139666",
+    "name": "Fort Vredenburgh",
+    "category": "tourism.heritage",
+    "lat": 5.05214,
+    "lng": -1.48391,
+    "image": "Fort Vredenburg 05.jpg"
+  },
+  {
+    "id": "Q5472362",
+    "name": "Fort Witsen",
+    "category": "tourism.heritage",
+    "lat": 4.916688,
+    "lng": -1.749916,
+    "image": "Fort Witsen.jpg"
+  },
+  { "id": "Q65920434", "name": "Tenzug - Tallensi settlements", "category": "tourism.heritage", "lat": 10.6667, "lng": -0.8167 },
+  {
+    "id": "Q42606754",
+    "name": "The Little Fort",
+    "category": "tourism.heritage",
+    "lat": 5.186564,
+    "lng": -1.108924,
+    "image": "The Little Fort 04.jpg"
+  },
+  {
+    "id": "Q2424003",
+    "name": "Ussher Fort",
+    "category": "tourism.heritage",
+    "lat": 5.5385,
+    "lng": -0.2082,
+    "image": "Ussher Fort 2.jpg"
+  },
+  { "id": "Q98410156", "name": "Wuriyanga Mosque", "category": "tourism.heritage", "lat": 10.892365, "lng": -0.068174 },
+  { "id": "Q104762344", "name": "Bisa Abrewa Museum", "category": "tourism.museum", "lat": 4.921638, "lng": -1.744005 },
+  {
+    "id": "Q2585962",
+    "name": "Yaa Asantewaa Museum",
+    "category": "tourism.museum",
+    "lat": 6.71366,
+    "lng": -1.46705,
+    "image": "Yaa Asantewaa Museum (4).jpg"
+  },
+  {
+    "id": "Q4765996",
+    "name": "Ankasa Conservation Area",
+    "category": "tourism.park",
+    "lat": 5.283333,
+    "lng": -2.65,
+    "image": "Ankasa Conservation 1.jpg"
+  },
+  {
+    "id": "Q4808886",
+    "name": "Assin-Attandanso Game Production Reserve",
+    "category": "tourism.park",
+    "lat": 5.333333,
+    "lng": -1.5,
+    "image": "KAKUM NATIONAL PARK 1.jpg"
+  },
+  {
+    "id": "Q855195",
+    "name": "Bia National Park",
+    "category": "tourism.park",
+    "lat": 6.083333,
+    "lng": -3.1,
+    "image": "Bia National Park.jpg"
+  },
+  { "id": "Q24698097", "name": "Gbele Game Reserve", "category": "tourism.park", "lat": 10.58232, "lng": -2.2879 },
+  {
+    "id": "Q65040405",
+    "name": "Muni-Pomadze Ramsar Site",
+    "category": "tourism.park",
+    "lat": 5.344444,
+    "lng": -0.650278,
+    "image": "Muni-Pomadze Ramsar Site.jpg"
+  }
+]

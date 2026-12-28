@@ -11,6 +11,7 @@ import osmPublic from './osm-public';
 import osmWorkspaces from './osm-workspaces';
 import osmWorship from './osm-worship';
 import overturePlaces, { overtureWorship } from './overture-places';
+import wikidataAttractions from './wikidata-attractions';
 
 export const sources: Source[] = [
   osmFinance,
@@ -25,5 +26,6 @@ export const sources: Source[] = [
   overturePlaces,
   overtureWorship,
   mohHealthFacilities,
+  wikidataAttractions,
   community,
 ];

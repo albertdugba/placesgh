@@ -4,4 +4,4 @@
  */
 export type OneTimeImport = { id: string; task: string };
 
-export const ONE_TIME_IMPORTS: OneTimeImport[] = [];
+export const ONE_TIME_IMPORTS: OneTimeImport[] = [{ id: 'wikidata-attractions-2026-12', task: 'wikidata-attractions' }];

@@ -1,12 +1,17 @@
 import assert from 'node:assert/strict';
 import { getCategory } from '@placesgh/categories';
 import { test } from 'vitest';
+import type { SourceRecord } from '../define-source';
 import wikidataAttractions from './wikidata-attractions';
 
-const records = async () => {
+const records = async (): Promise<SourceRecord[]> => {
   const result = await wikidataAttractions.fetch();
+  if (Array.isArray(result)) return result;
 
-  return Array.isArray(result) ? result : Array.fromAsync(result);
+  const collected: SourceRecord[] = [];
+  for await (const record of result) collected.push(record);
+
+  return collected;
 };
 
 test('every record has a known category and sits inside Ghana', async () => {

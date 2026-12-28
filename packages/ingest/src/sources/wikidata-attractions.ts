@@ -26,9 +26,10 @@ type Entry = z.infer<typeof entrySchema>;
 const wikidataUrl = (id: string) => `https://www.wikidata.org/wiki/${id}`;
 
 function attributesOf(entry: Entry): Record<string, unknown> {
-  const attributes: Record<string, unknown> = {};
+  const attributes: Record<string, unknown> = { wikidata: entry.id };
 
   if (entry.website) attributes.website = entry.website;
+  if (entry.image) attributes.wikimedia_commons = entry.image;
 
   return attributes;
 }

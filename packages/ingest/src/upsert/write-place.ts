@@ -1,6 +1,7 @@
 import { newPlaceId, placeSources, places } from '@placesgh/db';
 import { and, eq } from 'drizzle-orm';
 import type { Source, SourceRecord } from '../define-source';
+import { importAddress } from './address';
 import { withAltNames } from './alt-names';
 import type { Tx } from './tx';
 
@@ -33,9 +34,9 @@ export async function addPlace(tx: Tx, source: Source, record: SourceRecord) {
     category: record.category,
     location: record.location,
     attributes: record.attributes ?? {},
-    digitalAddress: record.digitalAddress ?? null,
     confidence: source.baseConfidence,
   });
 
+  await importAddress(tx, { source, record, placeId: id });
   await linkSource(tx, source, record, id);
 }

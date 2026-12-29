@@ -42,6 +42,8 @@ export interface paths {
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
+                    /** @description Exact postal area, e.g. GA183 or GA-183. Leading zeros matter. */
+                    postcode?: string;
                     /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
@@ -192,6 +194,8 @@ export interface paths {
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
+                    /** @description Exact postal area, e.g. GA183 or GA-183. Leading zeros matter. */
+                    postcode?: string;
                     /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
@@ -338,6 +342,8 @@ export interface paths {
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
+                    /** @description Exact postal area, e.g. GA183 or GA-183. Leading zeros matter. */
+                    postcode?: string;
                     /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
@@ -479,6 +485,8 @@ export interface paths {
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
+                    /** @description Exact postal area, e.g. GA183 or GA-183. Leading zeros matter. */
+                    postcode?: string;
                     /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
@@ -615,6 +623,8 @@ export interface paths {
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
+                    /** @description Exact postal area, e.g. GA183 or GA-183. Leading zeros matter. */
+                    postcode?: string;
                     /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
@@ -761,6 +771,8 @@ export interface paths {
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
+                    /** @description Exact postal area, e.g. GA183 or GA-183. Leading zeros matter. */
+                    postcode?: string;
                     /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
@@ -904,6 +916,8 @@ export interface paths {
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
+                    /** @description Exact postal area, e.g. GA183 or GA-183. Leading zeros matter. */
+                    postcode?: string;
                     /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
@@ -1044,6 +1058,8 @@ export interface paths {
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
+                    /** @description Exact postal area, e.g. GA183 or GA-183. Leading zeros matter. */
+                    postcode?: string;
                     /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
@@ -1189,6 +1205,8 @@ export interface paths {
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
+                    /** @description Exact postal area, e.g. GA183 or GA-183. Leading zeros matter. */
+                    postcode?: string;
                     /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
@@ -1332,6 +1350,8 @@ export interface paths {
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
+                    /** @description Exact postal area, e.g. GA183 or GA-183. Leading zeros matter. */
+                    postcode?: string;
                     /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
@@ -1464,6 +1484,8 @@ export interface paths {
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
+                    /** @description Exact postal area, e.g. GA183 or GA-183. Leading zeros matter. */
+                    postcode?: string;
                     /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
@@ -1598,6 +1620,8 @@ export interface paths {
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
+                    /** @description Exact postal area, e.g. GA183 or GA-183. Leading zeros matter. */
+                    postcode?: string;
                     /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
@@ -1736,6 +1760,8 @@ export interface paths {
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
+                    /** @description Exact postal area, e.g. GA183 or GA-183. Leading zeros matter. */
+                    postcode?: string;
                     /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
@@ -1871,6 +1897,8 @@ export interface paths {
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
+                    /** @description Exact postal area, e.g. GA183 or GA-183. Leading zeros matter. */
+                    postcode?: string;
                     /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
@@ -2014,6 +2042,8 @@ export interface paths {
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
+                    /** @description Exact postal area, e.g. GA183 or GA-183. Leading zeros matter. */
+                    postcode?: string;
                     /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
@@ -2163,6 +2193,8 @@ export interface paths {
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
+                    /** @description Exact postal area, e.g. GA183 or GA-183. Leading zeros matter. */
+                    postcode?: string;
                     /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
@@ -2304,6 +2336,8 @@ export interface paths {
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
+                    /** @description Exact postal area, e.g. GA183 or GA-183. Leading zeros matter. */
+                    postcode?: string;
                     /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
@@ -2449,6 +2483,8 @@ export interface paths {
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
+                    /** @description Exact postal area, e.g. GA183 or GA-183. Leading zeros matter. */
+                    postcode?: string;
                     /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
@@ -2586,6 +2622,8 @@ export interface paths {
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
+                    /** @description Exact postal area, e.g. GA183 or GA-183. Leading zeros matter. */
+                    postcode?: string;
                     /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
@@ -2730,6 +2768,8 @@ export interface paths {
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
+                    /** @description Exact postal area, e.g. GA183 or GA-183. Leading zeros matter. */
+                    postcode?: string;
                     /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
@@ -2867,6 +2907,8 @@ export interface paths {
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
+                    /** @description Exact postal area, e.g. GA183 or GA-183. Leading zeros matter. */
+                    postcode?: string;
                     /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
@@ -3011,6 +3053,8 @@ export interface paths {
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
+                    /** @description Exact postal area, e.g. GA183 or GA-183. Leading zeros matter. */
+                    postcode?: string;
                     /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
@@ -3140,6 +3184,8 @@ export interface paths {
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
+                    /** @description Exact postal area, e.g. GA183 or GA-183. Leading zeros matter. */
+                    postcode?: string;
                     /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
@@ -3280,6 +3326,8 @@ export interface paths {
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
+                    /** @description Exact postal area, e.g. GA183 or GA-183. Leading zeros matter. */
+                    postcode?: string;
                     /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
@@ -3427,6 +3475,8 @@ export interface paths {
                     locality?: string;
                     /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
                     neighbourhood?: string;
+                    /** @description Exact postal area, e.g. GA183 or GA-183. Leading zeros matter. */
+                    postcode?: string;
                     /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
@@ -4400,6 +4450,7 @@ export interface components {
          *       },
          *       "address": "Korle Dudor, Accra, Greater Accra",
          *       "digital_address": null,
+         *       "postcode": null,
          *       "plus_code": "6CQXGQWM+JR",
          *       "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.546559,-0.2154766",
          *       "attributes": {
@@ -4432,8 +4483,10 @@ export interface components {
             area: components["schemas"]["PlaceArea"];
             /** @description A line to show people: street where mapped, then neighbourhood, town or district, and region. Made from the nearest named areas, so it is a guide, not an official postal address. */
             address: string | null;
-            /** @description GhanaPostGPS address (GA-183-8164), where OpenStreetMap mappers or contributors recorded it. Null otherwise: GhanaPostGPS has no open dataset, so we can’t look one up for every place. */
+            /** @description GhanaPostGPS digital address. The mapped pin may differ from the entrance. */
             digital_address: string | null;
+            /** @description Postcode derived from the digital address or an unambiguous OSM postcode, e.g. GA183. Null if unavailable. */
+            postcode: string | null;
             /** @description Open Location Code for the pin, accurate to about 14 m. Works in Google Maps search, offline and without a licence. */
             plus_code: string;
             /** @description Opens directions to the pin in Google Maps. */
@@ -4541,6 +4594,7 @@ export interface components {
          *       },
          *       "address": "Korle Dudor, Accra, Greater Accra",
          *       "digital_address": null,
+         *       "postcode": null,
          *       "plus_code": "6CQXGQWM+JR",
          *       "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.546559,-0.2154766",
          *       "attributes": {

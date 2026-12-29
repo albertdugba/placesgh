@@ -29,3 +29,10 @@ test('a place detail uses the same coordinate-publication rule', () => {
   assert.match(query.sql, /IS NOT TRUE/);
   assert.deepEqual(query.params, []);
 });
+
+test('matches an exact postcode including leading zeros and keeps full address filters', () => {
+  const q = dialect.sqlToQuery(and(...filterConditions({ postcode: 'AKW004', digitalAddress: 'AKW-004-1234' }))!);
+  assert.ok(q.params.includes('AKW004'));
+  assert.ok(q.params.includes('AKW-004-1234'));
+  assert.doesNotMatch(q.sql, /LIKE/);
+});

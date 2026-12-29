@@ -1,6 +1,8 @@
 import { z } from '@hono/zod-openapi';
 import { categories } from '@placesgh/categories';
+import { DIGITAL_ADDRESS } from '../../lib/digital-address';
 import { DistrictRef, LocalityRef, RegionRef } from '../areas/schemas';
+import { postcodePattern } from './postcode';
 
 // 'education.school.shs' → ['education', 'education.school', 'education.school.shs']
 const prefixesOf = (id: string) => id.split('.').map((_, index, parts) => parts.slice(0, index + 1).join('.'));
@@ -47,14 +49,15 @@ export const commonQuery = {
     .regex(/^gh_lc_[0-9a-z]{12}$/)
     .optional()
     .openapi({ description: 'Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`.' }),
-  digital_address: z
+  postcode: z
     .string()
     .trim()
-    .regex(/^[A-Za-z][A-Za-z0-9]-?\d{3,5}-?\d{4}$/, 'expected a GhanaPostGPS address like GA-183-8164')
+    .regex(postcodePattern, 'expected a postcode like GA183 or AKW484')
     .optional()
-    .openapi({
-      description: 'GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it.',
-    }),
+    .openapi({ description: 'Exact postal area, e.g. GA183 or GA-183. Leading zeros matter.' }),
+  digital_address: z.string().trim().regex(DIGITAL_ADDRESS, 'expected a GhanaPostGPS address like GA-183-8164').optional().openapi({
+    description: 'GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it.',
+  }),
   min_confidence: z.coerce
     .number()
     .min(0)
@@ -97,6 +100,7 @@ const examplePlace = {
   },
   address: 'Korle Dudor, Accra, Greater Accra',
   digital_address: null,
+  postcode: null,
   plus_code: '6CQXGQWM+JR',
   directions_url: 'https://www.google.com/maps/dir/?api=1&destination=5.546559,-0.2154766',
   attributes: { brand: 'Fidelity Bank', operator: 'Fidelity Bank' },
@@ -138,8 +142,10 @@ export const PlaceSchema = z
         'A line to show people: street where mapped, then neighbourhood, town or district, and region. Made from the nearest named areas, so it is a guide, not an official postal address.',
     }),
     digital_address: z.string().nullable().openapi({
-      description:
-        'GhanaPostGPS address (GA-183-8164), where OpenStreetMap mappers or contributors recorded it. Null otherwise: GhanaPostGPS has no open dataset, so we can’t look one up for every place.',
+      description: 'GhanaPostGPS digital address. The mapped pin may differ from the entrance.',
+    }),
+    postcode: z.string().nullable().openapi({
+      description: 'Postcode derived from the digital address or an unambiguous OSM postcode, e.g. GA183. Null if unavailable.',
     }),
     plus_code: z.string().openapi({
       description:

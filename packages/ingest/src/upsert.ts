@@ -5,6 +5,7 @@ import { type Db, placeSources, places } from '@placesgh/db';
 import { and, eq } from 'drizzle-orm';
 import type { Source, SourceRecord } from './define-source';
 import { categoryGroup, decideMatch } from './match';
+import { importAddress } from './upsert/address';
 import { findCandidates } from './upsert/find-candidates';
 import { mergeInto } from './upsert/merge-into';
 import type { Tx } from './upsert/tx';
@@ -68,7 +69,9 @@ async function updateOwn(tx: Tx, source: Source, record: SourceRecord, existing:
   const shared = await isShared(tx, existing.placeId);
   const reopened = existing.status === 'possibly_closed' && !existing.lockedFields.includes('status');
 
-  if (isUnchanged(existing, record, shared) && !reopened) return 'unchanged';
+  const decision = await importAddress(tx, { source, record, placeId: existing.placeId });
+  if (isUnchanged(existing, record, shared) && !reopened)
+    return decision && ['fill', 'replace', 'metadata'].includes(decision.action) ? 'updated' : 'unchanged';
 
   await updatePlace(tx, existing, record, shared);
   await refreshSource(tx, source, record);

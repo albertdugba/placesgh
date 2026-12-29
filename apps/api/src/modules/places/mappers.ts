@@ -46,6 +46,7 @@ export function toPlace(row: PlaceRow) {
     area: toArea(row),
     address: toAddress(row),
     digital_address: row.digitalAddress,
+    postcode: row.postcode,
     plus_code: plusCode(row.lat, row.lng),
     directions_url: directionsUrl(row),
     attributes: row.attributes,

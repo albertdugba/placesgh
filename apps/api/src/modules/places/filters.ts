@@ -1,6 +1,7 @@
 import { places } from '@placesgh/db';
 import { eq, gte, inArray, like, or, type SQL, sql } from 'drizzle-orm';
 import { containsPattern, escapeLike } from '../../lib/like';
+import { matchesPostcode } from './postcode';
 
 export type PlaceFilters = {
   category?: string;
@@ -13,6 +14,7 @@ export type PlaceFilters = {
   minConfidence?: number;
   denominations?: readonly string[];
   brand?: string;
+  postcode?: string;
   digitalAddress?: string;
   attributeIn?: Record<string, readonly string[]>;
   hasImage?: boolean;
@@ -86,6 +88,7 @@ function attributeConditions(filters: PlaceFilters): SQL[] {
     conditions.push(inArray(sql`${places.attributes}->>'denomination'`, [...filters.denominations]));
   }
 
+  if (filters.postcode) conditions.push(matchesPostcode(filters.postcode));
   if (filters.digitalAddress) conditions.push(eq(places.digitalAddress, filters.digitalAddress));
 
   for (const [key, values] of Object.entries(filters.attributeIn ?? {})) {

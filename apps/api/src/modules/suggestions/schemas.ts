@@ -1,5 +1,6 @@
 import { z } from '@hono/zod-openapi';
 import { getCategory } from '@placesgh/categories';
+import { DIGITAL_ADDRESS } from '../../lib/digital-address';
 
 const latitude = z.number().min(4.5).max(11.3);
 const longitude = z.number().min(-3.4).max(1.3);
@@ -12,11 +13,7 @@ export const SuggestionBody = z
       .refine((id) => !!getCategory(id), 'unknown category; see GET /v1/categories')
       .openapi({ example: 'health.pharmacy' }),
     location: z.object({ lat: latitude, lng: longitude }),
-    digital_address: z
-      .string()
-      .trim()
-      .regex(/^[A-Za-z][A-Za-z0-9]-?\d{3,5}-?\d{4}$/, 'expected a GhanaPostGPS address like GA-183-8164')
-      .optional(),
+    digital_address: z.string().trim().regex(DIGITAL_ADDRESS, 'expected a GhanaPostGPS address like GA-183-8164').optional(),
     basis: z.enum(['works_there', 'visited', 'local_knowledge']).openapi({
       description: 'How you know it is there. Copying from Google, Yandex or Apple Maps is not allowed: their terms forbid it.',
     }),

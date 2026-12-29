@@ -1,6 +1,7 @@
 import { sql } from 'drizzle-orm';
 import {
   type AnyPgColumn,
+  boolean,
   date,
   index,
   integer,
@@ -118,6 +119,9 @@ export const places = pgTable(
     localityId: text('locality_id').references(() => localities.id),
     neighbourhoodId: text('neighbourhood_id').references(() => localities.id),
     digitalAddress: text('digital_address'),
+    digitalAddressConfidence: integer('digital_address_confidence').notNull().default(0),
+    digitalAddressVerifiedAt: timestamp('digital_address_verified_at', { withTimezone: true }),
+    digitalAddressLocked: boolean('digital_address_locked').notNull().default(false),
     attributes: jsonb('attributes').$type<Record<string, unknown>>().notNull().default({}),
     image: jsonb('image').$type<PlaceImage>(),
     status: placeStatus('status').notNull().default('active'),
@@ -237,3 +241,37 @@ export type Locality = typeof localities.$inferSelect;
 export type PlaceSource = typeof placeSources.$inferSelect;
 export type PlaceSuggestion = typeof placeSuggestions.$inferSelect;
 export type PlaceReport = typeof placeReports.$inferSelect;
+
+export const placeAddressHistory = pgTable(
+  'place_address_history',
+  {
+    id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
+    placeId: text('place_id').notNull(),
+    previousAddress: text('previous_address'),
+    newAddress: text('new_address'),
+    previousSource: text('previous_source').notNull(),
+    previousConfidence: integer('previous_confidence').notNull(),
+    previousVerifiedAt: timestamp('previous_verified_at', { withTimezone: true }),
+    source: text('source').notNull(),
+    confidence: integer('confidence').notNull(),
+    verifiedAt: timestamp('verified_at', { withTimezone: true }),
+    changedAt: timestamp('changed_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index('place_address_history_place_idx').on(t.placeId, t.id)],
+);
+
+export const placeAddressReview = pgTable(
+  'place_address_review',
+  {
+    placeId: text('place_id')
+      .notNull()
+      .references(() => places.id, { onDelete: 'cascade' }),
+    candidate: text('candidate').notNull(),
+    source: text('source').notNull(),
+    currentAddress: text('current_address'),
+    distanceM: real('distance_m'),
+    reason: text('reason').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.placeId, t.candidate, t.source] })],
+);

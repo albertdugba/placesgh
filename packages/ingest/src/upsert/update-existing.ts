@@ -39,10 +39,7 @@ export function isUnchanged(existing: ExistingRecord, record: SourceRecord, shar
   if (!sameRaw || missingAltNames(existing, record.altNames).length) return false;
 
   if (shared) {
-    return (
-      Object.keys(record.attributes ?? {}).every((key) => key in existing.attributes) &&
-      (!record.digitalAddress || existing.digitalAddress !== null)
-    );
+    return Object.keys(record.attributes ?? {}).every((key) => key in existing.attributes);
   }
 
   const locked = new Set(existing.lockedFields);
@@ -51,20 +48,12 @@ export function isUnchanged(existing: ExistingRecord, record: SourceRecord, shar
     (locked.has('name') || existing.name === record.name.trim()) &&
     (locked.has('category') || existing.category === record.category) &&
     (locked.has('location') || sameLocation(existing.location, record.location)) &&
-    stableJson(existing.attributes) === stableJson(record.attributes ?? {}) &&
-    (!record.digitalAddress || existing.digitalAddress === record.digitalAddress)
+    stableJson(existing.attributes) === stableJson(record.attributes ?? {})
   );
 }
 
 function sameLocation(a: LngLat, b: LngLat): boolean {
   return a.lng === b.lng && a.lat === b.lat;
-}
-
-// An address is only ever filled in, never cleared; a shared place keeps its own.
-function addressChange(existing: ExistingRecord, record: SourceRecord, shared: boolean) {
-  const keepsOwn = shared && existing.digitalAddress;
-
-  return record.digitalAddress && !keepsOwn ? { digitalAddress: record.digitalAddress } : {};
 }
 
 function attributeChange(existing: ExistingRecord, record: SourceRecord, shared: boolean) {
@@ -93,7 +82,6 @@ export async function updatePlace(tx: Tx, existing: ExistingRecord, record: Sour
       altNames: withAltNames({ name: core.name ?? existing.name, altNames: existing.altNames }, record.altNames),
       ...(reopened ? { status: 'active' as const } : {}),
       attributes: attributeChange(existing, record, shared),
-      ...addressChange(existing, record, shared),
     })
     .where(eq(places.id, existing.placeId));
 }

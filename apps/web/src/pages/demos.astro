@@ -23,3 +23,13 @@ import Base from '../layouts/Base.astro';
   </main>
   <Footer />
 </Base>
+
+<script>
+  import { holdLinkedSection } from '../lib/demos/hold-section';
+  import { followSections } from '../lib/demos/section-hash';
+
+  const page = document.querySelector<HTMLElement>('#main')!;
+
+  holdLinkedSection(page);
+  followSections(page);
+</script>

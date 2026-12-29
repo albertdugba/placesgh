@@ -1,13 +1,13 @@
-<h1>
+<h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.svg">
     <img src="docs/brand/logo-light.svg" alt="PlacesGH" height="48">
   </picture>
 </h1>
 
-**An open dataset and API for places in Ghana.**
+<p align="center"><strong>An open dataset and API for places in Ghana.</strong></p>
 
-<p>
+<p align="center">
   <a href="https://www.npmjs.com/package/@placesgh/sdk"><img src="https://img.shields.io/npm/v/%40placesgh%2Fsdk?label=sdk&color=f2693c&labelColor=17120a" alt="SDK version on npm"></a>
   <a href="https://github.com/albertdugba/placesgh/actions/workflows/sdk.yml"><img src="https://img.shields.io/github/actions/workflow/status/albertdugba/placesgh/sdk.yml?branch=main&label=build&labelColor=17120a" alt="SDK build status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-f2693c?labelColor=17120a" alt="Licence: MIT"></a>

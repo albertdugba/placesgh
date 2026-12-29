@@ -9,6 +9,7 @@
     "preview": "astro preview --port 4321",
     "data": "tsx --env-file=../../.env scripts/generate-data.ts && tsx scripts/og-image.ts",
     "typecheck": "astro check",
+    "test": "vitest run",
     "og": "tsx scripts/og-image.ts",
     "examples": "tsx scripts/fetch-examples.ts"
   },
@@ -42,6 +43,7 @@
     "fontkit": "^2.0.4",
     "sharp": "^0.35.6",
     "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
     "wawoff2": "^2.0.1"
   }
 }

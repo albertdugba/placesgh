@@ -11,6 +11,7 @@ const LIMIT = 100;
 const FIRST_SHOWN = 7;
 const NEAR_ME = 'me';
 const NEAR_RADIUS = 50_000;
+const MINUTE_MS = 60_000;
 
 const NAMELESS = ['library', 'public library', 'community library', 'event centre', 'conference hall', 'hall', 'comp'];
 
@@ -32,6 +33,14 @@ function usefulness(place: Place, now: Date) {
   const opening = openingAt(factsOf(place).opening_hours, now);
 
   return (opening?.open ? 4 : 0) + (opening ? 2 : 0) + (phone ? 1 : 0) + (website ? 1 : 0);
+}
+
+function showHours(row: HTMLElement, place: Place, now: Date) {
+  const opening = openingAt(factsOf(place).opening_hours, now);
+  const hours = one(row, '[data-hours]');
+
+  hours.textContent = opening?.text ?? '';
+  hours.toggleAttribute('data-now', !!opening?.open);
 }
 
 async function getAll(path: string): Promise<Place[]> {
@@ -75,7 +84,6 @@ export function setUpSpaces(root: HTMLElement) {
   function rowFor(place: Place, index: number, now: Date) {
     const row = cloneTemplate(root, '[data-row]');
     const { phone, website } = contactOf(place);
-    const opening = openingAt(factsOf(place).opening_hours, now);
 
     row.style.setProperty('--order', String(index % FIRST_SHOWN));
     one(row, '[data-name]').textContent = place.display_name;
@@ -83,9 +91,7 @@ export function setUpSpaces(root: HTMLElement) {
       .filter(Boolean)
       .join(' · ');
 
-    const hours = one(row, '[data-hours]');
-    hours.textContent = opening?.text ?? '';
-    hours.toggleAttribute('data-now', !!opening?.open);
+    showHours(row, place, now);
 
     const call = one<HTMLAnchorElement>(row, '[data-call]');
     if (phone) call.href = `tel:${phone.replace(/\s/g, '')}`;
@@ -107,6 +113,11 @@ export function setUpSpaces(root: HTMLElement) {
     list.replaceChildren(...places.slice(0, count).map((place, index) => rowFor(place, index, now)));
     more.hidden = places.length <= count;
     more.textContent = `Show all ${places.length}`;
+  }
+
+  function refreshHours() {
+    const now = new Date();
+    for (const [index, row] of [...list.children].entries()) showHours(row as HTMLElement, places[index]!, now);
   }
 
   function isRightKind({ display_name: name }: Place) {
@@ -193,6 +204,9 @@ export function setUpSpaces(root: HTMLElement) {
 
   where.addEventListener('change', changeWhere);
   more.addEventListener('click', () => show(places.length));
+
+  setInterval(refreshHours, MINUTE_MS);
+  document.addEventListener('visibilitychange', refreshHours);
 
   whenNear(root, load);
 }

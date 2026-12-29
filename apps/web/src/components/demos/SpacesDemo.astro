@@ -266,7 +266,7 @@ const REGIONS = map.regions.map(({ id, name }) => ({ id, name })).toSorted((firs
   li {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 11rem 17rem;
+    grid-template-columns: minmax(0, 1fr) 15.5rem 15rem;
     gap: 0 2rem;
     align-items: center;
     min-height: 94px;
@@ -393,17 +393,17 @@ const REGIONS = map.regions.map(({ id, name }) => ({ id, name })).toSorted((firs
   }
   @media (max-width: 900px) {
     li {
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 0.2rem 1rem;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.35rem;
     }
     .links {
-      grid-column: 1 / -1;
       justify-content: flex-start;
     }
     .hours {
-      align-self: start;
-      padding-top: 0.25rem;
       font-size: 0.9375rem;
+    }
+    .hours:empty {
+      display: none;
     }
   }
   @media (max-width: 640px) {

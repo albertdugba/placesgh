@@ -77,6 +77,7 @@ core parameters, so you only learn them once:
 | \`region\` | \`ashanti\` | Region slug or id (\`GH-AH\`) |
 | \`district\` | \`kumasi-metropolitan\` | District slug or id |
 | \`locality\` / \`neighbourhood\` | \`gh_lc_…\` | A town or neighbourhood, from \`/v1/localities?q=\` |
+| \`postcode\` | \`GA183\` | Exact postcode across all categories, also accepts GA-183 |
 | \`digital_address\` | \`GA-183-8164\` | The place at a GhanaPostGPS address, with or without dashes |
 | \`limit\`, \`cursor\` | \`50\` | Paging: pass \`next_cursor\` back as \`cursor\` |
 

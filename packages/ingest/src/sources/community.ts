@@ -5,6 +5,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getCategory } from '@placesgh/categories';
+import { DIGITAL_ADDRESS, normalizeDigitalAddress } from '@placesgh/db';
 import { z } from 'zod';
 import { defineSource, type SourceRecord } from '../define-source';
 import { metresBetween } from '../geo';
@@ -14,8 +15,6 @@ export const COMMUNITY_DIR = fileURLToPath(new URL('../../../../data/community',
 
 // Two places of the same kind this close are almost always one place twice.
 const DUPLICATE_WITHIN_M = 50;
-
-const DIGITAL_ADDRESS = /^[A-Z]{2}-\d{3,5}-\d{4}$/;
 
 const value = z.union([z.string().min(1), z.number(), z.boolean(), z.array(z.string().min(1))]);
 
@@ -35,7 +34,7 @@ const featureSchema = z.object({
         .optional(),
       digital_address: z
         .string()
-        .transform((address) => address.trim().toUpperCase())
+        .transform((address) => normalizeDigitalAddress(address) ?? address)
         .refine((address) => DIGITAL_ADDRESS.test(address), 'digital_address must look like GA-123-4567')
         .optional(),
     })

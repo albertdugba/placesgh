@@ -129,3 +129,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Found a wrong or missing place? Use **Re
 ## License
 
 Code: [MIT](LICENSE). Data from OpenStreetMap: © OpenStreetMap contributors, [ODbL](https://opendatacommons.org/licenses/odbl/).
+
+## GhanaPostGPS
+
+Use `GET /v1/places?digital_address=AKW-484-3119` to search stored full digital addresses locally. Responses include the postcode derived from the digital address. A postcode on its own is insufficient for this filter. Address normalization checks syntax only. No external service is called.
+
+Search a postal area with `GET /v1/places?postcode=GA183` or narrow it to a collection such as `GET /v1/churches?postcode=GA183`. Case and hyphens are optional. Leading zeros matter. When a full digital address is absent, a single consistent GhanaPost-style OSM postcode is used. Missing postcodes are never inferred from nearby places. Existing visibility and pagination rules apply.

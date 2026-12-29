@@ -4,6 +4,7 @@ import { alias } from 'drizzle-orm/pg-core';
 import { db } from '../../lib/db';
 import { filterConditions, type PlaceFilters, publishedLocationCondition } from './filters';
 import { type NameSearch, nameSearch } from './name-search';
+import { placePostcode } from './postcode';
 
 export type { PlaceFilters } from './filters';
 
@@ -38,6 +39,7 @@ const columns = {
   localityType: locality.type,
   neighbourhoodId: places.neighbourhoodId,
   neighbourhoodName: neighbourhood.name,
+  postcode: placePostcode,
   digitalAddress: places.digitalAddress,
   attributes: places.attributes,
   image: places.image,

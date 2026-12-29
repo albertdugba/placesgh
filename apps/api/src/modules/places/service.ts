@@ -4,6 +4,7 @@ import { normalizeDigitalAddress } from '../../lib/digital-address';
 import { apiError } from '../../lib/errors';
 import { requireArea } from '../areas/service';
 import { toPlace, toPlaceDetail } from './mappers';
+import { compactPostcode } from './postcode';
 import * as repo from './repository';
 
 export type CommonQuery = {
@@ -14,6 +15,7 @@ export type CommonQuery = {
   district?: string;
   locality?: string;
   neighbourhood?: string;
+  postcode?: string;
   digital_address?: string;
   min_confidence?: number;
   has_image?: boolean;
@@ -73,6 +75,7 @@ async function buildFilters(query: CommonQuery, extra: repo.PlaceFilters): Promi
     minConfidence: query.min_confidence,
     hasImage: query.has_image || undefined,
     includeUnverified: query.include_unverified,
+    postcode: query.postcode ? compactPostcode(query.postcode) : undefined,
     digitalAddress: normalizeDigitalAddress(query.digital_address),
   };
 }

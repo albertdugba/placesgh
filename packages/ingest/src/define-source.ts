@@ -1,4 +1,4 @@
-import type { LngLat } from '@placesgh/db';
+import type { AddressSource, LngLat } from '@placesgh/db';
 
 export type SourceRecord = {
   sourceId: string;
@@ -8,12 +8,14 @@ export type SourceRecord = {
   location: LngLat;
   attributes?: Record<string, unknown>;
   digitalAddress?: string;
+  addressVerifiedAt?: Date;
   license?: string;
   url?: string;
   raw?: unknown;
 };
 
 export type Source = {
+  addressSource?: AddressSource;
   id: string;
   name: string;
   description: string;

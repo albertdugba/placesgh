@@ -1,6 +1,7 @@
 // Reviewing places people say are missing. Used by the API (decisions made on
 // GitHub) and by `pnpm suggestions`.
 import { and, eq, isNull, lt, type SQL, sql } from 'drizzle-orm';
+import { applyAddress } from '../address-policy';
 import type { Db } from '../client';
 import { newPlaceId } from '../ids';
 import { type PlaceSuggestion, placeSources, placeSuggestions, places } from '../schema';
@@ -97,10 +98,12 @@ async function createPlace(tx: Tx, suggestion: PlaceSuggestion, placeId: string)
     name: suggestion.name,
     category: suggestion.category,
     location: suggestion.location,
-    digitalAddress: suggestion.digitalAddress,
+
     confidence: ACCEPTED_CONFIDENCE,
   });
 
+  if (suggestion.digitalAddress)
+    await applyAddress(tx, placeId, { address: suggestion.digitalAddress, source: 'community', location: suggestion.location });
   await tx.insert(placeSources).values({
     source: 'community',
     sourceId: suggestion.id,

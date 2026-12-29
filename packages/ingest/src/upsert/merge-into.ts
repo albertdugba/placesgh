@@ -6,6 +6,7 @@ import { places } from '@placesgh/db';
 import { eq } from 'drizzle-orm';
 import type { Source, SourceRecord } from '../define-source';
 import { combinedConfidence } from '../match';
+import { importAddress } from './address';
 import { withAltNames } from './alt-names';
 import type { Tx } from './tx';
 import { linkSource } from './write-place';
@@ -56,6 +57,7 @@ function names(place: MatchedPlace, record: SourceRecord) {
 }
 
 export async function mergeInto(tx: Tx, source: Source, record: SourceRecord, placeId: string) {
+  await importAddress(tx, { source, record, placeId });
   const place = await loadPlace(tx, placeId);
 
   await tx
@@ -65,7 +67,6 @@ export async function mergeInto(tx: Tx, source: Source, record: SourceRecord, pl
       attributes: { ...(record.attributes ?? {}), ...place.attributes },
       confidence: combinedConfidence(place.confidence, source.baseConfidence),
       verification: place.verification === 'unverified' ? 'corroborated' : place.verification,
-      digitalAddress: place.digitalAddress ?? record.digitalAddress ?? null,
     })
     .where(eq(places.id, placeId));
 

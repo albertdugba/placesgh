@@ -1,4 +1,5 @@
 import { setTimeout as sleep } from 'node:timers/promises';
+import { normalizeDigitalAddress } from '@placesgh/db';
 
 const DEFAULT_OVERPASS_URLS = [
   'https://overpass-api.de/api/interpreter',
@@ -150,12 +151,6 @@ export function pickTags(tags: Record<string, string>, keys: readonly string[]) 
   return picked;
 }
 
-// e.g. GA-183-8164: district code, 3 to 5 digit area, 4 digit unique code.
-const GHANA_POST_GPS = /^([A-Z][A-Z0-9])-?(\d{3,5})-?(\d{4})$/;
-
 export function ghanaPostGps(tags: Record<string, string>): string | undefined {
-  const value = tags['addr:ghanapostgps']?.toUpperCase().replace(/\s+/g, '');
-  const match = value?.match(GHANA_POST_GPS);
-
-  return match ? `${match[1]}-${match[2]}-${match[3]}` : undefined;
+  return normalizeDigitalAddress(tags['addr:ghanapostgps']?.replace(/\s+/g, ''));
 }

@@ -1,10 +1,11 @@
+import type { Context } from 'hono';
 import { createMiddleware } from 'hono/factory';
 import { RateLimiterMemory, RateLimiterRedis, RateLimiterRes } from 'rate-limiter-flexible';
 import { env } from '../env';
 import { clientIp } from '../lib/client-ip';
 import { errorBody } from '../lib/errors';
 import { redis } from '../lib/redis';
-import type { Tier } from './require-api-key';
+import type { ApiKeyContext, Tier } from './require-api-key';
 
 const MINUTE_S = 60;
 const DAY_S = 86_400;
@@ -56,11 +57,15 @@ function tooMany(error: unknown): error is RateLimiterRes {
   return error instanceof RateLimiterRes;
 }
 
+function identityOf(c: Context, apiKey: ApiKeyContext | undefined): string {
+  return apiKey ? `user:${apiKey.userId}` : `ip:${clientIp(c)}`;
+}
+
 export const rateLimit = () =>
   createMiddleware(async (c, next) => {
     const apiKey = c.get('apiKey');
     const tier: Tiers = apiKey?.tier ?? 'keyless';
-    const identity = apiKey ? `key:${apiKey.id}` : `ip:${clientIp(c)}`;
+    const identity = identityOf(c, apiKey);
 
     if (WRITE_METHODS.has(c.req.method)) {
       try {

@@ -4,6 +4,7 @@ import { eq } from 'drizzle-orm';
 import { test } from 'vitest';
 
 const url = process.env.ADDRESS_TEST_DATABASE_URL;
+
 test.skipIf(!url)('isolated PostGIS: priority, duplicate reviews, locked updates, and atomic history', async () => {
   if (!url || new URL(url).hostname !== '127.0.0.1' || url === process.env.DATABASE_URL)
     throw Error('Requires an isolated test database');
@@ -35,6 +36,14 @@ test.skipIf(!url)('isolated PostGIS: priority, duplicate reviews, locked updates
             [candidate.address, strong.address],
           ],
         );
+        assert.deepEqual(
+          history.map(({ previousSource, source }) => [previousSource, source]),
+          [
+            ['unknown', 'osm'],
+            ['osm', 'official'],
+          ],
+        );
+
         await tx.update(places).set({ digitalAddressLocked: true }).where(eq(places.id, id));
         assert.equal((await applyAddress(tx, id, candidate)).reason, 'locked');
         await assert.rejects(

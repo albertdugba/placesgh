@@ -119,7 +119,6 @@ export const places = pgTable(
     localityId: text('locality_id').references(() => localities.id),
     neighbourhoodId: text('neighbourhood_id').references(() => localities.id),
     digitalAddress: text('digital_address'),
-    digitalAddressSource: text('digital_address_source').notNull().default('unknown'),
     digitalAddressConfidence: integer('digital_address_confidence').notNull().default(0),
     digitalAddressVerifiedAt: timestamp('digital_address_verified_at', { withTimezone: true }),
     digitalAddressLocked: boolean('digital_address_locked').notNull().default(false),

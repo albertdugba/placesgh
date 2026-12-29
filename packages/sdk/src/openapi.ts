@@ -4483,7 +4483,7 @@ export interface components {
             area: components["schemas"]["PlaceArea"];
             /** @description A line to show people: street where mapped, then neighbourhood, town or district, and region. Made from the nearest named areas, so it is a guide, not an official postal address. */
             address: string | null;
-            /** @description GhanaPostGPS address from a source record or a lookup of the mapped pin. May differ from the entrance. */
+            /** @description GhanaPostGPS digital address. The mapped pin may differ from the entrance. */
             digital_address: string | null;
             /** @description Postcode derived from the digital address or an unambiguous OSM postcode, e.g. GA183. Null if unavailable. */
             postcode: string | null;

@@ -4,9 +4,8 @@ import RequestBar from './RequestBar.astro';
 const SPOTS = [
   { name: 'Makola', point: '5.5470,-0.2075' },
   { name: 'Kejetia', point: '6.6965,-1.6230' },
-  { name: 'Takoradi', point: '4.8975,-1.7600' },
   { name: 'Tamale', point: '9.4040,-0.8420' },
-  { name: 'Cape Coast Castle', point: '5.1036,-1.2413' },
+  { name: 'Cape Coast', point: '5.1036,-1.2413' },
 ];
 
 const FIGURES = `<svg viewBox="0 0 48 44" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="4.8"/><path d="M12 12.4c-3.8 0-5.2 1.9-6 4.8L2.4 29.6h5.8V43h7.6V29.6h5.8L18 17.2c-.8-2.9-2.2-4.8-6-4.800Z"/><circle cx="36" cy="5.5" r="4.8"/><path d="M31 12.400h10a4.2 4.2 0 0 1 4.2 4.200v13h-4.400V43h-9.600V29.600h-4.400v-13a4.2 4.2 0 0 1 4.2-4.200Z"/></svg>`;
@@ -31,6 +30,7 @@ const ARROW = `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke
             ))
           }
           <button type="button" data-locate aria-pressed="false">My location</button>
+          <button type="button" data-pick aria-pressed="false">Pick a spot</button>
         </div>
       </div>
 
@@ -43,7 +43,7 @@ const ARROW = `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke
           <p class="big" data-big>&nbsp;</p>
           <p class="line" data-line aria-live="polite">&nbsp;</p>
         </div>
-        <p class="place"><b data-name></b><span data-details></span></p>
+        <p class="place"><b data-name></b><span data-details></span><span data-facts></span></p>
         <div class="actions">
           <button type="button" data-go disabled>Finding the way</button>
           <a data-directions target="_blank" rel="noopener">Open in Maps</a>
@@ -193,6 +193,12 @@ const ARROW = `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke
     line-height: 1.5;
     color: #bdc7cc;
   }
+  .place span {
+    display: block;
+  }
+  .place [data-facts] {
+    color: #fff;
+  }
   .place b {
     display: block;
     color: #fff;
@@ -222,6 +228,13 @@ const ARROW = `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke
   }
   .toilets[data-phase='walking'] .actions button {
     background: #fff;
+  }
+  .toilets[data-phase='far'] .actions button,
+  .toilets:not([data-map-ready]) [data-pick] {
+    display: none;
+  }
+  .map :global(.mapboxgl-canvas-container.mapboxgl-interactive) {
+    cursor: crosshair;
   }
   .actions a {
     padding-block: 0.7rem;

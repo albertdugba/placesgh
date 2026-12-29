@@ -7,12 +7,14 @@ import Hero from '../components/Hero.astro';
 import Nav from '../components/Nav.astro';
 import Playground from '../components/Playground.astro';
 import Sources from '../components/Sources.astro';
+import coverage from '../data/coverage.json';
 import Base from '../layouts/Base.astro';
+import { formatThousands } from '../lib/format';
 ---
 
 <Base
-  title="PlacesGH: open API for schools, hospitals, churches, banks and every place in Ghana"
-  description="Free, open-source API and dataset of schools, hospitals, clinics, pharmacies, churches, mosques, banks and ATMs in Ghana, with the region, district and town for every place. All 16 regions and 261 MMDAs."
+  title="PlacesGH: Ghana's places, in one free open API"
+  description={`Over ${formatThousands(coverage.total)} places in Ghana in one free, open API. Find the nearest hospital, search for a school, or turn a GPS point into its town and district.`}
 >
   <Nav />
   <main id="main">

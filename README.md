@@ -7,6 +7,12 @@
 
 **An open dataset and API for places in Ghana.**
 
+<p>
+  <a href="https://www.npmjs.com/package/@placesgh/sdk"><img src="https://img.shields.io/npm/v/%40placesgh%2Fsdk?label=sdk&color=f2693c&labelColor=17120a" alt="SDK version on npm"></a>
+  <a href="https://github.com/albertdugba/placesgh/actions/workflows/sdk.yml"><img src="https://img.shields.io/github/actions/workflow/status/albertdugba/placesgh/sdk.yml?branch=main&label=build&labelColor=17120a" alt="SDK build status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-f2693c?labelColor=17120a" alt="Licence: MIT"></a>
+</p>
+
 It lists schools, churches, mosques, banks, savings & loans, microfinance companies, ATMs, hospitals, clinics, pharmacies, police stations, courts, government offices, markets, hotels and more. Each place sits in its region, district and town or neighbourhood.
 
 PlacesGH is an independent open-source project, not affiliated with or endorsed by the Government of Ghana.
@@ -30,10 +36,11 @@ Every list endpoint takes `near=lat,lng` (sort by distance), `q=` (typo-tolerant
 | `/v1/emergency`                                                  | `type` (`police`, `fire`, `ambulance`)              |
 | `/v1/government`                                                 | `type`, `agency`                                    |
 | `/v1/courts`                                                     | `level`                                             |
-| `/v1/accommodation`, `/v1/tourism`, `/v1/markets`                | `type`                                              |
+| `/v1/accommodation`, `/v1/tourism`, `/v1/markets`, `/v1/parks`   | `type`                                              |
 | `/v1/telecom`                                                    | `network`                                           |
 | `/v1/workspaces`                                                 | `type` (`coworking`, `hub`, `event_space`), `brand` |
 | `/v1/fuel-stations`                                              | `brand`                                             |
+| `/v1/student-hostels`, `/v1/community-centres`                   | None                                                |
 | `/v1/libraries`, `/v1/toilets`                                   | None                                                |
 | `/v1/places`, `/v1/places/{id}`                                  | `category`                                          |
 | `/v1/regions`, `/v1/districts`, `/v1/localities`                 | `region`, `type`                                    |

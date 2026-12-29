@@ -18,7 +18,7 @@ It lists schools, churches, mosques, banks, savings & loans, microfinance compan
 PlacesGH is an independent open-source project, not affiliated with or endorsed by the Government of Ghana.
 
 <p align="center">
-  <a href="https://placesgh.dev/#playground"><img src="docs/images/live-map-ipad.webp" width="900" alt="PlacesGH's live map on an iPad: opening a school in Accra, searching for Achimota, then opening Achimota School with its photo, Plus Code and directions"></a>
+  <a href="https://placesgh.dev/#playground"><img src="docs/images/live-map-ipad.webp" width="900" alt="PlacesGH's live map on an iPad: finding the University of Ghana, Cape Coast Castle and Asafo Market in Kumasi by kind, level and city"></a>
 </p>
 
 ## The API

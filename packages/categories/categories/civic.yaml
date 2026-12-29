@@ -36,3 +36,20 @@
     - female
     - operator
     - description
+
+- id: civic.community_centre
+  name: Community centre
+  description: Community and social centres, town halls for hire and parish halls
+  osm: { amenity: community_centre }
+  attributes: [operator, access, capacity, internet_access]
+
+- id: civic.park
+  name: Park or garden
+  description: Town parks, public gardens and botanical gardens (national parks are tourism.park)
+  osm: { leisure: park }
+  attributes: [access, fee, operator, wikidata]
+
+- id: civic.playground
+  name: Playground
+  osm: { leisure: playground }
+  attributes: [access, fee, surface, operator]

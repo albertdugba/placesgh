@@ -9,7 +9,7 @@ const totalIn = (counts: CategoryCount[], prefix: string) => total(counts.filter
 
 function highlights(counts: CategoryCount[]) {
   return {
-    schools: totalIn(counts, 'education'),
+    schools: totalIn(counts, 'education') - totalIn(counts, 'education.hostel'),
     churches: totalIn(counts, 'religion.church'),
     mosques: totalIn(counts, 'religion.mosque'),
     banks: totalIn(counts, 'finance.bank'),

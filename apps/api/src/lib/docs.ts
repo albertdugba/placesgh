@@ -6,8 +6,8 @@ mosques, banks, savings & loans and microfinance companies, ATMs and forex burea
 hospitals, clinics and pharmacies, police and
 fire stations, government offices and courts, hotels and tourist sites, network service
 centres, markets and malls, coworking spaces, innovation hubs and event venues, fuel
-stations, across all **16 regions**, **261 districts**
-and **9,000+ towns and neighbourhoods**.
+stations, student hostels, arts centres, theatres and cinemas, parks and community
+centres, across all **16 regions**, **261 districts** and **9,000+ towns and neighbourhoods**.
 
 PlacesGH maps **places and institutions**, not infrastructure. Roads, bridges, dams and
 utility works are out of scope, so landmarks like the Akosombo Dam or Adomi Bridge won't
@@ -26,6 +26,9 @@ curl "${PUBLIC_API_URL}/v1/atms?near=5.6216,-0.1735"
 
 # Senior high schools in Ho
 curl "${PUBLIC_API_URL}/v1/schools?level=shs&district=ho-municipal"
+
+# Student hostels near the University of Ghana
+curl "${PUBLIC_API_URL}/v1/student-hostels?near=5.6505,-0.1862&radius=3000"
 
 # Methodist churches in Kumasi
 curl "${PUBLIC_API_URL}/v1/churches?denomination=methodist&district=kumasi-metropolitan"
@@ -115,7 +118,7 @@ branch, and are not part of the open dataset or its licence.
 export const API_TAGS = [
   {
     name: 'Schools',
-    description: 'Crèche, kindergarten, primary, JHS, SHS, TVET, colleges and universities.',
+    description: 'Crèche, kindergarten, primary, JHS, SHS, TVET, colleges, universities and training centres, plus student hostels.',
   },
   { name: 'Places of worship', description: 'Churches (by denomination) and mosques.' },
   { name: 'Banking', description: 'Banks, savings & loans, microfinance, ATMs and forex bureaus.' },
@@ -136,7 +139,8 @@ export const API_TAGS = [
   { name: 'Accommodation', description: 'Hotels, guest houses, lodges and resorts.' },
   {
     name: 'Tourism',
-    description: 'Castles and forts, museums, national parks, waterfalls, beaches and other attractions.',
+    description:
+      'Castles and forts, museums, national parks, waterfalls, beaches, arts centres, theatres, cinemas and other attractions.',
   },
   { name: 'Telecom', description: 'MTN, Telecel, AT and Glo service centres.' },
   { name: 'Markets and shopping', description: 'Markets, shopping malls and supermarkets.' },
@@ -146,6 +150,7 @@ export const API_TAGS = [
   },
   { name: 'Fuel', description: 'Petrol and diesel filling stations, by brand.' },
   { name: 'Libraries', description: 'Public, academic and community libraries.' },
+  { name: 'Parks and community centres', description: 'Town parks, gardens, playgrounds, and community and social centres.' },
   { name: 'Public toilets', description: 'Public and paid toilets (the Ghanaian “W.C.”).' },
   {
     name: 'Search every place',
@@ -187,6 +192,7 @@ export const API_TAG_GROUPS = [
       'Workspaces and venues',
       'Fuel',
       'Libraries',
+      'Parks and community centres',
       'Public toilets',
     ],
   },

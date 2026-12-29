@@ -63,3 +63,15 @@
 - id: education.university.technical
   name: Technical university
   attributes: [ownership]
+
+- id: education.hostel
+  name: Student hostel
+  description: Halls and hostels, mostly for students near campuses
+  osm: { tourism: hostel }
+  attributes: [operator, rooms, internet_access, air_conditioning]
+
+- id: education.training
+  name: Training centre
+  description: Music, language, computer and vocational training centres
+  osm: { amenity: training }
+  attributes: [operator]

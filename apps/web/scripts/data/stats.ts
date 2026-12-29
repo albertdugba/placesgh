@@ -7,7 +7,7 @@ async function totals() {
   const [row] = await db.execute<Counts & { places: number }>(sql`
   SELECT
     (SELECT count(*)::int FROM places WHERE status = 'active') AS places,
-    (SELECT count(*)::int FROM places WHERE status = 'active' AND category LIKE 'education%') AS schools,
+    (SELECT count(*)::int FROM places WHERE status = 'active' AND category LIKE 'education%' AND category <> 'education.hostel') AS schools,
     (SELECT count(*)::int FROM places WHERE status = 'active' AND category = 'religion.church') AS churches,
     (SELECT count(*)::int FROM places WHERE status = 'active' AND category = 'religion.mosque') AS mosques,
     (SELECT count(*)::int FROM places WHERE status = 'active' AND category IN ('finance.bank', 'finance.atm', 'finance.forex_bureau')) AS banking,

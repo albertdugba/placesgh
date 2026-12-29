@@ -1,0 +1,16 @@
+# Arts and entertainment.
+- id: culture.arts_centre
+  name: Arts or cultural centre
+  description: Centres for national culture, galleries and foreign cultural institutes
+  osm: { amenity: arts_centre }
+  attributes: [operator, wikidata]
+
+- id: culture.theatre
+  name: Theatre
+  osm: { amenity: theatre }
+  attributes: [capacity, operator, wikidata]
+
+- id: culture.cinema
+  name: Cinema
+  osm: { amenity: cinema }
+  attributes: [capacity, operator]

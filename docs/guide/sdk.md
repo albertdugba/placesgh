@@ -36,12 +36,12 @@ const placesgh = createClient({
 ## Methods
 
 - `places.list(query)`, `places.get(id)`
-- `schools`, `churches`, `mosques`
+- `schools`, `studentHostels`, `churches`, `mosques`
 - `banks`, `atms`, `forexBureaus`, `mobileMoney`
 - `hospitals`, `clinics`, `pharmacies`
 - `emergency`, `government`, `courts`
 - `accommodation`, `tourism`, `telecom`, `markets`
-- `workspaces`, `fuelStations`, `libraries`, `toilets`
+- `workspaces`, `fuelStations`, `libraries`, `parks`, `communityCentres`, `toilets`
 - `where(lat, lng)`, `regions()`, `districts(query)`, `localities(query)`
 
 Every list method takes the [core parameters](filtering-and-search.md) plus its own.

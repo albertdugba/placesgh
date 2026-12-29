@@ -4,4 +4,10 @@
  */
 export type OneTimeImport = { id: string; task: string };
 
-export const ONE_TIME_IMPORTS: OneTimeImport[] = [{ id: 'wikidata-attractions-2026-12', task: 'wikidata-attractions' }];
+export const ONE_TIME_IMPORTS: OneTimeImport[] = [
+  { id: 'wikidata-attractions-2026-12', task: 'wikidata-attractions' },
+  { id: 'community-jambo-spaces-2026-12', task: 'community' },
+  { id: 'osm-everyday-places-2026-12', task: 'osm-everyday' },
+  { id: 'osm-education-details-2026-12', task: 'osm-education' },
+  { id: 'osm-finance-details-2026-12', task: 'osm-finance' },
+];

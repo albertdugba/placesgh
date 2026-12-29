@@ -35,7 +35,7 @@ function nameMatches(query: string): SQL {
 }
 
 const inChurchBody = (denominations: string[]) =>
-  sql`${places.attributes}->>'denomination' = ANY(string_to_array(${denominations.join(',')}, ','))`;
+  sql`(${places.category} LIKE 'religion.%' AND ${places.attributes}->>'denomination' = ANY(string_to_array(${denominations.join(',')}, ',')))`;
 
 // Word starts only, so "osu" finds Osu and not Akyem Afosu. COALESCE makes a
 // place with no neighbourhood a miss rather than unknown.

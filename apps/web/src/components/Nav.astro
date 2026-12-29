@@ -14,6 +14,7 @@ const githubMark = `<svg viewBox="0 0 16 16" width="16" height="16" fill="curren
         <a href="/#places">Endpoints</a>
         <a href="/#sources">Sources</a>
         <a href="/#playground">Live map</a>
+        <a href="/demos">Demos</a>
         <a href={DOCS_URL}>Docs</a>
       </nav>
       <div class="actions">
@@ -34,6 +35,7 @@ const githubMark = `<svg viewBox="0 0 16 16" width="16" height="16" fill="curren
       <a href="/#places">Endpoints</a>
       <a href="/#sources">Sources</a>
       <a href="/#playground">Live map</a>
+      <a href="/demos">Demos</a>
       <a href={DOCS_URL}>Docs</a>
       <a href={GITHUB_URL}>GitHub</a>
     </div>
@@ -48,11 +50,11 @@ const githubMark = `<svg viewBox="0 0 16 16" width="16" height="16" fill="curren
     height: 86px;
     margin-bottom: -86px;
     padding-top: 0.75rem;
-    --glass: color-mix(in srgb, var(--sun) 70%, transparent);
-    --ink: var(--sun-ink);
+    --glass: color-mix(in srgb, var(--brand) 70%, transparent);
+    --ink: var(--brand-ink);
     --edge: rgb(23 18 10 / 0.12);
-    --solid: var(--sun-ink);
-    --solid-hover: #3a301d;
+    --solid: var(--brand-ink);
+    --solid-hover: #3b2a22;
     --solid-ink: #fff;
     color: var(--ink);
     pointer-events: none;
@@ -65,9 +67,9 @@ const githubMark = `<svg viewBox="0 0 16 16" width="16" height="16" fill="curren
     --glass: rgb(16 13 8 / 0.7);
     --ink: #fff;
     --edge: rgb(255 255 255 / 0.13);
-    --solid: var(--sun);
-    --solid-hover: #ffd65c;
-    --solid-ink: var(--sun-ink);
+    --solid: var(--brand);
+    --solid-hover: #ff9166;
+    --solid-ink: var(--brand-ink);
   }
   .menu-toggle {
     transition:
@@ -131,8 +133,8 @@ const githubMark = `<svg viewBox="0 0 16 16" width="16" height="16" fill="curren
     align-items: center;
   }
   .actions :global(.btn) {
-    height: 48px;
-    padding-inline: 1.15rem;
+    height: 42px;
+    padding-inline: 1rem;
     border-color: color-mix(in srgb, var(--ink) 24%, transparent);
     border-radius: 6px;
     font-family: var(--mono);
@@ -245,7 +247,7 @@ const githubMark = `<svg viewBox="0 0 16 16" width="16" height="16" fill="curren
     flex-direction: column;
     padding: 0.4rem;
     border-radius: 12px;
-    background: var(--sun-ink);
+    background: var(--brand-ink);
     color: #fff;
   }
   .mobile-menu a {
@@ -318,7 +320,7 @@ const githubMark = `<svg viewBox="0 0 16 16" width="16" height="16" fill="curren
 
   function followSection() {
     const behind = toned.findLast((section) => section.getBoundingClientRect().top <= HEADER_MIDDLE);
-    header.dataset.over = behind?.dataset.tone ?? 'gold';
+    header.dataset.over = behind?.dataset.tone ?? 'brand';
   }
 
   let queued = false;

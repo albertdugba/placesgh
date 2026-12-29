@@ -7,8 +7,10 @@ import arrowUp from 'lucide-static/icons/arrow-up.svg?raw';
 import baby from 'lucide-static/icons/baby.svg?raw';
 import banknote from 'lucide-static/icons/banknote.svg?raw';
 import bedDouble from 'lucide-static/icons/bed-double.svg?raw';
+import bookOpen from 'lucide-static/icons/book-open.svg?raw';
 import bookmark from 'lucide-static/icons/bookmark.svg?raw';
 import building2 from 'lucide-static/icons/building-2.svg?raw';
+import calendarDays from 'lucide-static/icons/calendar-days.svg?raw';
 import camera from 'lucide-static/icons/camera.svg?raw';
 import castle from 'lucide-static/icons/castle.svg?raw';
 import check from 'lucide-static/icons/check.svg?raw';
@@ -109,6 +111,8 @@ const SVGS: Record<string, string> = {
   'chevron-right': chevronRight,
   'chevron-down': chevronDown,
   bookmark,
+  'book-open': bookOpen,
+  'calendar-days': calendarDays,
   share,
   minus,
   'circle-minus': circleMinus,
@@ -127,6 +131,7 @@ const GLYPH_COLOR = '#22252b';
 const ICON_BY_CATEGORY: [string, string][] = [
   ['education.childcare', 'baby'],
   ['education.school', 'school'],
+  ['education.hostel', 'bed-double'],
   ['education.', 'graduation-cap'],
   ['religion.church', 'church'],
   ['religion.mosque', 'mosque'],
@@ -161,6 +166,11 @@ const ICON_BY_CATEGORY: [string, string][] = [
   ['shopping.supermarket', 'shopping-cart'],
   ['shopping.', 'store'],
   ['transport.fuel_station', 'fuel'],
+  ['civic.library', 'book-open'],
+  ['civic.park', 'trees'],
+  ['civic.playground', 'trees'],
+  ['civic.community_centre', 'building-2'],
+  ['business.event_space', 'calendar-days'],
 ];
 
 // One hue per family. [light, dark], adjusted for map and list contrast.
@@ -195,6 +205,9 @@ const HUE_BY_CATEGORY: [string, string][] = [
   ['tourism.beach', 'forest'],
   ['tourism.resort', 'forest'],
   ['tourism.', 'pink'],
+  ['culture.', 'pink'],
+  ['civic.park', 'forest'],
+  ['civic.playground', 'forest'],
   ['telecom.', 'teal'],
   ['shopping.', 'orange'],
   ['transport.', 'blue'],

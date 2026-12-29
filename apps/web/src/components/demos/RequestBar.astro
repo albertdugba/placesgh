@@ -1,0 +1,106 @@
+<div class="bar" data-request-bar>
+  <div class="line">
+    <code class="request"><span>GET</span> <span class="path" data-path></span> <span data-more></span></code>
+    <div class="buttons">
+      <button type="button" data-copy="curl" data-label="Copy cURL">Copy cURL</button>
+      <button type="button" data-toggle aria-expanded="false">Show code</button>
+    </div>
+  </div>
+  <div class="panel" data-panel hidden>
+    <pre tabindex="0" aria-label="TypeScript code"><code data-code></code></pre>
+    <button type="button" data-copy="code" data-label="Copy code">Copy code</button>
+  </div>
+</div>
+
+<style>
+  .bar {
+    border-top: 1px solid var(--bar-line, rgb(23 18 10 / 0.08));
+    background: var(--bar-bg, #faf8f6);
+    color: var(--bar-text, var(--brand-ink));
+  }
+  .line {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 56px;
+    padding: 0.35rem 0.6rem 0.35rem 1.25rem;
+  }
+  .request {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+    font-size: 0.8125rem;
+    color: var(--bar-muted, #6b6254);
+  }
+  .path {
+    color: var(--bar-text, var(--brand-ink));
+  }
+  .buttons {
+    display: flex;
+    flex-shrink: 0;
+  }
+  button {
+    min-height: 44px;
+    padding: 0 0.75rem;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: inherit;
+    font-family: var(--sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .bar :focus-visible {
+    outline-color: currentColor;
+    outline-offset: -2px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    button:hover {
+      background: color-mix(in srgb, currentColor 7%, transparent);
+    }
+  }
+  .panel {
+    position: relative;
+    margin: 0 0.6rem 0.6rem;
+    border-radius: 12px;
+    background: var(--brand-ink);
+    color: #f4efe8;
+  }
+  .panel button {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+    background: var(--brand-ink);
+  }
+  pre {
+    margin: 0;
+    padding: 1.1rem 1.25rem;
+    overflow-x: auto;
+    font-size: 0.84rem;
+    line-height: 1.7;
+  }
+  pre :global(.string) {
+    color: var(--brand-pale);
+  }
+  pre :global(.keyword) {
+    color: #a99f90;
+  }
+  @media (max-width: 640px) {
+    .line {
+      flex-wrap: wrap;
+      gap: 0;
+      padding: 0.9rem 0.5rem 0.4rem;
+    }
+    .request {
+      flex-basis: 100%;
+      padding-inline: 0.75rem;
+    }
+    .panel button {
+      position: static;
+    }
+  }
+</style>

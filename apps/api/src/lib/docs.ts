@@ -91,6 +91,30 @@ core parameters, so you only learn them once:
   \`alt_names\`. \`GET /v1/places/{id}\` lists every source.
 - \`GET /v1/places/{id}\` adds \`sources\`: where the data came from, and its license
 
+## GhanaPostGPS addresses and postcodes
+
+Use \`digital_address\` to find places recorded at a specific address. Use \`postcode\`
+for the wider postal area. Keep leading zeros when you build a query.
+
+\`\`\`bash
+curl "${PUBLIC_API_URL}/v1/places?digital_address=GA-183-8164"
+curl "${PUBLIC_API_URL}/v1/schools?postcode=GA183"
+\`\`\`
+
+A place can have a postcode even when its digital address is missing. PlacesGH
+uses the postcode from the full address when available, then falls back to a
+consistent OpenStreetMap postcode.
+
+### How address changes are reviewed
+
+The API returns the current stored address. Conflicting suggestions go into
+review and stay out of search results until accepted. PlacesGH keeps an internal
+history of address changes so reviewers can investigate and correct mistakes.
+Neither the review queue nor the history is exposed by the API.
+
+A search checks stored records only. An empty result does not establish that a
+code is invalid. A mapped pin may be some distance from the entrance.
+
 ## Banks and financial institutions
 
 Branches of banks, savings & loans and microfinance companies carry an \`institution\`

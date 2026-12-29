@@ -2,6 +2,30 @@
 
 This policy applies to digital addresses only. Priority is field verification (100), official (95), a checked coordinate (85), OpenStreetMap (70), community (60), then unknown (0). Scores rank evidence and are not probabilities. A pin does not establish the entrance of a business. Only trusted import code sets the source. Never copy a source rank from a public submission.
 
+## Where to look
+
+| Question                           | Table                   | What it records                                                                       |
+| ---------------------------------- | ----------------------- | ------------------------------------------------------------------------------------- |
+| Which address does the API return? | `places`                | The current `digital_address`, which can be null.                                     |
+| What changed?                      | `place_address_history` | Initial assignments, replacements and changes to confidence or verification time.     |
+| What needs a decision?             | `place_address_review`  | A proposed address, the address at review time, the reason and any measured distance. |
+
+For example, if a proposed address is 80 metres from the mapped pin, the importer queues it for review. The current address stays in place. A reviewer can compare the candidate with the entrance and check whether the pin needs correction. When the importer applies the candidate, it clears matching review entries and records the change in history.
+
+Use these read-only queries with a bound place ID to investigate a report.
+
+```sql
+SELECT candidate, current_address, reason, distance_m, created_at
+FROM place_address_review
+WHERE place_id = $1
+ORDER BY created_at DESC;
+
+SELECT previous_address, new_address, previous_confidence, confidence, changed_at
+FROM place_address_history
+WHERE place_id = $1
+ORDER BY id DESC;
+```
+
 ## Preview before migration
 
 From packages/ingest, run `pnpm --silent addresses:preview /private/candidates.json > /private/plan.json`. The command enforces a read-only repeatable-read transaction. It works before migration 0012 and treats existing addresses as unclassified until evidence is recorded. Without a file it checks OSM address tags alone. An explicit candidate takes priority over the default OSM proposal for that place. Keep plans and source files private.

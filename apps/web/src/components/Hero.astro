@@ -1,7 +1,7 @@
 ---
 import { DOCS_URL } from '../config';
 import coverage from '../data/coverage.json';
-import { formatCount } from '../lib/format';
+import { formatThousands } from '../lib/format';
 import LiveMap from './LiveMap.astro';
 
 const INSTALL = 'npm i @placesgh/sdk';
@@ -12,8 +12,8 @@ const INSTALL = 'npm i @placesgh/sdk';
     <div class="intro">
       <h1>Ghana's places, in one open API.</h1>
       <p class="lead">
-        {formatCount(coverage.total)} schools, hospitals, banks, churches and more. Search by name, sort by distance, filter by
-        district.
+        <span>Over {formatThousands(coverage.total)} schools, hospitals, banks, churches and more.</span>
+        <span>Free to try without a key. Get a free key for higher limits.</span>
       </p>
       <div class="cta">
         <a class="btn primary" href={DOCS_URL}>Read the docs</a>
@@ -45,6 +45,10 @@ const INSTALL = 'npm i @placesgh/sdk';
 </script>
 
 <style>
+  .lead span {
+    display: block;
+    text-wrap: pretty;
+  }
   .hero {
     padding-block: calc(86px + clamp(0.75rem, 1.4vw, 1.25rem)) clamp(2.5rem, 4vw, 3.5rem);
     overflow-x: clip;
@@ -63,7 +67,7 @@ const INSTALL = 'npm i @placesgh/sdk';
     color: inherit;
   }
   .lead {
-    max-width: 42ch;
+    max-width: 38rem;
     margin: 1.75rem 0 0;
     font-size: clamp(1.1rem, 1.6vw, 1.4rem);
     line-height: 1.5;

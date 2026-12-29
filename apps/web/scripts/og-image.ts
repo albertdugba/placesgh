@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import * as fontkit from 'fontkit';
 import sharp from 'sharp';
 import { decompress } from 'wawoff2';
-import { formatCount } from '../src/lib/format';
+import { formatCount, formatThousands } from '../src/lib/format';
 
 type Point = [x: number, y: number];
 
@@ -202,7 +202,14 @@ function copyLayer(total: number) {
     drawText({ font: brand, text: 'PlacesGH', x: MARGIN + 64, y: 91, size: 36, fill: INK }),
     drawText({ font: headline, text: "Ghana's places,", x: MARGIN - 4, y: 300, size: 106, fill: INK, tracking: -2 }),
     drawText({ font: headline, text: 'in one open API.', x: MARGIN - 4, y: 398, size: 106, fill: INK, tracking: -2 }),
-    drawText({ font: body, text: `${formatCount(total)} schools, hospitals, banks and more`, x: MARGIN, y: 462, size: 31, fill: INK }),
+    drawText({
+      font: body,
+      text: `Over ${formatThousands(total)} schools, hospitals, banks and more`,
+      x: MARGIN,
+      y: 462,
+      size: 31,
+      fill: INK,
+    }),
     drawText({ font: mono, text: 'placesgh.dev', x: MARGIN, y: 570, size: 28, fill: INK }),
   ].join('');
 }

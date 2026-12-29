@@ -16,6 +16,11 @@
     "typecheck": {
       "dependsOn": ["^build"]
     },
-    "test": {}
+    "@placesgh/categories#typecheck": {
+      "dependsOn": ["build"]
+    },
+    "test": {
+      "dependsOn": ["^build"]
+    }
   }
 }

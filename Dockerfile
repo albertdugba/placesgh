@@ -12,6 +12,7 @@ RUN apt-get update \
   && rm -rf /var/lib/apt/lists/*
 
 ENV PNPM_HOME=/pnpm
+ENV COREPACK_HOME=/opt/corepack
 ENV PATH=$PNPM_HOME:$PATH
 # Node 25+ no longer bundles corepack; it still pins pnpm to packageManager.
 RUN npm install -g corepack@latest && corepack enable
@@ -25,6 +26,10 @@ COPY . .
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
   pnpm install --offline --frozen-lockfile --filter '!@placesgh/web'
 RUN pnpm turbo run build --filter=@placesgh/api...
+
+# Everything above belongs to root, so the app can read its code but not change it.
+RUN install -d -o node -g node packages/ingest/.cache
+USER node
 
 ENV NODE_ENV=production
 EXPOSE 3000

@@ -10,7 +10,7 @@ const INSTALL = 'npm i @placesgh/sdk';
 <section class="hero" data-tone="brand">
   <div class="wrap grid">
     <div class="intro">
-      <h1>Ghana's places, in one free API.</h1>
+      <h1><span>Ghana's places,</span> <span>in one free open API.</span></h1>
       <p class="lead">
         <span>Over {formatThousands(coverage.total)} schools, hospitals, banks, churches and more.</span>
         <span>Start without a key. Get a free key for higher limits.</span>
@@ -45,6 +45,10 @@ const INSTALL = 'npm i @placesgh/sdk';
 </script>
 
 <style>
+  h1 span {
+    display: block;
+    text-wrap: balance;
+  }
   .lead span {
     display: block;
     text-wrap: pretty;

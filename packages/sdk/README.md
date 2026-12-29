@@ -1,9 +1,9 @@
 # @placesgh/sdk
 
 <p>
-  <a href="https://www.npmjs.com/package/@placesgh/sdk"><img src="https://img.shields.io/npm/v/%40placesgh%2Fsdk?label=sdk&color=f2693c&labelColor=17120a" alt="SDK version on npm"></a>
-  <a href="https://github.com/albertdugba/placesgh/actions/workflows/sdk.yml"><img src="https://img.shields.io/github/actions/workflow/status/albertdugba/placesgh/sdk.yml?branch=main&label=build&labelColor=17120a" alt="SDK build status"></a>
-  <a href="https://github.com/albertdugba/placesgh/blob/main/LICENSE"><img src="https://img.shields.io/badge/licence-MIT-f2693c?labelColor=17120a" alt="Licence: MIT"></a>
+  <a href="https://www.npmjs.com/package/@placesgh/sdk"><img src="https://img.shields.io/npm/v/%40placesgh%2Fsdk?label=sdk&color=58c4ee&labelColor=0c1418" alt="SDK version on npm"></a>
+  <a href="https://github.com/albertdugba/placesgh/actions/workflows/sdk.yml"><img src="https://img.shields.io/github/actions/workflow/status/albertdugba/placesgh/sdk.yml?branch=main&label=build&labelColor=0c1418" alt="SDK build status"></a>
+  <a href="https://github.com/albertdugba/placesgh/blob/main/LICENSE"><img src="https://img.shields.io/badge/licence-MIT-58c4ee?labelColor=0c1418" alt="Licence: MIT"></a>
 </p>
 
 TypeScript client for the [PlacesGH API](https://placesgh.dev) — open data on places in Ghana (schools, banks, hospitals, courts, markets and more).

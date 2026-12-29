@@ -11,10 +11,9 @@ const githubMark = `<svg viewBox="0 0 16 16" width="16" height="16" fill="curren
     <div class="inner">
       <a href="/" class="brand" aria-label="PlacesGH home"><Logo /> PlacesGH</a>
       <nav aria-label="Main">
-        <a href="/#places">Endpoints</a>
+        <a href="/demos">Demos</a>
         <a href="/#sources">Sources</a>
         <a href="/#playground">Live map</a>
-        <a href="/demos">Demos</a>
         <a href={DOCS_URL}>Docs</a>
       </nav>
       <div class="actions">
@@ -32,10 +31,9 @@ const githubMark = `<svg viewBox="0 0 16 16" width="16" height="16" fill="curren
       </div>
     </div>
     <div id="mobile-menu" class="mobile-menu" hidden>
-      <a href="/#places">Endpoints</a>
+      <a href="/demos">Demos</a>
       <a href="/#sources">Sources</a>
       <a href="/#playground">Live map</a>
-      <a href="/demos">Demos</a>
       <a href={DOCS_URL}>Docs</a>
       <a href={GITHUB_URL}>GitHub</a>
     </div>
@@ -52,23 +50,23 @@ const githubMark = `<svg viewBox="0 0 16 16" width="16" height="16" fill="curren
     padding-top: 0.75rem;
     --glass: color-mix(in srgb, var(--brand) 70%, transparent);
     --ink: var(--brand-ink);
-    --edge: rgb(23 18 10 / 0.12);
+    --edge: rgb(12 20 24 / 0.12);
     --solid: var(--brand-ink);
-    --solid-hover: #3b2a22;
+    --solid-hover: #263137;
     --solid-ink: #fff;
     color: var(--ink);
     pointer-events: none;
   }
   .nav[data-over='white'] {
     --glass: rgb(255 255 255 / 0.7);
-    --edge: rgb(23 18 10 / 0.07);
+    --edge: rgb(12 20 24 / 0.07);
   }
   .nav[data-over='dark'] {
-    --glass: rgb(16 13 8 / 0.7);
+    --glass: rgb(12 20 24 / 0.7);
     --ink: #fff;
     --edge: rgb(255 255 255 / 0.13);
     --solid: var(--brand);
-    --solid-hover: #ff9166;
+    --solid-hover: #8cd8f5;
     --solid-ink: var(--brand-ink);
   }
   .menu-toggle {

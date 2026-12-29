@@ -28,9 +28,9 @@ const WIDTH = 1200;
 const HEIGHT = 630;
 const MARGIN = 64;
 
-const BRAND = '#f2693c';
-const BRAND_PALE = '#ff9166';
-const INK = '#17120a';
+const BRAND = '#58c4ee';
+const BRAND_PALE = '#8cd8f5';
+const INK = '#0c1418';
 const FOUND = '#ffffff';
 const GREEN_BRIGHT = '#3ddc84';
 
@@ -187,7 +187,7 @@ function tooltipLayer({ query, x, y }: Tooltip) {
   return `<rect x="${x}" y="${y}" width="${right - x + TIP_PADDING}" height="${TIP_HEIGHT}" rx="12" fill="${INK}"/>
     ${drawText({ ...verb, x: left, y: y + 34, fill: '#fff' })}
     ${drawText({ ...path, x: pathLeft, y: y + 34, fill: BRAND })}
-    ${drawText({ ...place, x: left, y: y + 63, fill: '#d8d2c4' })}
+    ${drawText({ ...place, x: left, y: y + 63, fill: '#c7d0d5' })}
     <circle cx="${totalLeft - 14}" cy="${y + 57}" r="4.5" fill="${GREEN_BRIGHT}"/>
     ${drawText({ ...total, x: totalLeft, y: y + 63, fill: '#fff' })}`;
 }

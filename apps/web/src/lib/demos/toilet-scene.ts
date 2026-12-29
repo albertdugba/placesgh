@@ -44,7 +44,7 @@ const PALE_CITY = {
 
 const ROUTE_LAYERS = [
   { id: 'route-edge', color: '#ffffff', width: 16 },
-  { id: 'route', color: '#f2693c', width: 9 },
+  { id: 'route', color: '#58c4ee', width: 9 },
 ];
 
 const OVERVIEW_PITCH = 58;

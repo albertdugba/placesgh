@@ -1,6 +1,6 @@
 /*
  * PlacesGH site styles.
- * Laterite bands, black and white, with heavy condensed headings like a painted
+ * Blue bands, black and white, with heavy condensed headings like a painted
  * sign. Monospace is only for code. `.flip` sections use the opposite palette.
  */
 :root {
@@ -30,9 +30,9 @@
   --l-btn: #131313;
   --l-btn-ink: #ffffff;
 
-  --brand: #f2693c;
-  --brand-pale: #ff9166;
-  --brand-ink: #17120a;
+  --brand: #58c4ee;
+  --brand-pale: #8cd8f5;
+  --brand-ink: #0c1418;
   --query: #ffffff;
 
   --sans: "Archivo Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -69,7 +69,7 @@
   --f-btn: var(--l-btn);
   --f-btn-ink: var(--l-btn-ink);
   --gold: #d8d8d8;
-  --logo: #ffb596;
+  --logo: #a9e2f8;
   --green: #5fd39a;
   --red: #ff7a6b;
   --shadow: #000000;
@@ -147,7 +147,7 @@
   --line-2: var(--f-line-2);
   --btn: var(--f-btn);
   --btn-ink: var(--f-btn-ink);
-  --logo: #ffb596;
+  --logo: #a9e2f8;
   background: var(--bg);
   color: var(--text);
 }

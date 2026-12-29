@@ -1,5 +1,5 @@
-const INK = '#17120a';
-const BRAND = '#f2693c';
+const INK = '#0c1418';
+const BRAND = '#58c4ee';
 
 const drawMark = (style: string) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <title>PlacesGH</title>

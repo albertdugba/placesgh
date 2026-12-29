@@ -21,7 +21,7 @@ const MAPBOX_SHARED = {
   showTransitLabels: false,
 };
 
-// Mapbox Standard in the site's palette: cream and laterite by day, navy with laterite
+// Mapbox Standard in the site's palette: cream and blue by day, navy with blue
 // main roads by night. Every key is listed in both, so switching themes resets
 // what the other one changed.
 export const MAPBOX_BASEMAPS = {
@@ -61,7 +61,7 @@ export const MAPBOX_BASEMAPS = {
 // palette stays for the day look.
 export const theme = (): Theme => 'dark';
 
-// The iPad map: satellite in daylight over 3D terrain, or the night map with laterite
+// The iPad map: satellite in daylight over 3D terrain, or the night map with blue
 // roads, one tap away.
 export type Basemap = 'satellite' | 'map';
 

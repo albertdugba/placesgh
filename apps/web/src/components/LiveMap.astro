@@ -178,9 +178,9 @@ const data = {
 
   const dots = buildDots();
 
-  let colors = { dot: '#17120a', hot: '#00803f', line: '#17120a', land: '#ffd65c' };
+  let colors = { dot: '#17120a', hot: '#ffffff', line: '#17120a', land: '#ff9166' };
 
-  // Pale dots vanish on the cream page, so the light theme starts them darker.
+  // Pale dots vanish on the light page, so the light theme starts them darker.
   let baseAlpha = 0.14;
 
   function readColors() {
@@ -527,9 +527,9 @@ const data = {
 
 <style>
   .live {
-    --map-dot: var(--sun-ink);
+    --map-dot: var(--brand-ink);
     --map-hot: var(--query);
-    --map-land: var(--sun-pale);
+    --map-land: var(--brand-pale);
     position: relative;
     width: 100%;
     perspective: 1400px;
@@ -555,7 +555,7 @@ const data = {
     gap: 0;
     padding: 0.65rem 0.8rem;
     border-radius: 10px;
-    background: var(--sun-ink);
+    background: var(--brand-ink);
     box-shadow:
       0 2px 6px rgb(23 18 10 / 0.25),
       0 16px 28px -6px rgb(23 18 10 / 0.5);
@@ -586,7 +586,7 @@ const data = {
     color: #fff;
   }
   .req code {
-    color: var(--sun);
+    color: var(--brand);
     font-size: 0.8125rem;
   }
   .res {

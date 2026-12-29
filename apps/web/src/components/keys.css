@@ -52,7 +52,7 @@
   margin-bottom: 14px;
   border-radius: 10px;
   color: #17120a;
-  background: #fbc21a;
+  background: var(--brand);
 }
 .key-title {
   margin: 0 0 6px;
@@ -131,8 +131,8 @@
 }
 .key-copy[data-copied] {
   color: #17120a;
-  background: #fbc21a;
-  border-color: #fbc21a;
+  background: var(--brand);
+  border-color: var(--brand);
 }
 
 .key-actions {
@@ -162,14 +162,14 @@
   color: var(--hi);
 }
 .key-done.btn.primary {
-  border-color: #fbc21a;
-  background: #fbc21a;
+  border-color: var(--brand);
+  background: var(--brand);
   color: #17120a;
   cursor: pointer;
 }
 .key-done.btn.primary:hover {
-  border-color: #ffd65c;
-  background: #ffd65c;
+  border-color: var(--brand-pale);
+  background: var(--brand-pale);
 }
 
 .keys,

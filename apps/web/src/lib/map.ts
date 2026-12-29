@@ -21,7 +21,7 @@ const MAPBOX_SHARED = {
   showTransitLabels: false,
 };
 
-// Mapbox Standard in the site's palette: cream and gold by day, navy with gold
+// Mapbox Standard in the site's palette: cream and laterite by day, navy with laterite
 // main roads by night. Every key is listed in both, so switching themes resets
 // what the other one changed.
 export const MAPBOX_BASEMAPS = {
@@ -33,11 +33,11 @@ export const MAPBOX_BASEMAPS = {
     colorGreenspace: 'hsl(95, 35%, 82%)',
     colorWater: 'hsl(195, 45%, 78%)',
     colorRoads: 'hsl(40, 30%, 99%)',
-    colorTrunks: 'hsl(42, 70%, 80%)',
-    colorMotorways: 'hsl(41, 60%, 62%)',
+    colorTrunks: 'hsl(15, 70%, 80%)',
+    colorMotorways: 'hsl(15, 60%, 62%)',
     colorPlaceLabels: 'hsl(35, 15%, 25%)',
     colorRoadLabels: 'hsl(35, 12%, 40%)',
-    colorAdminBoundaries: 'hsl(41, 60%, 45%)',
+    colorAdminBoundaries: 'hsl(15, 60%, 45%)',
     roadsBrightness: 0.4,
   },
   dark: {
@@ -48,8 +48,8 @@ export const MAPBOX_BASEMAPS = {
     colorGreenspace: 'hsl(115, 60%, 84%)',
     colorWater: 'hsl(200, 100%, 80%)',
     colorRoads: 'hsl(224, 25%, 80%)',
-    colorTrunks: 'hsl(41, 60%, 45%)',
-    colorMotorways: 'hsl(41, 80%, 55%)',
+    colorTrunks: 'hsl(15, 60%, 45%)',
+    colorMotorways: 'hsl(15, 80%, 55%)',
     colorPlaceLabels: 'hsl(0, 0%, 0%)',
     colorRoadLabels: 'hsl(0, 0%, 25%)',
     colorAdminBoundaries: 'hsl(345, 100%, 70%)',
@@ -58,10 +58,10 @@ export const MAPBOX_BASEMAPS = {
 } as const;
 
 // The iPad's screen is always dark, whatever the site's theme. The light
-// palette stays for the gold day look.
+// palette stays for the day look.
 export const theme = (): Theme => 'dark';
 
-// The iPad map: satellite in daylight over 3D terrain, or the night map with gold
+// The iPad map: satellite in daylight over 3D terrain, or the night map with laterite
 // roads, one tap away.
 export type Basemap = 'satellite' | 'map';
 

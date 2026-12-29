@@ -28,10 +28,10 @@ const WIDTH = 1200;
 const HEIGHT = 630;
 const MARGIN = 64;
 
-const SUN = '#fbc21a';
-const SUN_PALE = '#ffd65c';
+const BRAND = '#f2693c';
+const BRAND_PALE = '#ff9166';
 const INK = '#17120a';
-const GREEN = '#00803f';
+const FOUND = '#ffffff';
 const GREEN_BRIGHT = '#3ddc84';
 
 const MAP_HEIGHT = 582;
@@ -167,10 +167,10 @@ function mapLayer(map: MapData, queries: Query[]) {
     .join('');
 
   return `<g transform="translate(${MAP_LEFT} ${MAP_TOP}) scale(${mapScale(map)})">
-    <path d="${map.country}" fill="${SUN_PALE}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="${map.country}" fill="${BRAND_PALE}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>
     <g fill="none" stroke="${INK}" stroke-width="0.6" opacity="0.25">${borders}</g>
     <g fill="${INK}">${gridDots(map)}</g>
-    <g fill="${GREEN}">${found}</g>
+    <g fill="${FOUND}">${found}</g>
   </g>`;
 }
 
@@ -186,7 +186,7 @@ function tooltipLayer({ query, x, y }: Tooltip) {
 
   return `<rect x="${x}" y="${y}" width="${right - x + TIP_PADDING}" height="${TIP_HEIGHT}" rx="12" fill="${INK}"/>
     ${drawText({ ...verb, x: left, y: y + 34, fill: '#fff' })}
-    ${drawText({ ...path, x: pathLeft, y: y + 34, fill: SUN })}
+    ${drawText({ ...path, x: pathLeft, y: y + 34, fill: BRAND })}
     ${drawText({ ...place, x: left, y: y + 63, fill: '#d8d2c4' })}
     <circle cx="${totalLeft - 14}" cy="${y + 57}" r="4.5" fill="${GREEN_BRIGHT}"/>
     ${drawText({ ...total, x: totalLeft, y: y + 63, fill: '#fff' })}`;
@@ -215,7 +215,7 @@ const kumasi = queryAt('Kumasi');
 const tamale = queryAt('Tamale');
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">
-  <rect width="${WIDTH}" height="${HEIGHT}" fill="${SUN}"/>
+  <rect width="${WIDTH}" height="${HEIGHT}" fill="${BRAND}"/>
   ${mapLayer(map, [kumasi, tamale])}
   ${tooltipLayer({ query: tamale, x: 806, y: 78 })}
   ${tooltipLayer({ query: kumasi, x: 838, y: 316 })}

@@ -1,6 +1,6 @@
 /*
  * PlacesGH site styles.
- * Gold bands, black and white, with heavy condensed headings like a painted
+ * Laterite bands, black and white, with heavy condensed headings like a painted
  * sign. Monospace is only for code. `.flip` sections use the opposite palette.
  */
 :root {
@@ -30,10 +30,10 @@
   --l-btn: #131313;
   --l-btn-ink: #ffffff;
 
-  --sun: #fbc21a;
-  --sun-pale: #ffd65c;
-  --sun-ink: #17120a;
-  --query: #00803f;
+  --brand: #f2693c;
+  --brand-pale: #ff9166;
+  --brand-ink: #17120a;
+  --query: #ffffff;
 
   --sans: "Archivo Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
@@ -69,7 +69,7 @@
   --f-btn: var(--l-btn);
   --f-btn-ink: var(--l-btn-ink);
   --gold: #d8d8d8;
-  --logo: #f7d58c;
+  --logo: #ffb596;
   --green: #5fd39a;
   --red: #ff7a6b;
   --shadow: #000000;
@@ -147,7 +147,7 @@
   --line-2: var(--f-line-2);
   --btn: var(--f-btn);
   --btn-ink: var(--f-btn-ink);
-  --logo: #f7d58c;
+  --logo: #ffb596;
   background: var(--bg);
   color: var(--text);
 }
@@ -296,11 +296,11 @@ h3 {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  height: 50px;
-  padding: 0 1.6rem;
+  height: 44px;
+  padding: 0 1.3rem;
   border-radius: 8px;
   border: 1px solid var(--card-line-strong);
-  font-size: 1rem;
+  font-size: 0.9375rem;
   font-weight: 650;
   color: var(--hi);
   text-decoration: none;
@@ -369,7 +369,7 @@ h3 {
 :root,
 .flip,
 .unflip {
-  /* Neutral hairlines (not gold) so cards sit quietly on the page. */
+  /* Neutral hairlines (not the brand colour) so cards sit quietly on the page. */
   --card-line: color-mix(in srgb, var(--text) 9%, transparent);
   --card-line-strong: color-mix(in srgb, var(--text) 14%, transparent);
   /* A faint wash for a card's header and footer strips. */

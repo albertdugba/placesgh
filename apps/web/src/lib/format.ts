@@ -3,6 +3,8 @@ const counts = new Intl.NumberFormat('en-GH');
 
 export const formatCount = (value: number) => counts.format(value);
 
+export const formatThousands = (value: number) => formatCount(Math.floor(value / 1000) * 1000);
+
 export function formatDistance(metres: number | null) {
   if (metres == null) return '';
 

@@ -14,10 +14,12 @@ export interface paths {
         /**
          * Schools, from crèche to university
          * @description Crèches, kindergartens, primary, JHS, SHS, TVET institutes, colleges of education,
-         *     nursing and midwifery colleges, and universities.
+         *     nursing and midwifery colleges, universities, and music, language and vocational
+         *     training centres.
          *
          *     `level=primary` also includes basic schools (KG + primary + JHS on one site).
          *     `level=tertiary` covers every college and university.
+         *     Student hostels have their own list, `/v1/student-hostels`.
          *
          *     Combine with `near=lat,lng` (closest first), `q` (name search), and area filters (`region`, `district`, `locality`, `neighbourhood`).
          */
@@ -25,7 +27,7 @@ export interface paths {
             parameters: {
                 query?: {
                     /** @description School level */
-                    level?: "creche" | "kindergarten" | "primary" | "jhs" | "basic" | "shs" | "tvet" | "college_of_education" | "nursing_college" | "university" | "technical_university" | "tertiary";
+                    level?: "creche" | "kindergarten" | "primary" | "jhs" | "basic" | "shs" | "tvet" | "college_of_education" | "nursing_college" | "university" | "technical_university" | "tertiary" | "training";
                     /** @description Search by name. Tolerates typos: `achimota`, `prempe`. */
                     q?: string;
                     /** @description Only places near this point, closest first: `lat,lng`. */
@@ -100,19 +102,176 @@ export interface paths {
                          *               "name": "Sofoline"
                          *             }
                          *           },
+                         *           "address": "Sofoline, Kumasi, Ashanti",
                          *           "digital_address": null,
+                         *           "plus_code": "6CRWP933+RH",
+                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=6.7045963,-1.6460801",
                          *           "attributes": {
+                         *             "email": [
+                         *               "prempehshs@ges.gov.gh"
+                         *             ],
+                         *             "phone": [
+                         *               "+233 24 317 4491"
+                         *             ],
                          *             "operator": "Ghana Education Service",
                          *             "religion": "christian",
                          *             "wikidata": "Q7240509",
                          *             "isced:level": "3",
                          *             "operator:type": "public"
                          *           },
+                         *           "image": {
+                         *             "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Prempeh%20College%20Alumni%20Group%20UK.jpeg?width=1024",
+                         *             "source": "wikidata",
+                         *             "license": "CC BY-SA 4.0",
+                         *             "attribution": "King Gorazo / Wikimedia Commons"
+                         *           },
                          *           "status": "active",
                          *           "verification": "unverified",
                          *           "confidence": 0.6,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-21T14:25:03.860Z",
+                         *           "updated_at": "2026-12-24T14:30:37.100Z",
+                         *           "distance_m": null
+                         *         }
+                         *       ],
+                         *       "next_cursor": null
+                         *     }
+                         */
+                        "application/json": components["schemas"]["PlaceList"];
+                    };
+                };
+                /** @description Invalid parameters */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/student-hostels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Student hostels and halls
+         * @description Hostels and halls of residence, mostly for students near campuses. Where OpenStreetMap
+         *     records them, `attributes` carry `internet_access` (and `internet_access:fee`),
+         *     `air_conditioning`, `rooms`, `phone` and `wheelchair`. Prices and vacancies are not included.
+         *
+         *     Hostels near the University of Ghana: `near=5.6505,-0.1862&radius=3000`.
+         *
+         *     Combine with `near=lat,lng` (closest first), `q` (name search), and area filters (`region`, `district`, `locality`, `neighbourhood`).
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Search by name. Tolerates typos: `achimota`, `prempe`. */
+                    q?: string;
+                    /** @description Only places near this point, closest first: `lat,lng`. */
+                    near?: string;
+                    /** @description Search radius in metres when `near` is set (max 50 km). */
+                    radius?: number;
+                    /** @description Region id or slug */
+                    region?: string;
+                    /** @description District id or slug, like `accra-metropolitan`. */
+                    district?: string;
+                    /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
+                    locality?: string;
+                    /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
+                    neighbourhood?: string;
+                    /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
+                    digital_address?: string;
+                    /** @description Only places with at least this confidence (0–1). */
+                    min_confidence?: number | null;
+                    /** @description Only places that have a photo (`has_image=true`). */
+                    has_image?: boolean | null;
+                    /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
+                    include_unverified?: boolean | null;
+                    /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
+                    updated_since?: string;
+                    /** @description Results per page (max 100). */
+                    limit?: number;
+                    /** @description The `next_cursor` from the previous page. Not used with `near` or `q`. */
+                    cursor?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Matching places */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        /**
+                         * @example {
+                         *       "data": [
+                         *         {
+                         *           "id": "gh_pl_d74qygk0spr7",
+                         *           "name": "Otumfuo Osei Tutu II Hostel",
+                         *           "display_name": "Otumfuo Osei Tutu II Hostel",
+                         *           "alt_names": [
+                         *             "SRC Hostel"
+                         *           ],
+                         *           "category": "education.hostel",
+                         *           "location": {
+                         *             "lat": 6.6812327,
+                         *             "lng": -1.5714033
+                         *           },
+                         *           "area": {
+                         *             "region": {
+                         *               "id": "GH-AH",
+                         *               "name": "Ashanti"
+                         *             },
+                         *             "district": {
+                         *               "id": "gh_ds_hbb01r51cdaa",
+                         *               "name": "Oforikrom Municipal District",
+                         *               "type": "municipal"
+                         *             },
+                         *             "locality": {
+                         *               "id": "gh_lc_pd8cxp7t1182",
+                         *               "name": "Kumasi",
+                         *               "type": "city"
+                         *             },
+                         *             "neighbourhood": {
+                         *               "id": "gh_lc_3a3c7v46vv0j",
+                         *               "name": "Bomso"
+                         *             }
+                         *           },
+                         *           "address": "Chapel link, Bomso, Kumasi, Ashanti",
+                         *           "digital_address": null,
+                         *           "plus_code": "6CRWMCJH+FC",
+                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=6.6812327,-1.5714033",
+                         *           "attributes": {
+                         *             "street": "Chapel link",
+                         *             "operator": "Kwame Nkrumah University of Science and Technology, Kumasi",
+                         *             "wheelchair": "no",
+                         *             "internet_access": "wlan",
+                         *             "air_conditioning": "no",
+                         *             "internet_access:fee": "yes"
+                         *           },
+                         *           "image": null,
+                         *           "status": "active",
+                         *           "verification": "unverified",
+                         *           "confidence": 0.5,
+                         *           "last_verified_at": null,
+                         *           "updated_at": "2026-12-29T10:41:33.144Z",
                          *           "distance_m": null
                          *         }
                          *       ],
@@ -239,18 +398,27 @@ export interface paths {
                          *               "name": "Adum"
                          *             }
                          *           },
+                         *           "address": "Adum, Kumasi, Ashanti",
                          *           "digital_address": null,
+                         *           "plus_code": "6CRWM9VG+FJ",
+                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=6.6937257,-1.6234282",
                          *           "attributes": {
                          *             "religion": "christian",
                          *             "wikidata": "Q386380",
                          *             "denomination": "methodist",
                          *             "denomination_from": "name"
                          *           },
+                         *           "image": {
+                         *             "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Wesley%20Methodist%20Cathedral%2C%20Kumasi%2C%20Ghana.jpg?width=1024",
+                         *             "source": "wikidata",
+                         *             "license": "CC BY-SA 3.0",
+                         *             "attribution": "ZSM / Wikimedia Commons"
+                         *           },
                          *           "status": "active",
                          *           "verification": "unverified",
                          *           "confidence": 0.55,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-21T15:19:15.421Z",
+                         *           "updated_at": "2026-12-24T00:40:48.277Z",
                          *           "distance_m": null
                          *         }
                          *       ],
@@ -373,11 +541,15 @@ export interface paths {
                          *               "name": "Dagbandabo Fong"
                          *             }
                          *           },
+                         *           "address": "Dagbandabo Fong, Tamale, Northern",
                          *           "digital_address": null,
+                         *           "plus_code": "6CXXC525+PH",
+                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=9.401801,-0.8411023",
                          *           "attributes": {
                          *             "phone": "+233240462537",
                          *             "religion": "muslim"
                          *           },
+                         *           "image": null,
                          *           "status": "active",
                          *           "verification": "corroborated",
                          *           "confidence": 0.75,
@@ -477,7 +649,9 @@ export interface paths {
                          *           "id": "gh_pl_2s47pjy9tbr1",
                          *           "name": "Ecobank",
                          *           "display_name": "Ecobank",
-                         *           "alt_names": [],
+                         *           "alt_names": [
+                         *             "Ecobank - Kantamanto Branch"
+                         *           ],
                          *           "category": "finance.bank",
                          *           "location": {
                          *             "lat": 5.5486113,
@@ -503,30 +677,30 @@ export interface paths {
                          *               "name": "Korle Dudor"
                          *             }
                          *           },
+                         *           "address": "Zongo Lane, Korle Dudor, Accra, Greater Accra",
                          *           "digital_address": null,
+                         *           "plus_code": "6CQXGQXP+C4",
+                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.5486113,-0.2146632",
                          *           "attributes": {
                          *             "brand": "Ecobank",
-                         *             "operator": "Ecobank Ghana PLC",
-                         *             "opening_hours": "Mo-Fr 08:30-16:00; Sa 09:00-14:00; PH off",
-                         *             "phone": [
-                         *               "+233302681146"
+                         *             "email": [
+                         *               "ecobankenquiries@ecobank.com"
                          *             ],
-                         *             "website": "https://ecobank.com/gh",
-                         *             "has_atm": true,
-                         *             "institution": {
-                         *               "name": "Ecobank Ghana",
-                         *               "slug": "ecobank-ghana",
-                         *               "type": "bank",
-                         *               "logo": "/logos/ecobank-ghana.png",
-                         *               "ussd": "*770#",
-                         *               "swift": "ECOCGHAC"
-                         *             }
+                         *             "phone": [
+                         *               "+233 30 267 8243",
+                         *               "+233 30 267 8245"
+                         *             ],
+                         *             "street": "Zongo Lane",
+                         *             "website": "https://ecobank.com/gh/",
+                         *             "operator": "Ecobank Ghana PLC",
+                         *             "opening_hours": "Mo-Fr 08:30-16:00; Sa 09:00-14:00; PH off"
                          *           },
+                         *           "image": null,
                          *           "status": "active",
                          *           "verification": "unverified",
                          *           "confidence": 0.6,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-21T14:23:11.314Z",
+                         *           "updated_at": "2026-12-29T10:42:08.659Z",
                          *           "distance_m": null
                          *         }
                          *       ],
@@ -621,7 +795,9 @@ export interface paths {
                          *           "id": "gh_pl_5tmvp1p33xh4",
                          *           "name": "Absa ATM",
                          *           "display_name": "Absa ATM",
-                         *           "alt_names": [],
+                         *           "alt_names": [
+                         *             "Barclays"
+                         *           ],
                          *           "category": "finance.atm",
                          *           "location": {
                          *             "lat": 5.6222561,
@@ -647,17 +823,29 @@ export interface paths {
                          *               "name": "Shiashie"
                          *             }
                          *           },
+                         *           "address": "Tetteh Quarshie Interchange, Shiashie, La-Dade-Kotopon, Greater Accra",
                          *           "digital_address": null,
+                         *           "plus_code": "6CQXJRCG+WP",
+                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.6222561,-0.1732067",
                          *           "attributes": {
                          *             "brand": "Absa",
+                         *             "email": [
+                         *               "service.excellence.GH@absa.africa"
+                         *             ],
+                         *             "phone": [
+                         *               "+233 30 242 9150"
+                         *             ],
+                         *             "street": "Tetteh Quarshie Interchange",
+                         *             "website": "https://www.absa.com.gh",
                          *             "operator": "Absa",
                          *             "opening_hours": "24/7"
                          *           },
+                         *           "image": null,
                          *           "status": "active",
                          *           "verification": "unverified",
                          *           "confidence": 0.6,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-21T14:23:08.723Z",
+                         *           "updated_at": "2026-12-29T10:42:07.140Z",
                          *           "distance_m": 79
                          *         }
                          *       ],
@@ -743,6 +931,65 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
+                        /**
+                         * @example {
+                         *       "data": [
+                         *         {
+                         *           "id": "gh_pl_q33vac97cd5c",
+                         *           "name": "Giosap Forex Bureau",
+                         *           "display_name": "Giosap Forex Bureau",
+                         *           "alt_names": [],
+                         *           "category": "finance.forex_bureau",
+                         *           "location": {
+                         *             "lat": 5.5906416,
+                         *             "lng": -0.1813762
+                         *           },
+                         *           "area": {
+                         *             "region": {
+                         *               "id": "GH-AA",
+                         *               "name": "Greater Accra"
+                         *             },
+                         *             "district": {
+                         *               "id": "gh_ds_v3ctxvddek1m",
+                         *               "name": "Ayawaso West Municipal District",
+                         *               "type": "municipal"
+                         *             },
+                         *             "locality": {
+                         *               "id": "gh_lc_mzp54ahp2zn1",
+                         *               "name": "La",
+                         *               "type": "town"
+                         *             },
+                         *             "neighbourhood": {
+                         *               "id": "gh_lc_e7v2ykeevv8x",
+                         *               "name": "Sawaba"
+                         *             }
+                         *           },
+                         *           "address": "Sawaba, Ayawaso West, Greater Accra",
+                         *           "digital_address": null,
+                         *           "plus_code": "6CQXHRR9+7C",
+                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.5906416,-0.1813762",
+                         *           "attributes": {
+                         *             "email": [
+                         *               "giosapforexbureaulimited@gmail.com"
+                         *             ],
+                         *             "phone": [
+                         *               "+233 24 842 5604"
+                         *             ],
+                         *             "website": "https://www.giosap.com/",
+                         *             "wheelchair": "limited"
+                         *           },
+                         *           "image": null,
+                         *           "status": "active",
+                         *           "verification": "unverified",
+                         *           "confidence": 0.6,
+                         *           "last_verified_at": null,
+                         *           "updated_at": "2026-12-29T10:42:06.742Z",
+                         *           "distance_m": null
+                         *         }
+                         *       ],
+                         *       "next_cursor": null
+                         *     }
+                         */
                         "application/json": components["schemas"]["PlaceList"];
                     };
                 };
@@ -824,6 +1071,63 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
+                        /**
+                         * @example {
+                         *       "data": [
+                         *         {
+                         *           "id": "gh_pl_t135te3qqa7g",
+                         *           "name": "Brightness Plus Ventures",
+                         *           "display_name": "Brightness Plus Ventures",
+                         *           "alt_names": [],
+                         *           "category": "finance.mobile_money",
+                         *           "location": {
+                         *             "lat": 5.5855485,
+                         *             "lng": -0.2067484
+                         *           },
+                         *           "area": {
+                         *             "region": {
+                         *               "id": "GH-AA",
+                         *               "name": "Greater Accra"
+                         *             },
+                         *             "district": {
+                         *               "id": "gh_ds_mtcg2qgzc5xt",
+                         *               "name": "Ayawaso North Municipal District",
+                         *               "type": "municipal"
+                         *             },
+                         *             "locality": {
+                         *               "id": "gh_lc_kmt11z8kscbq",
+                         *               "name": "Accra",
+                         *               "type": "city"
+                         *             },
+                         *             "neighbourhood": {
+                         *               "id": "gh_lc_xncw3777j4pa",
+                         *               "name": "Accra New Town"
+                         *             }
+                         *           },
+                         *           "address": "Nii Sentse Street, Accra New Town, Accra, Greater Accra",
+                         *           "digital_address": null,
+                         *           "plus_code": "6CQXHQPV+68",
+                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.5855485,-0.2067484",
+                         *           "attributes": {
+                         *             "phone": [
+                         *               "+233244279058"
+                         *             ],
+                         *             "street": "Nii Sentse Street",
+                         *             "network": "MTN Mobile Money",
+                         *             "opening_hours": "Mo-Fr 09:00-17:00"
+                         *           },
+                         *           "image": null,
+                         *           "status": "active",
+                         *           "verification": "unverified",
+                         *           "confidence": 0.6,
+                         *           "last_verified_at": null,
+                         *           "updated_at": "2026-12-26T15:16:42.038Z",
+                         *           "distance_m": null
+                         *         }
+                         *       ],
+                         *       "next_cursor": null
+                         *     }
+                         */
                         "application/json": components["schemas"]["PlaceList"];
                     };
                 };
@@ -945,20 +1249,25 @@ export interface paths {
                          *               "name": "Adum"
                          *             }
                          *           },
+                         *           "address": "Adum, Kumasi, Ashanti",
                          *           "digital_address": null,
+                         *           "plus_code": "6CRWM9WC+P3",
+                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=6.6967953,-1.6297951",
                          *           "attributes": {
                          *             "website": "http://www.kathhsp.org",
                          *             "wikidata": "Q6428308",
                          *             "emergency": "yes",
                          *             "ownership": "government",
+                         *             "facility_type": "Teaching Hospital",
                          *             "emergency_from": "tag",
                          *             "ownership_from": "name"
                          *           },
+                         *           "image": null,
                          *           "status": "active",
-                         *           "verification": "unverified",
-                         *           "confidence": 0.55,
+                         *           "verification": "corroborated",
+                         *           "confidence": 0.73,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-21T16:31:51.993Z",
+                         *           "updated_at": "2026-12-22T15:20:33.337Z",
                          *           "distance_m": 920
                          *         }
                          *       ],
@@ -1080,11 +1389,15 @@ export interface paths {
                          *             },
                          *             "neighbourhood": null
                          *           },
+                         *           "address": "Pong Tamale, Northern",
                          *           "digital_address": null,
+                         *           "plus_code": "6CXXM5J9+7X",
+                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=9.6806869,-0.8300194",
                          *           "attributes": {
                          *             "ownership": "government",
                          *             "ownership_from": "name"
                          *           },
+                         *           "image": null,
                          *           "status": "active",
                          *           "verification": "unverified",
                          *           "confidence": 0.55,
@@ -1211,8 +1524,12 @@ export interface paths {
                          *               "name": "Airport West"
                          *             }
                          *           },
+                         *           "address": "Airport West, Ayawaso West, Greater Accra",
                          *           "digital_address": null,
+                         *           "plus_code": "6CQXJR89+M6",
+                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.6166671,-0.181997",
                          *           "attributes": {},
+                         *           "image": null,
                          *           "status": "active",
                          *           "verification": "unverified",
                          *           "confidence": 0.55,
@@ -1341,13 +1658,19 @@ export interface paths {
                          *               "name": "Airport City"
                          *             }
                          *           },
+                         *           "address": "Airport City, La-Dade-Kotopon, Greater Accra",
                          *           "digital_address": null,
-                         *           "attributes": {},
+                         *           "plus_code": "6CQXJR4F+X8",
+                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.6074516,-0.1766364",
+                         *           "attributes": {
+                         *             "phone": "+233302773906"
+                         *           },
+                         *           "image": null,
                          *           "status": "active",
-                         *           "verification": "unverified",
-                         *           "confidence": 0.55,
+                         *           "verification": "corroborated",
+                         *           "confidence": 0.75,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-21T16:17:20.144Z",
+                         *           "updated_at": "2026-12-23T17:46:45.905Z",
                          *           "distance_m": 1221
                          *         }
                          *       ],
@@ -1473,10 +1796,14 @@ export interface paths {
                          *               "name": "Ridge"
                          *             }
                          *           },
+                         *           "address": "Ridge, Accra, Greater Accra",
                          *           "digital_address": null,
+                         *           "plus_code": "6CQXHR64+QX",
+                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.5619149,-0.192567",
                          *           "attributes": {
                          *             "agency": "passport"
                          *           },
+                         *           "image": null,
                          *           "status": "active",
                          *           "verification": "unverified",
                          *           "confidence": 0.55,
@@ -1604,16 +1931,26 @@ export interface paths {
                          *               "name": "Accra Central"
                          *             }
                          *           },
+                         *           "address": "Accra Central, Accra, Greater Accra",
                          *           "digital_address": null,
+                         *           "plus_code": "6CQXGQWW+63",
+                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.545502,-0.2048258",
                          *           "attributes": {
+                         *             "phone": "+233302667706",
                          *             "wikidata": "Q1513611",
                          *             "court_level": "supreme"
                          *           },
+                         *           "image": {
+                         *             "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Supreme%20Court%20of%20Ghana.jpg?width=1024",
+                         *             "source": "wikidata",
+                         *             "license": "CC BY-SA 2.0",
+                         *             "attribution": "Guido Sohne from Accra, Ghana / Wikimedia Commons"
+                         *           },
                          *           "status": "active",
-                         *           "verification": "unverified",
-                         *           "confidence": 0.55,
+                         *           "verification": "corroborated",
+                         *           "confidence": 0.75,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-21T16:17:20.371Z",
+                         *           "updated_at": "2026-12-24T00:40:27.884Z",
                          *           "distance_m": null
                          *         }
                          *       ],
@@ -1652,7 +1989,7 @@ export interface paths {
         /**
          * Hotels, guest houses and resorts
          * @description Places to stay: hotels, guest houses, lodges and motels, and beach and holiday resorts.
-         *     Student hostels are left out.
+         *     Student hostels are under `/v1/student-hostels`.
          *
          *     Places to stay near Cape Coast: `type=hotel,guest_house,resort&near=5.1053,-1.2466`.
          *
@@ -1704,6 +2041,67 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
+                        /**
+                         * @example {
+                         *       "data": [
+                         *         {
+                         *           "id": "gh_pl_7jnsccjvd53j",
+                         *           "name": "Kempinski Hotel Gold Coast City",
+                         *           "display_name": "Kempinski Hotel Gold Coast City",
+                         *           "alt_names": [],
+                         *           "category": "tourism.hotel",
+                         *           "location": {
+                         *             "lat": 5.5537864,
+                         *             "lng": -0.1966239
+                         *           },
+                         *           "area": {
+                         *             "region": {
+                         *               "id": "GH-AA",
+                         *               "name": "Greater Accra"
+                         *             },
+                         *             "district": {
+                         *               "id": "gh_ds_q9dpna6p9zb4",
+                         *               "name": "Korle-Klottey Municipal District",
+                         *               "type": "municipal"
+                         *             },
+                         *             "locality": {
+                         *               "id": "gh_lc_kmt11z8kscbq",
+                         *               "name": "Accra",
+                         *               "type": "city"
+                         *             },
+                         *             "neighbourhood": {
+                         *               "id": "gh_lc_hqzzarcsz0a1",
+                         *               "name": "Ministerial Area"
+                         *             }
+                         *           },
+                         *           "address": "66 Gamel Abdel Nasser Road, Ministerial Area, Accra, Greater Accra",
+                         *           "digital_address": null,
+                         *           "plus_code": "6CQXHR33+G9",
+                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.5537864,-0.1966239",
+                         *           "attributes": {
+                         *             "brand": "Kempinski",
+                         *             "email": [
+                         *               "reservations.accra@kempinski.com"
+                         *             ],
+                         *             "phone": [
+                         *               "+233 242 436000"
+                         *             ],
+                         *             "street": "Gamel Abdel Nasser Road",
+                         *             "website": "https://www.kempinski.com/en/accra/hotel-gold-coast-city/",
+                         *             "house_number": "66"
+                         *           },
+                         *           "image": null,
+                         *           "status": "active",
+                         *           "verification": "unverified",
+                         *           "confidence": 0.55,
+                         *           "last_verified_at": null,
+                         *           "updated_at": "2026-12-26T15:16:42.038Z",
+                         *           "distance_m": null
+                         *         }
+                         *       ],
+                         *       "next_cursor": null
+                         *     }
+                         */
                         "application/json": components["schemas"]["PlaceList"];
                     };
                 };
@@ -1734,17 +2132,22 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Heritage sites, museums, parks and beaches
+         * Heritage sites, museums, beaches and the arts
          * @description Places to see: the castles and coastal forts, chiefs’ palaces, museums, national parks and
-         *     forest reserves, waterfalls and beaches. Hotels and other places to stay are under
-         *     `/v1/accommodation`.
+         *     forest reserves, waterfalls and beaches. Also places for the arts: cultural centres,
+         *     theatres and cinemas.
+         *
+         *     Arts and entertainment only: `type=arts_centre,theatre,cinema`.
+         *
+         *     Hotels and other places to stay are under `/v1/accommodation`, and town parks and gardens
+         *     under `/v1/parks`.
          *
          *     Combine with `near=lat,lng` (closest first), `q` (name search), and area filters (`region`, `district`, `locality`, `neighbourhood`).
          */
         get: {
             parameters: {
                 query?: {
-                    /** @description One or more of: heritage, museum, park, attraction, beach. */
+                    /** @description One or more of: heritage, museum, park, attraction, beach, arts_centre, theatre, cinema. */
                     type?: string;
                     /** @description Search by name. Tolerates typos: `achimota`, `prempe`. */
                     q?: string;
@@ -1817,17 +2220,26 @@ export interface paths {
                          *             },
                          *             "neighbourhood": null
                          *           },
+                         *           "address": "Cape Coast, Central",
                          *           "digital_address": null,
+                         *           "plus_code": "6CQW4Q35+FJ",
+                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.1036866,-1.2409744",
                          *           "attributes": {
                          *             "heritage": "1",
                          *             "wikidata": "Q1254826",
                          *             "wikimedia_commons": "Category:Cape Coast Castle"
                          *           },
+                         *           "image": {
+                         *             "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cape%20Coast%20Castle%2C%20Cape%20Coast%2C%20Ghana.JPG?width=1024",
+                         *             "source": "wikidata",
+                         *             "license": "CC BY-SA 3.0",
+                         *             "attribution": "Rjruiziii / Wikimedia Commons"
+                         *           },
                          *           "status": "active",
                          *           "verification": "unverified",
                          *           "confidence": 0.55,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-21T19:05:00.518Z",
+                         *           "updated_at": "2026-12-24T00:22:38.701Z",
                          *           "distance_m": null
                          *         }
                          *       ],
@@ -1952,20 +2364,30 @@ export interface paths {
                          *               "name": "Airport City"
                          *             }
                          *           },
+                         *           "address": "Liberation Road, Airport City, Ayawaso West, Greater Accra",
                          *           "digital_address": "G4-007-8127",
+                         *           "plus_code": "6CQXHRV9+QQ",
+                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.5944459,-0.1805073",
                          *           "attributes": {
                          *             "brand": "MTN",
-                         *             "phone": "+233 24 430 0000",
+                         *             "email": [
+                         *               "customercare.gh@mtn.com"
+                         *             ],
+                         *             "phone": [
+                         *               "+233 24 430 0000"
+                         *             ],
+                         *             "street": "Liberation Road",
                          *             "network": "mtn",
                          *             "website": "https://mtn.com.gh/",
                          *             "operator": "Scancom PLC (MTN Ghana)",
                          *             "opening_hours": "Mo-Fr 08:00-17:00; Sa 10:00-15:00"
                          *           },
+                         *           "image": null,
                          *           "status": "active",
                          *           "verification": "unverified",
                          *           "confidence": 0.55,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-21T19:04:59.028Z",
+                         *           "updated_at": "2026-12-26T15:16:42.038Z",
                          *           "distance_m": null
                          *         }
                          *       ],
@@ -2087,8 +2509,12 @@ export interface paths {
                          *               "name": "Adum"
                          *             }
                          *           },
+                         *           "address": "Adum, Kumasi, Ashanti",
                          *           "digital_address": null,
+                         *           "plus_code": "6CRWM9XG+FQ",
+                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=6.6986629,-1.6230163",
                          *           "attributes": {},
+                         *           "image": null,
                          *           "status": "active",
                          *           "verification": "unverified",
                          *           "confidence": 0.55,
@@ -2187,6 +2613,69 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
+                        /**
+                         * @example {
+                         *       "data": [
+                         *         {
+                         *           "id": "gh_pl_5d7neyy590pe",
+                         *           "name": "Ispace Foundation",
+                         *           "display_name": "Ispace Foundation",
+                         *           "alt_names": [
+                         *             "ISpace"
+                         *           ],
+                         *           "category": "business.coworking",
+                         *           "location": {
+                         *             "lat": 5.6395506,
+                         *             "lng": -0.0932266
+                         *           },
+                         *           "area": {
+                         *             "region": {
+                         *               "id": "GH-AA",
+                         *               "name": "Greater Accra"
+                         *             },
+                         *             "district": {
+                         *               "id": "gh_ds_ra2n81py2wjn",
+                         *               "name": "Tema West Municipal District",
+                         *               "type": "municipal"
+                         *             },
+                         *             "locality": {
+                         *               "id": "gh_lc_9j3zk5daesbf",
+                         *               "name": "Sakumono",
+                         *               "type": "town"
+                         *             },
+                         *             "neighbourhood": {
+                         *               "id": "gh_lc_rk819p1kf9cb",
+                         *               "name": "Baatsona"
+                         *             }
+                         *           },
+                         *           "address": "14 Otu Adzin Road, Baatsona, Tema West, Greater Accra",
+                         *           "digital_address": null,
+                         *           "plus_code": "6CQXJWQ4+RP",
+                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.6395506,-0.0932266",
+                         *           "attributes": {
+                         *             "email": [
+                         *               "info@ispacegh.com"
+                         *             ],
+                         *             "phone": [
+                         *               "0302779757"
+                         *             ],
+                         *             "street": "Otu Adzin Road",
+                         *             "website": "https://www.ispacegh.com/",
+                         *             "house_number": "14",
+                         *             "internet_access": "wlan"
+                         *           },
+                         *           "image": null,
+                         *           "status": "active",
+                         *           "verification": "corroborated",
+                         *           "confidence": 0.73,
+                         *           "last_verified_at": null,
+                         *           "updated_at": "2026-12-26T15:16:42.038Z",
+                         *           "distance_m": null
+                         *         }
+                         *       ],
+                         *       "next_cursor": null
+                         *     }
+                         */
                         "application/json": components["schemas"]["PlaceList"];
                     };
                 };
@@ -2268,6 +2757,62 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
+                        /**
+                         * @example {
+                         *       "data": [
+                         *         {
+                         *           "id": "gh_pl_m56brtzz6xs6",
+                         *           "name": "Fraga Oil (Tema Outlet)",
+                         *           "display_name": "Fraga Oil (Tema Outlet)",
+                         *           "alt_names": [],
+                         *           "category": "transport.fuel_station",
+                         *           "location": {
+                         *             "lat": 5.6609386,
+                         *             "lng": -0.0024863
+                         *           },
+                         *           "area": {
+                         *             "region": {
+                         *               "id": "GH-AA",
+                         *               "name": "Greater Accra"
+                         *             },
+                         *             "district": {
+                         *               "id": "gh_ds_4w5t8az49n5p",
+                         *               "name": "Tema Metropolitan District",
+                         *               "type": "metropolitan"
+                         *             },
+                         *             "locality": {
+                         *               "id": "gh_lc_47bc771gkqgk",
+                         *               "name": "Tema",
+                         *               "type": "city"
+                         *             },
+                         *             "neighbourhood": {
+                         *               "id": "gh_lc_705athgpz3mh",
+                         *               "name": "Community 4"
+                         *             }
+                         *           },
+                         *           "address": "Valco Roundabout, Community 4, Tema, Greater Accra",
+                         *           "digital_address": null,
+                         *           "plus_code": "6CQXMX6X+92",
+                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.6609386,-0.0024863",
+                         *           "attributes": {
+                         *             "brand": "Fraga Oil",
+                         *             "street": "Valco Roundabout",
+                         *             "website": "https://fragaoil.com/",
+                         *             "operator": "Fraga Oil Company Limited",
+                         *             "opening_hours": "24/7"
+                         *           },
+                         *           "image": null,
+                         *           "status": "active",
+                         *           "verification": "unverified",
+                         *           "confidence": 0.6,
+                         *           "last_verified_at": null,
+                         *           "updated_at": "2026-12-26T15:16:42.038Z",
+                         *           "distance_m": null
+                         *         }
+                         *       ],
+                         *       "next_cursor": null
+                         *     }
+                         */
                         "application/json": components["schemas"]["PlaceList"];
                     };
                 };
@@ -2349,6 +2894,337 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
+                        /**
+                         * @example {
+                         *       "data": [
+                         *         {
+                         *           "id": "gh_pl_04bt0pgr6twj",
+                         *           "name": "Prempeh II Library",
+                         *           "display_name": "Prempeh II Library",
+                         *           "alt_names": [],
+                         *           "category": "civic.library",
+                         *           "location": {
+                         *             "lat": 6.6752105,
+                         *             "lng": -1.5729983
+                         *           },
+                         *           "area": {
+                         *             "region": {
+                         *               "id": "GH-AH",
+                         *               "name": "Ashanti"
+                         *             },
+                         *             "district": {
+                         *               "id": "gh_ds_hbb01r51cdaa",
+                         *               "name": "Oforikrom Municipal District",
+                         *               "type": "municipal"
+                         *             },
+                         *             "locality": {
+                         *               "id": "gh_lc_pd8cxp7t1182",
+                         *               "name": "Kumasi",
+                         *               "type": "city"
+                         *             },
+                         *             "neighbourhood": {
+                         *               "id": "gh_lc_hj0bhnmjha5d",
+                         *               "name": "Four Star Estates"
+                         *             }
+                         *           },
+                         *           "address": "Prempeh II Link, Four Star Estates, Kumasi, Ashanti",
+                         *           "digital_address": null,
+                         *           "plus_code": "6CRWMCGG+3R",
+                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=6.6752105,-1.5729983",
+                         *           "attributes": {
+                         *             "street": "Prempeh II Link",
+                         *             "toilets": "yes",
+                         *             "operator": "KNUST",
+                         *             "wheelchair": "yes",
+                         *             "opening_hours": "Mo-Sa 09:00-22:00",
+                         *             "operator:type": "public",
+                         *             "changing_table": "no",
+                         *             "internet_access": "wlan",
+                         *             "internet_access:fee": "customers"
+                         *           },
+                         *           "image": null,
+                         *           "status": "active",
+                         *           "verification": "unverified",
+                         *           "confidence": 0.6,
+                         *           "last_verified_at": null,
+                         *           "updated_at": "2026-12-26T15:16:42.038Z",
+                         *           "distance_m": null
+                         *         }
+                         *       ],
+                         *       "next_cursor": null
+                         *     }
+                         */
+                        "application/json": components["schemas"]["PlaceList"];
+                    };
+                };
+                /** @description Invalid parameters */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/parks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Parks, gardens and playgrounds
+         * @description Town parks, public and botanical gardens, and playgrounds. School fields are left out, and
+         *     national parks and reserves are under `/v1/tourism?type=park`.
+         *
+         *     Playgrounds only: `type=playground`.
+         *
+         *     Combine with `near=lat,lng` (closest first), `q` (name search), and area filters (`region`, `district`, `locality`, `neighbourhood`).
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description One or more of: park, playground. */
+                    type?: string;
+                    /** @description Search by name. Tolerates typos: `achimota`, `prempe`. */
+                    q?: string;
+                    /** @description Only places near this point, closest first: `lat,lng`. */
+                    near?: string;
+                    /** @description Search radius in metres when `near` is set (max 50 km). */
+                    radius?: number;
+                    /** @description Region id or slug */
+                    region?: string;
+                    /** @description District id or slug, like `accra-metropolitan`. */
+                    district?: string;
+                    /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
+                    locality?: string;
+                    /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
+                    neighbourhood?: string;
+                    /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
+                    digital_address?: string;
+                    /** @description Only places with at least this confidence (0–1). */
+                    min_confidence?: number | null;
+                    /** @description Only places that have a photo (`has_image=true`). */
+                    has_image?: boolean | null;
+                    /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
+                    include_unverified?: boolean | null;
+                    /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
+                    updated_since?: string;
+                    /** @description Results per page (max 100). */
+                    limit?: number;
+                    /** @description The `next_cursor` from the previous page. Not used with `near` or `q`. */
+                    cursor?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Matching places */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        /**
+                         * @example {
+                         *       "data": [
+                         *         {
+                         *           "id": "gh_pl_m4rhehb43zr9",
+                         *           "name": "Aburi Botanic Gardens",
+                         *           "display_name": "Aburi Botanic Gardens",
+                         *           "alt_names": [],
+                         *           "category": "civic.park",
+                         *           "location": {
+                         *             "lat": 5.8542755,
+                         *             "lng": -0.1768253
+                         *           },
+                         *           "area": {
+                         *             "region": {
+                         *               "id": "GH-EP",
+                         *               "name": "Eastern"
+                         *             },
+                         *             "district": {
+                         *               "id": "gh_ds_j8xa9b2rcxws",
+                         *               "name": "Akuapim South District",
+                         *               "type": "district"
+                         *             },
+                         *             "locality": {
+                         *               "id": "gh_lc_63ya6w014evt",
+                         *               "name": "Aburi",
+                         *               "type": "town"
+                         *             },
+                         *             "neighbourhood": null
+                         *           },
+                         *           "address": "Aburi, Eastern",
+                         *           "digital_address": null,
+                         *           "plus_code": "6CQXVR3F+P7",
+                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.8542755,-0.1768253",
+                         *           "attributes": {
+                         *             "wikidata": "Q4055198"
+                         *           },
+                         *           "image": null,
+                         *           "status": "active",
+                         *           "verification": "unverified",
+                         *           "confidence": 0.5,
+                         *           "last_verified_at": null,
+                         *           "updated_at": "2026-12-29T10:41:38.759Z",
+                         *           "distance_m": null
+                         *         }
+                         *       ],
+                         *       "next_cursor": null
+                         *     }
+                         */
+                        "application/json": components["schemas"]["PlaceList"];
+                    };
+                };
+                /** @description Invalid parameters */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/community-centres": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Community and social centres
+         * @description Community centres, social centres and parish halls. Conference centres and event venues are
+         *     under `/v1/workspaces?type=event_space`.
+         *
+         *     Combine with `near=lat,lng` (closest first), `q` (name search), and area filters (`region`, `district`, `locality`, `neighbourhood`).
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Search by name. Tolerates typos: `achimota`, `prempe`. */
+                    q?: string;
+                    /** @description Only places near this point, closest first: `lat,lng`. */
+                    near?: string;
+                    /** @description Search radius in metres when `near` is set (max 50 km). */
+                    radius?: number;
+                    /** @description Region id or slug */
+                    region?: string;
+                    /** @description District id or slug, like `accra-metropolitan`. */
+                    district?: string;
+                    /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
+                    locality?: string;
+                    /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
+                    neighbourhood?: string;
+                    /** @description GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it. */
+                    digital_address?: string;
+                    /** @description Only places with at least this confidence (0–1). */
+                    min_confidence?: number | null;
+                    /** @description Only places that have a photo (`has_image=true`). */
+                    has_image?: boolean | null;
+                    /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
+                    include_unverified?: boolean | null;
+                    /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
+                    updated_since?: string;
+                    /** @description Results per page (max 100). */
+                    limit?: number;
+                    /** @description The `next_cursor` from the previous page. Not used with `near` or `q`. */
+                    cursor?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Matching places */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        /**
+                         * @example {
+                         *       "data": [
+                         *         {
+                         *           "id": "gh_pl_thdb9ftscptw",
+                         *           "name": "Enchi Community Centre",
+                         *           "display_name": "Enchi Community Centre",
+                         *           "alt_names": [],
+                         *           "category": "civic.community_centre",
+                         *           "location": {
+                         *             "lat": 5.8215243,
+                         *             "lng": -2.8223946
+                         *           },
+                         *           "area": {
+                         *             "region": {
+                         *               "id": "GH-WN",
+                         *               "name": "Western North"
+                         *             },
+                         *             "district": {
+                         *               "id": "gh_ds_k3kxwv2vqk8r",
+                         *               "name": "Aowin Municipal District",
+                         *               "type": "municipal"
+                         *             },
+                         *             "locality": {
+                         *               "id": "gh_lc_68j2h24tv6fx",
+                         *               "name": "Enchi",
+                         *               "type": "town"
+                         *             },
+                         *             "neighbourhood": {
+                         *               "id": "gh_lc_wjyv0541qs0w",
+                         *               "name": "Akutubo"
+                         *             }
+                         *           },
+                         *           "address": "65 Annor Assemah High Street, Akutubo, Aowin, Western North",
+                         *           "digital_address": null,
+                         *           "plus_code": "6CQVR5CH+J2",
+                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.8215243,-2.8223946",
+                         *           "attributes": {
+                         *             "phone": [
+                         *               "+233 24 665 7110"
+                         *             ],
+                         *             "street": "Annor Assemah High Street",
+                         *             "operator": "Aowin Municipal Assembly",
+                         *             "house_number": "65",
+                         *             "opening_hours": "24/7"
+                         *           },
+                         *           "image": null,
+                         *           "status": "active",
+                         *           "verification": "unverified",
+                         *           "confidence": 0.5,
+                         *           "last_verified_at": null,
+                         *           "updated_at": "2026-12-29T10:41:35.939Z",
+                         *           "distance_m": null
+                         *         }
+                         *       ],
+                         *       "next_cursor": null
+                         *     }
+                         */
                         "application/json": components["schemas"]["PlaceList"];
                     };
                 };
@@ -2431,6 +3307,67 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
+                        /**
+                         * @example {
+                         *       "data": [
+                         *         {
+                         *           "id": "gh_pl_h503b3a9a8bm",
+                         *           "name": "Public toilet",
+                         *           "display_name": "Public toilet",
+                         *           "alt_names": [],
+                         *           "category": "civic.toilet",
+                         *           "location": {
+                         *             "lat": 5.1199809,
+                         *             "lng": -1.2924759
+                         *           },
+                         *           "area": {
+                         *             "region": {
+                         *               "id": "GH-CP",
+                         *               "name": "Central"
+                         *             },
+                         *             "district": {
+                         *               "id": "gh_ds_44bw7y7p7mvy",
+                         *               "name": "Cape Coast Metropolitan District",
+                         *               "type": "metropolitan"
+                         *             },
+                         *             "locality": {
+                         *               "id": "gh_lc_nvkj29yaq7s1",
+                         *               "name": "Cape Coast",
+                         *               "type": "city"
+                         *             },
+                         *             "neighbourhood": {
+                         *               "id": "gh_lc_y7379yk8w6cb",
+                         *               "name": "Kwapro"
+                         *             }
+                         *           },
+                         *           "address": "2 University Avenue, Kwapro, Cape Coast, Central",
+                         *           "digital_address": null,
+                         *           "plus_code": "6CQW4P95+X2",
+                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.1199809,-1.2924759",
+                         *           "attributes": {
+                         *             "fee": "no",
+                         *             "access": "yes",
+                         *             "street": "University Avenue",
+                         *             "wheelchair": "yes",
+                         *             "house_number": "2",
+                         *             "opening_hours": "24/7",
+                         *             "changing_table": "no",
+                         *             "toilets:disposal": "flush",
+                         *             "toilets:position": "seated",
+                         *             "toilets:handwashing": "yes"
+                         *           },
+                         *           "image": null,
+                         *           "status": "active",
+                         *           "verification": "unverified",
+                         *           "confidence": 0.6,
+                         *           "last_verified_at": null,
+                         *           "updated_at": "2026-12-26T15:16:42.038Z",
+                         *           "distance_m": 3
+                         *         }
+                         *       ],
+                         *       "next_cursor": null
+                         *     }
+                         */
                         "application/json": components["schemas"]["PlaceList"];
                     };
                 };
@@ -2475,7 +3412,7 @@ export interface paths {
             parameters: {
                 query?: {
                     /** @description A category or a group: `education` matches every school; `finance.atm` only ATMs. */
-                    category?: "business" | "business.coworking" | "business.event_space" | "business.hub" | "civic" | "civic.library" | "civic.toilet" | "education" | "education.childcare" | "education.college" | "education.college.education" | "education.college.nursing" | "education.school" | "education.school.basic" | "education.school.jhs" | "education.school.kindergarten" | "education.school.primary" | "education.school.shs" | "education.tvet" | "education.university" | "education.university.technical" | "emergency" | "emergency.ambulance" | "emergency.fire_station" | "emergency.police" | "finance" | "finance.atm" | "finance.bank" | "finance.forex_bureau" | "finance.mobile_money" | "government" | "government.assembly" | "government.ministry" | "government.office" | "government.post_office" | "government.prison" | "health" | "health.chemical_seller" | "health.chps" | "health.clinic" | "health.dentist" | "health.eye_clinic" | "health.hospital" | "health.laboratory" | "health.maternity" | "health.pharmacy" | "health.polyclinic" | "justice" | "justice.court" | "religion" | "religion.church" | "religion.mosque" | "religion.other" | "shopping" | "shopping.mall" | "shopping.market" | "shopping.supermarket" | "telecom" | "telecom.service_centre" | "tourism" | "tourism.attraction" | "tourism.beach" | "tourism.guest_house" | "tourism.heritage" | "tourism.hotel" | "tourism.museum" | "tourism.park" | "tourism.resort" | "transport" | "transport.fuel_station" | "transport.lorry_station";
+                    category?: "business" | "business.coworking" | "business.event_space" | "business.hub" | "civic" | "civic.community_centre" | "civic.library" | "civic.park" | "civic.playground" | "civic.toilet" | "culture" | "culture.arts_centre" | "culture.cinema" | "culture.theatre" | "education" | "education.childcare" | "education.college" | "education.college.education" | "education.college.nursing" | "education.hostel" | "education.school" | "education.school.basic" | "education.school.jhs" | "education.school.kindergarten" | "education.school.primary" | "education.school.shs" | "education.training" | "education.tvet" | "education.university" | "education.university.technical" | "emergency" | "emergency.ambulance" | "emergency.fire_station" | "emergency.police" | "finance" | "finance.atm" | "finance.bank" | "finance.forex_bureau" | "finance.mobile_money" | "government" | "government.assembly" | "government.ministry" | "government.office" | "government.post_office" | "government.prison" | "health" | "health.chemical_seller" | "health.chps" | "health.clinic" | "health.dentist" | "health.eye_clinic" | "health.hospital" | "health.laboratory" | "health.maternity" | "health.pharmacy" | "health.polyclinic" | "justice" | "justice.court" | "religion" | "religion.church" | "religion.mosque" | "religion.other" | "shopping" | "shopping.mall" | "shopping.market" | "shopping.supermarket" | "telecom" | "telecom.service_centre" | "tourism" | "tourism.attraction" | "tourism.beach" | "tourism.guest_house" | "tourism.heritage" | "tourism.hotel" | "tourism.museum" | "tourism.park" | "tourism.resort" | "transport" | "transport.fuel_station" | "transport.lorry_station";
                     /** @description Search by name. Tolerates typos: `achimota`, `prempe`. */
                     q?: string;
                     /** @description Only places near this point, closest first: `lat,lng`. */

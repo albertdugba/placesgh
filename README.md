@@ -1,18 +1,24 @@
-<h1>
+<h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.svg">
     <img src="docs/brand/logo-light.svg" alt="PlacesGH" height="48">
   </picture>
 </h1>
 
-**An open dataset and API for places in Ghana.**
+<p align="center"><strong>An open dataset and API for places in Ghana.</strong></p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/@placesgh/sdk"><img src="https://img.shields.io/npm/v/%40placesgh%2Fsdk?label=sdk&color=f2693c&labelColor=17120a" alt="SDK version on npm"></a>
+  <a href="https://github.com/albertdugba/placesgh/actions/workflows/sdk.yml"><img src="https://img.shields.io/github/actions/workflow/status/albertdugba/placesgh/sdk.yml?branch=main&label=build&labelColor=17120a" alt="SDK build status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-f2693c?labelColor=17120a" alt="Licence: MIT"></a>
+</p>
 
 It lists schools, churches, mosques, banks, savings & loans, microfinance companies, ATMs, hospitals, clinics, pharmacies, police stations, courts, government offices, markets, hotels and more. Each place sits in its region, district and town or neighbourhood.
 
 PlacesGH is an independent open-source project, not affiliated with or endorsed by the Government of Ghana.
 
 <p align="center">
-  <a href="https://placesgh.dev/#playground"><img src="docs/images/live-map-ipad.webp" width="900" alt="PlacesGH's live map on an iPad: opening a school in Accra, searching for Achimota, then opening Achimota School with its photo, Plus Code and directions"></a>
+  <a href="https://placesgh.dev/#playground"><img src="docs/images/live-map-ipad.webp" width="900" alt="PlacesGH's live map on an iPad: finding the University of Ghana, Cape Coast Castle and Asafo Market in Kumasi by kind, level and city"></a>
 </p>
 
 ## The API
@@ -30,10 +36,11 @@ Every list endpoint takes `near=lat,lng` (sort by distance), `q=` (typo-tolerant
 | `/v1/emergency`                                                  | `type` (`police`, `fire`, `ambulance`)              |
 | `/v1/government`                                                 | `type`, `agency`                                    |
 | `/v1/courts`                                                     | `level`                                             |
-| `/v1/accommodation`, `/v1/tourism`, `/v1/markets`                | `type`                                              |
+| `/v1/accommodation`, `/v1/tourism`, `/v1/markets`, `/v1/parks`   | `type`                                              |
 | `/v1/telecom`                                                    | `network`                                           |
 | `/v1/workspaces`                                                 | `type` (`coworking`, `hub`, `event_space`), `brand` |
 | `/v1/fuel-stations`                                              | `brand`                                             |
+| `/v1/student-hostels`, `/v1/community-centres`                   | None                                                |
 | `/v1/libraries`, `/v1/toilets`                                   | None                                                |
 | `/v1/places`, `/v1/places/{id}`                                  | `category`                                          |
 | `/v1/regions`, `/v1/districts`, `/v1/localities`                 | `region`, `type`                                    |

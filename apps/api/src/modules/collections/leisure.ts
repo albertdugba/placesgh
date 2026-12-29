@@ -16,6 +16,9 @@ const TOURISM_TYPES = {
   park: 'tourism.park',
   attraction: 'tourism.attraction',
   beach: 'tourism.beach',
+  arts_centre: 'culture.arts_centre',
+  theatre: 'culture.theatre',
+  cinema: 'culture.cinema',
 } as const;
 
 const TOURISM_KEYS = Object.keys(TOURISM_TYPES);
@@ -34,11 +37,12 @@ export const accommodation = defineCollection({
   summary: 'Hotels, guest houses and resorts',
   description: describe(
     'Places to stay: hotels, guest houses, lodges and motels, and beach and holiday resorts.',
-    'Student hostels are left out.',
+    'Student hostels are under `/v1/student-hostels`.',
     '',
     'Places to stay near Cape Coast: `type=hotel,guest_house,resort&near=5.1053,-1.2466`.',
   ),
   base: { categories: Object.values(ACCOMMODATION_TYPES) },
+  example: EXAMPLES.accommodation,
   query: {
     type: listOf(ACCOMMODATION_KEYS, 'type')
       .optional()
@@ -50,11 +54,16 @@ export const accommodation = defineCollection({
 export const tourism = defineCollection({
   path: '/tourism',
   tag: 'Tourism',
-  summary: 'Heritage sites, museums, parks and beaches',
+  summary: 'Heritage sites, museums, beaches and the arts',
   description: describe(
     'Places to see: the castles and coastal forts, chiefs’ palaces, museums, national parks and',
-    'forest reserves, waterfalls and beaches. Hotels and other places to stay are under',
-    '`/v1/accommodation`.',
+    'forest reserves, waterfalls and beaches. Also places for the arts: cultural centres,',
+    'theatres and cinemas.',
+    '',
+    'Arts and entertainment only: `type=arts_centre,theatre,cinema`.',
+    '',
+    'Hotels and other places to stay are under `/v1/accommodation`, and town parks and gardens',
+    'under `/v1/parks`.',
   ),
   base: { categories: Object.values(TOURISM_TYPES) },
   example: EXAMPLES.tourism,

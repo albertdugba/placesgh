@@ -1,0 +1,256 @@
+---
+import map from '../../data/map.json';
+import RequestBar from './RequestBar.astro';
+
+const [minLng, maxLat] = map.origin;
+
+const PAD = 6;
+
+const viewBox = `${-PAD} ${-PAD} ${map.width + PAD * 2} ${map.height + PAD * 2}`;
+
+const POINTS = [
+  { name: 'Kumasi', point: '6.6885,-1.6244' },
+  { name: 'Keta', point: '5.9175,0.9879' },
+  { name: 'Larabanga', point: '9.2206,-1.8597' },
+  { name: 'Paga', point: '10.9925,-1.1130' },
+];
+---
+
+<section id="where" class="where" data-tone="dark" data-where-demo>
+  <div class="wrap grid">
+    <svg
+      class="ghana"
+      viewBox={viewBox}
+      data-ghana
+      data-min-lng={minLng}
+      data-max-lat={maxLat}
+      data-scale={map.scale}
+      role="img"
+      aria-label="Map of Ghana's regions. Click a spot to look it up, or use the town buttons."
+    >
+      <rect x={-PAD} y={-PAD} width={map.width + PAD * 2} height={map.height + PAD * 2} fill="transparent"></rect>
+      {map.regions.map(({ id, d }) => <path class="region" data-region={id} d={d} />)}
+      <g class="marker" data-pin>
+        <circle class="pulse" r="9"></circle>
+        <circle class="dot" r="7"></circle>
+      </g>
+    </svg>
+
+    <div class="side">
+      <h2>Which district is this?</h2>
+      <p class="lead">Pick any spot on the map. The API turns a GPS point into its town, district and region.</p>
+
+      <div class="points" role="group" aria-label="Jump to a town">
+        {
+          POINTS.map(({ name, point }, index) => (
+            <button type="button" data-point={point} aria-pressed={index === 0 ? 'true' : 'false'}>
+              {name}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="answer" aria-live="polite">
+        <p class="headline" data-headline></p>
+        <dl data-details hidden>
+          <div><dt>Town</dt><dd data-area="locality"></dd></div>
+          <div><dt>District</dt><dd data-area="district"></dd></div>
+          <div><dt>Region</dt><dd data-area="region"></dd></div>
+        </dl>
+        <p data-outside hidden>PlacesGH only covers Ghana, so points outside it come back empty.</p>
+        <p data-status></p>
+      </div>
+    </div>
+
+    <div class="request"><RequestBar /></div>
+  </div>
+</section>
+
+<script>
+  import { setUpWhere } from '../../lib/demos/where';
+
+  setUpWhere(document.querySelector<HTMLElement>('[data-where-demo]')!);
+</script>
+
+<style>
+  .where {
+    background: var(--brand-ink);
+    color: #fff;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3rem) clamp(2rem, 7vw, 7rem);
+    align-items: center;
+  }
+  .ghana {
+    display: block;
+    width: 100%;
+    max-height: 680px;
+    cursor: crosshair;
+  }
+  .region {
+    fill: var(--brand);
+    stroke: var(--brand-ink);
+    stroke-width: 1.4;
+    transition: fill 0.2s ease;
+  }
+  .region[data-active] {
+    fill: #fff;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .region:not([data-active]):hover {
+      fill: var(--brand-pale);
+    }
+  }
+  .marker {
+    pointer-events: none;
+  }
+  .dot {
+    fill: var(--brand-ink);
+    stroke: var(--brand);
+    stroke-width: 3;
+  }
+  .pulse {
+    fill: none;
+    stroke: var(--brand-ink);
+    stroke-width: 2;
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pulse {
+      animation: pulse 2s var(--ease) infinite;
+    }
+  }
+  @keyframes pulse {
+    from {
+      opacity: 0.8;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(3);
+    }
+  }
+  h2 {
+    font-size: clamp(2.5rem, 4.6vw, 4.25rem);
+    line-height: 0.94;
+    color: #fff;
+  }
+  .lead {
+    max-width: 42ch;
+    margin: 1.1rem 0 0;
+    font-size: 1.125rem;
+    color: #d9d4c8;
+  }
+  .points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1.5rem;
+  }
+  .points button {
+    min-height: 40px;
+    padding: 0 0.95rem;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.1);
+    color: #fff;
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .points button[aria-pressed='true'] {
+    background: var(--brand);
+    color: var(--brand-ink);
+  }
+  @media (pointer: coarse) {
+    .points button {
+      min-height: 44px;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .points button:not([aria-pressed='true']):hover {
+      background: rgb(255 255 255 / 0.18);
+    }
+  }
+  .answer {
+    min-height: 330px;
+    margin-top: 2.25rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid rgb(255 255 255 / 0.16);
+  }
+  .answer p {
+    margin: 0;
+  }
+  .answer .headline {
+    margin-bottom: 1.25rem;
+    overflow-wrap: anywhere;
+    font-size: clamp(3rem, 6.4vw, 6rem);
+    font-stretch: 78%;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 0.92;
+    text-wrap: balance;
+    color: var(--brand);
+  }
+  dl {
+    margin: 0;
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    padding-block: 0.6rem;
+    border-top: 1px solid rgb(255 255 255 / 0.16);
+  }
+  dt {
+    color: #b9b2a3;
+  }
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  .request {
+    --bar-bg: rgb(255 255 255 / 0.06);
+    --bar-line: transparent;
+    --bar-text: #fff;
+    --bar-muted: #b9b2a3;
+    grid-column: 1 / -1;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 18px;
+  }
+  .where :focus-visible {
+    outline-color: var(--brand);
+  }
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .side {
+      display: contents;
+    }
+    h2 {
+      order: -3;
+    }
+    .lead {
+      order: -2;
+      margin-top: -1rem;
+    }
+    .ghana {
+      order: -1;
+      max-height: 60svh;
+    }
+    .points,
+    .answer {
+      margin-top: 0;
+    }
+    .answer {
+      min-height: 270px;
+    }
+    .where {
+      scroll-margin-top: 40px;
+    }
+  }
+</style>

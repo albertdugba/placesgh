@@ -94,6 +94,9 @@ const tourismTypes: [string, string][] = [
   ['park', 'Parks and reserves'],
   ['attraction', 'Attractions'],
   ['beach', 'Beaches'],
+  ['arts_centre', 'Arts and cultural centres'],
+  ['theatre', 'Theatres'],
+  ['cinema', 'Cinemas'],
 ];
 
 const networks: [string, string][] = [
@@ -174,6 +177,7 @@ const levels: [string, string][] = [
   ['nursing_college', 'Nursing college'],
   ['university', 'University'],
   ['tertiary', 'All tertiary'],
+  ['training', 'Training centres'],
 ];
 
 // Every category, grouped, for the "add a missing place" form.
@@ -190,7 +194,8 @@ const GROUP_NAMES: Record<string, string> = {
   tourism: 'Tourism and places to stay',
   transport: 'Transport',
   business: 'Workspaces and venues',
-  civic: 'Libraries and toilets',
+  culture: 'Arts and entertainment',
+  civic: 'Community places',
 };
 const categoriesByPrefix = Object.groupBy(categories, (category) => category.id.split('.')[0]!);
 
@@ -651,7 +656,7 @@ const cities: [string, string][] = [
   .panel[data-mode='add'] ~ .stage :global(canvas) {
     cursor: crosshair;
   }
-  /* Where the pin is: a gold pin, the area on up to two lines, then the coordinates. */
+  /* Where the pin is: a brand-coloured pin, the area on up to two lines, then the coordinates. */
   .pin-info {
     display: flex;
     align-items: center;

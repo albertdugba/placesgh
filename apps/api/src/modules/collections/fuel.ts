@@ -1,5 +1,6 @@
 import { z } from '@hono/zod-openapi';
 import { defineCollection } from './define';
+import { EXAMPLES } from './examples';
 import { describe } from './params';
 
 const BRAND_MIN = 2;
@@ -18,6 +19,7 @@ export const fuelStations = defineCollection({
   summary: 'Fuel and petrol stations',
   description: describe('Petrol and diesel filling stations. Filter by brand with `brand=goil`.'),
   base: { category: 'transport.fuel_station' },
+  example: EXAMPLES.fuelStations,
   query: brandParam,
   filters: (query) => ({ brand: query.brand }),
 });

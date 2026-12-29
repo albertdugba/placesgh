@@ -38,6 +38,7 @@ export const forexBureaus = defineCollection({
   summary: 'Forex bureaus',
   description: describe('Forex bureaus (bureaux de change).'),
   base: { category: 'finance.forex_bureau' },
+  example: EXAMPLES.forexBureaus,
 });
 
 export const mobileMoney = defineCollection({
@@ -46,6 +47,7 @@ export const mobileMoney = defineCollection({
   summary: 'Mobile money agents',
   description: describe('Mobile money agents (MTN MoMo, Telecel Cash, AT Money).'),
   base: { category: 'finance.mobile_money' },
+  example: EXAMPLES.mobileMoney,
   query: bankParam,
   filters: (query) => ({ brand: query.bank }),
 });

@@ -1,5 +1,6 @@
 import { z } from '@hono/zod-openapi';
 import { defineCollection } from './define';
+import { EXAMPLES } from './examples';
 import { categoriesOf, describe, listOf } from './params';
 
 const TAG = 'Workspaces and venues';
@@ -27,6 +28,7 @@ export const workspaces = defineCollection({
     'Narrow with `type`: `type=coworking`, or `type=hub,event_space`.',
   ),
   base: { categories: Object.values(WORKSPACE_TYPES) },
+  example: EXAMPLES.workspaces,
   query: {
     type: listOf(WORKSPACE_KEYS, 'type')
       .optional()

@@ -11,7 +11,7 @@ const MAX_PHOTO_DISTANCE_M = 1000;
 
 export const satelliteImage = ({ lat, lng }: Place['location']) =>
   MAPBOX_TOKEN
-    ? `https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/static/pin-s+f5c542(${lng},${lat})/${lng},${lat},17.6,0/300x150@2x?access_token=${MAPBOX_TOKEN}`
+    ? `https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/static/pin-s+f2693c(${lng},${lat})/${lng},${lat},17.6,0/300x150@2x?access_token=${MAPBOX_TOKEN}`
     : null;
 
 function commonsFile(file: string): Photo {

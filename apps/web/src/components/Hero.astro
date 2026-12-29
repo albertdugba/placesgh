@@ -1,19 +1,19 @@
 ---
 import { DOCS_URL } from '../config';
 import coverage from '../data/coverage.json';
-import { formatCount } from '../lib/format';
+import { formatThousands } from '../lib/format';
 import LiveMap from './LiveMap.astro';
 
 const INSTALL = 'npm i @placesgh/sdk';
 ---
 
-<section class="hero" data-tone="gold">
+<section class="hero" data-tone="brand">
   <div class="wrap grid">
     <div class="intro">
-      <h1>Ghana's places, in one open API.</h1>
+      <h1><span>Ghana's places,</span> <span>in one free open API.</span></h1>
       <p class="lead">
-        {formatCount(coverage.total)} schools, hospitals, banks, churches and more. Search by name, sort by distance, filter by
-        district.
+        <span>Over {formatThousands(coverage.total)} schools, hospitals, banks, churches and more.</span>
+        <span>Start without a key. Get a free key for higher limits.</span>
       </p>
       <div class="cta">
         <a class="btn primary" href={DOCS_URL}>Read the docs</a>
@@ -45,11 +45,19 @@ const INSTALL = 'npm i @placesgh/sdk';
 </script>
 
 <style>
+  h1 span {
+    display: block;
+    text-wrap: balance;
+  }
+  .lead span {
+    display: block;
+    text-wrap: pretty;
+  }
   .hero {
     padding-block: calc(86px + clamp(0.75rem, 1.4vw, 1.25rem)) clamp(2.5rem, 4vw, 3.5rem);
     overflow-x: clip;
-    background: var(--sun);
-    color: var(--sun-ink);
+    background: var(--brand);
+    color: var(--brand-ink);
   }
   .grid {
     display: grid;
@@ -63,7 +71,7 @@ const INSTALL = 'npm i @placesgh/sdk';
     color: inherit;
   }
   .lead {
-    max-width: 42ch;
+    max-width: 38rem;
     margin: 1.75rem 0 0;
     font-size: clamp(1.1rem, 1.6vw, 1.4rem);
     line-height: 1.5;
@@ -75,16 +83,16 @@ const INSTALL = 'npm i @placesgh/sdk';
     margin-top: 2rem;
   }
   .btn {
-    border-color: var(--sun-ink);
-    color: var(--sun-ink);
+    border-color: var(--brand-ink);
+    color: var(--brand-ink);
   }
   .btn.primary {
-    background: var(--sun-ink);
+    background: var(--brand-ink);
     color: #fff;
   }
   @media (hover: hover) and (pointer: fine) {
     .btn.primary:hover {
-      background: #3a301d;
+      background: #3b2a22;
   }
   }
   .install {
@@ -107,7 +115,7 @@ const INSTALL = 'npm i @placesgh/sdk';
     margin-inline: auto;
   }
   .btn:focus-visible {
-    outline-color: var(--sun-ink);
+    outline-color: var(--brand-ink);
   }
   @media (max-width: 900px) {
     .hero {

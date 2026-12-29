@@ -1,0 +1,35 @@
+---
+import MoreToBuild from '../components/demos/MoreToBuild.astro';
+import SearchDemo from '../components/demos/SearchDemo.astro';
+import SpacesDemo from '../components/demos/SpacesDemo.astro';
+import ToiletDemo from '../components/demos/ToiletDemo.astro';
+import WhereDemo from '../components/demos/WhereDemo.astro';
+import Footer from '../components/Footer.astro';
+import Nav from '../components/Nav.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Demos: things to build with PlacesGH"
+  description="Try a place search, a public toilet finder, a directory of post offices, libraries and workspaces and a district lookup running on the live PlacesGH API, then copy the code."
+>
+  <Nav />
+  <main id="main">
+    <SearchDemo />
+    <SpacesDemo />
+    <ToiletDemo />
+    <WhereDemo />
+    <MoreToBuild />
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  import { holdLinkedSection } from '../lib/demos/hold-section';
+  import { followSections } from '../lib/demos/section-hash';
+
+  const page = document.querySelector<HTMLElement>('#main')!;
+
+  holdLinkedSection(page);
+  followSections(page);
+</script>

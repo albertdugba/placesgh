@@ -14,6 +14,7 @@ const columns: { title: string; items: [string, string][] }[] = [
     title: 'Places',
     items: [
       ['/v1/schools', DOCS_URL],
+      ['/v1/student-hostels', DOCS_URL],
       ['/v1/churches', DOCS_URL],
       ['/v1/mosques', DOCS_URL],
       ['/v1/hospitals', DOCS_URL],
@@ -23,6 +24,8 @@ const columns: { title: string; items: [string, string][] }[] = [
       ['/v1/tourism', DOCS_URL],
       ['/v1/accommodation', DOCS_URL],
       ['/v1/libraries', DOCS_URL],
+      ['/v1/parks', DOCS_URL],
+      ['/v1/community-centres', DOCS_URL],
       ['/v1/toilets', DOCS_URL],
     ],
   },
@@ -49,6 +52,7 @@ const columns: { title: string; items: [string, string][] }[] = [
       ['/v1/localities', DOCS_URL],
       ['/v1/where', DOCS_URL],
       ['/v1/places', DOCS_URL],
+      ['/v1/categories', DOCS_URL],
       ['/v1/stats', DOCS_URL],
     ],
   },
@@ -169,7 +173,7 @@ const columns: { title: string; items: [string, string][] }[] = [
     position: relative;
     overflow: hidden;
     --footer-green: #138a57;
-    background: var(--sun-ink);
+    background: var(--brand-ink);
     padding-block: clamp(2.5rem, 5vw, 4rem) 2rem;
   }
   .cols {

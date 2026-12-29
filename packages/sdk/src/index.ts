@@ -64,6 +64,7 @@ export function createClient({ baseUrl = DEFAULT_BASE_URL, apiKey }: ClientOptio
     },
 
     schools: list('/v1/schools'),
+    studentHostels: list('/v1/student-hostels'),
     churches: list('/v1/churches'),
     mosques: list('/v1/mosques'),
 
@@ -88,6 +89,8 @@ export function createClient({ baseUrl = DEFAULT_BASE_URL, apiKey }: ClientOptio
     workspaces: list('/v1/workspaces'),
     fuelStations: list('/v1/fuel-stations'),
     libraries: list('/v1/libraries'),
+    parks: list('/v1/parks'),
+    communityCentres: list('/v1/community-centres'),
     toilets: list('/v1/toilets'),
 
     where: (lat: number, lng: number) => unwrap(api.GET('/v1/where', { params: { query: { lat, lng } } })),

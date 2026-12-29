@@ -1,5 +1,11 @@
 # @placesgh/sdk
 
+<p>
+  <a href="https://www.npmjs.com/package/@placesgh/sdk"><img src="https://img.shields.io/npm/v/%40placesgh%2Fsdk?label=sdk&color=f2693c&labelColor=17120a" alt="SDK version on npm"></a>
+  <a href="https://github.com/albertdugba/placesgh/actions/workflows/sdk.yml"><img src="https://img.shields.io/github/actions/workflow/status/albertdugba/placesgh/sdk.yml?branch=main&label=build&labelColor=17120a" alt="SDK build status"></a>
+  <a href="https://github.com/albertdugba/placesgh/blob/main/LICENSE"><img src="https://img.shields.io/badge/licence-MIT-f2693c?labelColor=17120a" alt="Licence: MIT"></a>
+</p>
+
 TypeScript client for the [PlacesGH API](https://placesgh.dev) — open data on places in Ghana (schools, banks, hospitals, courts, markets and more).
 
 The client is fully typed from the API's own OpenAPI document, so request parameters and responses can't drift from the server. It runs in Node, browsers and edge runtimes (anywhere `fetch` is available).
@@ -46,12 +52,12 @@ const placesgh = createClient({
 Every list method accepts the shared filters `near`, `q`, `region`, `district`, `locality`, `neighbourhood`, plus its own (see the [API reference](https://docs.placesgh.dev)).
 
 - `places.list(query)`, `places.get(id)`
-- `schools`, `churches`, `mosques`
+- `schools`, `studentHostels`, `churches`, `mosques`
 - `banks`, `atms`, `forexBureaus`, `mobileMoney`
 - `hospitals`, `clinics`, `pharmacies`
 - `emergency`, `government`, `courts`
 - `accommodation`, `tourism`, `telecom`, `markets`
-- `workspaces`, `fuelStations`, `libraries`, `toilets`
+- `workspaces`, `fuelStations`, `libraries`, `parks`, `communityCentres`, `toilets`
 - `where(lat, lng)`, `regions()`, `districts(query)`, `localities(query)`
 
 ## Upgrading from 0.1

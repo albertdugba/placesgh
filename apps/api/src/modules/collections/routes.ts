@@ -1,16 +1,17 @@
 import { createRouter } from '../../lib/router';
 import { atms, banks, forexBureaus, mobileMoney } from './banking';
-import { libraries, toilets } from './civic';
+import { communityCentres, libraries, parks, toilets } from './civic';
 import { fuelStations } from './fuel';
 import { clinics, hospitals, pharmacies } from './health';
 import { accommodation, markets, telecom, tourism } from './leisure';
 import { courts, emergency, government } from './public-services';
-import { schools } from './schools';
+import { schools, studentHostels } from './schools';
 import { workspaces } from './workspaces';
 import { churches, mosques } from './worship';
 
 const collections = [
   schools,
+  studentHostels,
   churches,
   mosques,
   banks,
@@ -30,6 +31,8 @@ const collections = [
   workspaces,
   fuelStations,
   libraries,
+  parks,
+  communityCentres,
   toilets,
 ];
 

@@ -24,6 +24,8 @@ const GHANA_BOUNDS: [[number, number], [number, number]] = [
 
 const COPIED_FOR_MS = 1500;
 
+const brandColor = () => getComputedStyle(document.documentElement).getPropertyValue('--brand').trim();
+
 // With a Mapbox token the map uses Mapbox Standard, with 3D buildings and lighting;
 // without one, MapLibre and OpenFreeMap, tilted, with extruded buildings.
 function createMap(gl: MapLibrary, container: HTMLElement) {
@@ -63,7 +65,7 @@ async function createPlayground(root: HTMLElement): Promise<Playground> {
       maxWidth: '300px',
       className: 'og-popup',
     }),
-    pin: new gl.Marker({ color: '#f5c542', scale: 0.7 }),
+    pin: new gl.Marker({ color: brandColor(), scale: 0.7 }),
     state: { kind: 'schools', basemap: 'satellite', places: [] },
     one,
     all,

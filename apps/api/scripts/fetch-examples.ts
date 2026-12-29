@@ -27,6 +27,16 @@ const EXAMPLES: Record<string, Example> = {
   tourism: { id: 'gh_pl_fmnsdj604trr', name: 'Cape Coast Castle' },
   telecom: { id: 'gh_pl_1y27g2vsp32p', name: 'MTN Service Centre' },
   markets: { id: 'gh_pl_hak1jqkpeh7w', name: 'Kejetia' },
+  studentHostels: { id: 'gh_pl_d74qygk0spr7', name: 'Otumfuo Osei Tutu II Hostel' },
+  forexBureaus: { id: 'gh_pl_q33vac97cd5c', name: 'Giosap Forex Bureau' },
+  mobileMoney: { id: 'gh_pl_t135te3qqa7g', name: 'Brightness Plus Ventures' },
+  accommodation: { id: 'gh_pl_7jnsccjvd53j', name: 'Kempinski Hotel Gold Coast City' },
+  workspaces: { id: 'gh_pl_5d7neyy590pe', name: 'Ispace Foundation' },
+  fuelStations: { id: 'gh_pl_m56brtzz6xs6', name: 'Fraga Oil' },
+  libraries: { id: 'gh_pl_04bt0pgr6twj', name: 'Prempeh II Library' },
+  parks: { id: 'gh_pl_m4rhehb43zr9', name: 'Aburi Botanic Gardens' },
+  communityCentres: { id: 'gh_pl_thdb9ftscptw', name: 'Enchi Community Centre' },
+  toilets: { id: 'gh_pl_h503b3a9a8bm', name: 'Public toilet', near: '5.1200,-1.2925' },
 };
 
 async function fetchExample({ id, name, near }: Example) {

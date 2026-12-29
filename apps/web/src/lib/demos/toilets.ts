@@ -1,71 +1,65 @@
-import { currentPosition, getPlaces, latestOnly, type Place, type Point, parsePoint, pointText, UNREACHABLE } from './api';
+import { currentPosition, latestOnly, type Place, type Point, parsePoint, UNREACHABLE } from './api';
 import { all, one, pressOnly, whenNear } from './dom';
-import { bearing, isNearGhana } from './geo';
+import { bearing } from './geo';
 import { sdkCode, setUpRequestBar, showRequest } from './request-bar';
+import { toiletFacts } from './toilet-facts';
 import { createScene, type Scene } from './toilet-scene';
+import { findToilets, isInGhana, NEARBY, toiletsCode, toiletsPath } from './toilet-search';
 import { findWalk, pointAt, stepAt, type Walk } from './walk';
 
-type Phase = 'loading' | 'ready' | 'walking' | 'arrived';
+type Phase = 'loading' | 'choosing' | 'ready' | 'far' | 'walking' | 'arrived';
 
-type State = { from: Point; places: Place[]; walk?: Walk; scene?: Scene; phase: Phase; along: number; frame: number };
+type Start = { point: Point; button?: HTMLElement; outside: string };
 
-const RADIUS = 2000;
-const LIMIT = 20;
+type State = {
+  from: Point;
+  places: Place[];
+  selected: number;
+  walk?: Walk;
+  scene?: Scene;
+  phase: Phase;
+  along: number;
+  frame: number;
+};
+
+const WALKABLE_METRES = 3500;
 const LOOK_AHEAD_METRES = 22;
 const APPROACH_MS = 1700;
 const MS_PER_METRE = 34;
 const TURN_SPEED = 0.06;
 
-const NOT_PUBLIC = ['customers', 'private', 'no'];
-
 const BUTTON: Record<Phase, string> = {
   loading: 'Finding the way',
+  choosing: 'Finding the way',
+  far: 'Too far to walk',
   ready: 'Walk me there',
   walking: 'Stop',
   arrived: 'Walk it again',
 };
 
-const pathFor = (from: Point) => `/v1/toilets?near=${pointText(from)}&radius=${RADIUS}&limit=${LIMIT}`;
-
-const codeFor = (from: Point) =>
-  sdkCode(
-    'const { data } = await placesgh.toilets({',
-    `  near: '${pointText(from)}',`,
-    `  radius: ${RADIUS},`,
-    `  limit: ${LIMIT},`,
-    '});',
-    '',
-    'const [closest] = data;',
-    'console.log(closest?.location, closest?.directions_url);',
-  );
-
-const isPublic = ({ attributes }: Place) => !NOT_PUBLIC.includes(String((attributes as Record<string, unknown>).access));
-
 const turnBetween = (from: number, to: number) => ((((to - from) % 360) + 540) % 360) - 180;
 
 const roundedMetres = (metres: number) => `${Math.round(metres / 5) * 5} m`;
 
+const kilometres = (metres: number) => `${(metres / 1000).toFixed(metres < 10_000 ? 1 : 0)} km`;
+
 const durationFor = ({ metres }: Walk) => Math.min(20_000, Math.max(8000, metres * MS_PER_METRE));
-
-function detailsOf(place: Place) {
-  const facts = place.attributes as Record<string, unknown>;
-  const cost = { yes: 'Paid', no: 'Free' }[String(facts.fee)];
-
-  return [place.address, cost, facts.wheelchair === 'yes' && 'Wheelchair access'].filter(Boolean).join(' · ');
-}
 
 export function setUpToilets(root: HTMLElement) {
   const bar = setUpRequestBar(root);
   const spots = all(root, '[data-spot]');
   const locate = one<HTMLButtonElement>(root, '[data-locate]');
   const go = one<HTMLButtonElement>(root, '[data-go]');
+  const pick = one<HTMLButtonElement>(root, '[data-pick]');
+  const choices = [...spots, locate, pick];
+  const checkStart = latestOnly(isInGhana);
   const status = one(root, '[data-status]');
   const big = one(root, '[data-big]');
   const line = one(root, '[data-line]');
   const arrow = one(root, '[data-arrow]');
-  const getLatest = latestOnly(getPlaces);
+  const getLatest = latestOnly(findToilets);
   const getWalk = latestOnly(({ from, to }: { from: Point; to: Point }) => findWalk(from, to));
-  const state: State = { from: parsePoint(spots[0]!.dataset.spot!), places: [], phase: 'loading', along: 0, frame: 0 };
+  const state: State = { from: parsePoint(spots[0]!.dataset.spot!), places: [], selected: 0, phase: 'loading', along: 0, frame: 0 };
 
   function enter(phase: Phase) {
     state.phase = phase;
@@ -83,9 +77,14 @@ export function setUpToilets(root: HTMLElement) {
     if (phase !== 'arrived') arrow.style.rotate = `${bearing(here, there) - scene.bearing()}deg`;
   }
 
+  function showDistance(walk: Walk) {
+    big.textContent = kilometres(walk.metres);
+    line.textContent = state.selected === 0 ? 'to the nearest one we know of' : 'away';
+  }
+
   function showSummary(walk: Walk) {
     big.textContent = `${walk.minutes} min`;
-    line.textContent = `${roundedMetres(walk.metres)} on foot`;
+    line.textContent = `${walk.metres < 1000 ? roundedMetres(walk.metres) : kilometres(walk.metres)} on foot`;
   }
 
   function stopWalking() {
@@ -152,31 +151,36 @@ export function setUpToilets(root: HTMLElement) {
     if (!state.walk) return;
 
     state.along = 0;
-    enter('ready');
-    showSummary(state.walk);
+    const isFar = state.walk.metres > WALKABLE_METRES;
+    enter(isFar ? 'far' : 'ready');
+    if (isFar) showDistance(state.walk);
+    else showSummary(state.walk);
     state.scene?.showWalk(state.walk);
   }
 
   async function select(index: number) {
     stopWalking();
     const place = state.places[index]!;
+    const { from } = state;
+    state.selected = index;
 
     one(root, '[data-name]').textContent = place.display_name;
-    one(root, '[data-details]').textContent = detailsOf(place);
+    one(root, '[data-details]').textContent = place.address ?? '';
+    one(root, '[data-facts]').textContent = toiletFacts(place.attributes as Record<string, unknown>).join(' · ');
     one<HTMLAnchorElement>(root, '[data-directions]').href = place.directions_url;
     state.scene?.select(index);
 
     const walk = await getWalk({ from: state.from, to: place.location });
-    if (!walk) return;
+    if (!walk || state.from !== from || state.phase === 'choosing') return;
     state.walk = walk;
     rest();
   }
 
   function render(places: Place[]) {
-    state.places = places.filter(isPublic);
+    state.places = places;
     state.scene?.showPlaces(state.places);
     root.toggleAttribute('data-empty', !state.places.length);
-    status.textContent = state.places.length ? '' : 'No public toilets are mapped within 2 km of here yet.';
+    status.textContent = state.places.length ? '' : 'No public toilets are mapped within 50 km of here yet. Try another spot.';
 
     if (state.places.length) {
       select(0);
@@ -187,32 +191,66 @@ export function setUpToilets(root: HTMLElement) {
   }
 
   async function load() {
+    const { from } = state;
     stopWalking();
-    showRequest(bar, { paths: [pathFor(state.from)], code: codeFor(state.from) });
+    enter('loading');
+    showRequest(bar, { paths: [toiletsPath(from, NEARBY)], code: sdkCode(...toiletsCode(from, NEARBY)) });
 
     try {
-      const page = await getLatest(pathFor(state.from));
-      if (page) render(page.data);
+      const found = await getLatest(from);
+      if (!found || state.from !== from || state.phase === 'choosing') return;
+      showRequest(bar, { paths: [toiletsPath(from, found.radius)], code: sdkCode(...toiletsCode(from, found.radius)) });
+      render(found.places);
     } catch {
+      if (state.phase === 'choosing') return;
       render([]);
       status.textContent = UNREACHABLE;
     }
+  }
+
+  function begin(point: Point, button?: HTMLElement) {
+    pressOnly(choices, button);
+    state.from = point;
+
+    return load();
+  }
+
+  async function beginInGhana({ point, button, outside }: Start) {
+    const { from, phase } = state;
+
+    try {
+      const inGhana = await checkStart(point);
+      if (inGhana === null || state.from !== from || (state.phase === 'choosing') !== (phase === 'choosing')) return;
+      if (inGhana) await begin(point, button);
+      else status.textContent = outside;
+    } catch {
+      status.textContent = UNREACHABLE;
+    }
+  }
+
+  function startAt(point: Point) {
+    if (state.phase === 'walking') return;
+
+    return beginInGhana({ point, outside: "That's outside Ghana. Tap somewhere inside it." });
+  }
+
+  function choose() {
+    if (!state.scene) return;
+
+    stopWalking();
+    pressOnly(choices, pick);
+    enter('choosing');
+    root.toggleAttribute('data-empty', true);
+    status.textContent = 'Tap where you are.';
+    state.scene.showGhana();
   }
 
   async function searchNearMe() {
     locate.disabled = true;
 
     try {
-      const here = await currentPosition();
-
-      if (!isNearGhana(here)) {
-        status.textContent = 'You seem to be outside Ghana. Pick a spot instead.';
-        return;
-      }
-
-      state.from = here;
-      pressOnly([...spots, locate], locate);
-      await load();
+      const point = await currentPosition();
+      await beginInGhana({ point, button: locate, outside: 'You seem to be outside Ghana. Pick a spot instead.' });
     } catch {
       status.textContent = "We couldn't get your location. Pick a spot instead.";
     } finally {
@@ -224,9 +262,11 @@ export function setUpToilets(root: HTMLElement) {
     await load();
 
     try {
-      state.scene = await createScene({ root, onSelect: select, onMove: aimArrow });
+      state.scene = await createScene({ root, onSelect: select, onPick: startAt, onMove: aimArrow });
+      root.toggleAttribute('data-map-ready', true);
       state.scene.showPlaces(state.places);
-      state.scene.select(0);
+      state.scene.select(state.selected);
+      if (!state.places.length) state.scene.showOnly(state.from);
       if (state.walk) state.scene.showWalk(state.walk);
     } catch {
       root.toggleAttribute('data-no-map', true);
@@ -234,15 +274,12 @@ export function setUpToilets(root: HTMLElement) {
   }
 
   for (const spot of spots) {
-    spot.addEventListener('click', () => {
-      pressOnly([...spots, locate], spot);
-      state.from = parsePoint(spot.dataset.spot!);
-      load();
-    });
+    spot.addEventListener('click', () => begin(parsePoint(spot.dataset.spot!), spot));
   }
 
   go.addEventListener('click', () => (state.phase === 'walking' ? rest() : startWalking()));
   locate.addEventListener('click', searchNearMe);
+  pick.addEventListener('click', choose);
 
   whenNear(root, start);
 }

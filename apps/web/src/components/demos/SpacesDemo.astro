@@ -13,6 +13,15 @@ const POST_SERVICES = [
 
 const KINDS = [
   {
+    path: 'workspaces',
+    method: 'workspaces',
+    type: 'coworking,hub',
+    one: 'co-working space or hub',
+    many: 'co-working spaces and hubs',
+    name: 'Co-working and hubs',
+    purpose: 'Get work done',
+  },
+  {
     path: 'government',
     method: 'government',
     type: 'post_office',
@@ -24,15 +33,6 @@ const KINDS = [
     purpose: 'Send and collect',
   },
   { path: 'libraries', method: 'libraries', one: 'library', many: 'libraries', name: 'Libraries', purpose: 'Read and study' },
-  {
-    path: 'workspaces',
-    method: 'workspaces',
-    type: 'coworking,hub',
-    one: 'co-working space or hub',
-    many: 'co-working spaces and hubs',
-    name: 'Co-working and hubs',
-    purpose: 'Get work done',
-  },
   {
     path: 'workspaces',
     method: 'workspaces',
@@ -73,7 +73,7 @@ const REGIONS = map.regions.map(({ id, name }) => ({ id, name })).toSorted((firs
       }
     </div>
 
-    <div class="services" data-services-for="post">
+    <div class="services" data-services-for="post" hidden>
       <h3>What you can do there</h3>
       <dl>
         {POST_SERVICES.map(({ name, about }) => <div><dt>{name}</dt><dd>{about}</dd></div>)}

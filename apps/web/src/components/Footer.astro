@@ -1,6 +1,7 @@
 ---
-import { DOCS_URL, GITHUB_URL } from '../config';
+import { DOCS_URL, GITHUB_URL, HOST_URL } from '../config';
 import coverage from '../data/coverage.json';
+import DekkaLogo from './DekkaLogo.astro';
 
 const updated = new Date(coverage.generated_at).toLocaleDateString('en-GH', {
   day: 'numeric',
@@ -8,7 +9,6 @@ const updated = new Date(coverage.generated_at).toLocaleDateString('en-GH', {
   year: 'numeric',
 });
 
-// The live API surface, grouped. Each one links into the reference.
 const columns: { title: string; items: [string, string][] }[] = [
   {
     title: 'Places',
@@ -121,7 +121,10 @@ const columns: { title: string; items: [string, string][] }[] = [
     </svg>
 
     <div class="bar">
-      <p class="status"><span class="dot"></span> Open data, free to use · updated {updated}</p>
+      <div class="about">
+        <p class="status"><span class="dot"></span> Open data, free to use · updated {updated}</p>
+        <p class="host">API hosted on <a href={HOST_URL}><DekkaLogo /></a></p>
+      </div>
       <p class="fine">
         Independent open-source project, not affiliated with the Government of Ghana. Place data ©
         <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL); code MIT.
@@ -259,6 +262,23 @@ const columns: { title: string; items: [string, string][] }[] = [
     background: var(--footer-green);
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--footer-green) 20%, transparent);
   }
+  .host {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0.9rem 0 0;
+    font-size: 0.875rem;
+    color: #b9c2c6;
+  }
+  .host a {
+    display: inline-flex;
+    color: var(--hi);
+  }
+  .host :global(svg) {
+    display: block;
+    width: auto;
+    height: 1.15rem;
+  }
   .fine {
     margin: 0;
     max-width: 60ch;
@@ -286,7 +306,8 @@ const columns: { title: string; items: [string, string][] }[] = [
       align-items: center;
       min-height: 44px;
     }
-    .fine a {
+    .fine a,
+    .host a {
       padding-block: 0.75rem;
     }
   }

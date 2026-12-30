@@ -41,6 +41,8 @@ const columns = {
   neighbourhoodName: neighbourhood.name,
   postcode: placePostcode,
   digitalAddress: places.digitalAddress,
+  digitalAddressCenter: places.digitalAddressCenter,
+  bounds: places.bounds,
   attributes: places.attributes,
   image: places.image,
   status: places.status,

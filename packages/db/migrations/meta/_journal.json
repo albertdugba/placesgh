@@ -99,6 +99,13 @@
       "when": 1798570622066,
       "tag": "0013_remove_place_address_source",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1798627615412,
+      "tag": "0014_address_cell_geometry",
+      "breakpoints": true
     }
   ]
 }

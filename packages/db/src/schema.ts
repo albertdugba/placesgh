@@ -14,7 +14,7 @@ import {
   timestamp,
   uniqueIndex,
 } from 'drizzle-orm/pg-core';
-import { geographyMultiPolygon, geographyPoint } from './types';
+import { geographyMultiPolygon, geographyPoint, type LngLat } from './types';
 
 export * from './auth-schema';
 
@@ -106,6 +106,13 @@ export type PlaceImage = {
   ref?: string;
 };
 
+export type AddressBounds = {
+  north: number;
+  south: number;
+  east: number;
+  west: number;
+};
+
 export const places = pgTable(
   'places',
   {
@@ -119,6 +126,8 @@ export const places = pgTable(
     localityId: text('locality_id').references(() => localities.id),
     neighbourhoodId: text('neighbourhood_id').references(() => localities.id),
     digitalAddress: text('digital_address'),
+    digitalAddressCenter: jsonb('digital_address_center').$type<LngLat>(),
+    bounds: jsonb('bounds').$type<AddressBounds>(),
     digitalAddressConfidence: integer('digital_address_confidence').notNull().default(0),
     digitalAddressVerifiedAt: timestamp('digital_address_verified_at', { withTimezone: true }),
     digitalAddressLocked: boolean('digital_address_locked').notNull().default(false),

@@ -1,38 +1,41 @@
 /*
  * PlacesGH site styles.
- * Blue bands, black and white, with heavy condensed headings like a painted
+ * Forest green, gold and ivory, with heavy condensed headings like a painted
  * sign. Monospace is only for code. `.flip` sections use the opposite palette.
  */
 :root {
   /* dark palette */
-  --d-bg: #0a0a0a;
-  --d-panel: #141414;
-  --d-raise: #1c1c1c;
+  --d-bg: #101713;
+  --d-panel: #171c19;
+  --d-raise: #21312a;
   --d-hi: #f7f7f7; /* headings */
   --d-text: #e2e2e2; /* body */
   --d-muted: #949494;
   --d-accent: #d8d8d8; /* subtitles, highlights */
   --d-line: rgb(255 255 255 / 0.14);
   --d-line-2: rgb(255 255 255 / 0.26);
-  --d-btn: #efefef;
-  --d-btn-ink: #0a0a0a;
+  --d-btn: var(--brand);
+  --d-btn-ink: #101713;
 
   /* light palette */
-  --l-bg: #fcfcfc;
+  --l-bg: #faf8f2;
   --l-panel: #ffffff;
-  --l-raise: #f3f3f3;
-  --l-hi: #0a0a0a;
+  --l-raise: #eaf5ef;
+  --l-hi: #171c19;
   --l-text: #242424;
   --l-muted: #505050;
   --l-accent: #454545;
   --l-line: rgb(0 0 0 / 0.1);
   --l-line-2: rgb(0 0 0 / 0.2);
-  --l-btn: #131313;
+  --l-btn: #006b3f;
   --l-btn-ink: #ffffff;
 
-  --brand: #58c4ee;
-  --brand-pale: #8cd8f5;
-  --brand-ink: #0c1418;
+  --forest: #006b3f;
+  --ivory: #faf8f2;
+  --sun: #e9b949;
+  --brand: #8ce1b5;
+  --brand-pale: #c2e7ce;
+  --brand-ink: #171c19;
   --query: #ffffff;
 
   --sans: "Archivo Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -68,8 +71,8 @@
   --f-line-2: var(--l-line-2);
   --f-btn: var(--l-btn);
   --f-btn-ink: var(--l-btn-ink);
-  --gold: #d8d8d8;
-  --logo: #a9e2f8;
+  --gold: var(--sun);
+  --logo: #8ce1b5;
   --green: #5fd39a;
   --red: #ff7a6b;
   --shadow: #000000;
@@ -99,10 +102,10 @@
   --f-line-2: var(--d-line-2);
   --f-btn: var(--d-btn);
   --f-btn-ink: var(--d-btn-ink);
-  --gold: #555555;
-  --logo: #333333;
-  --green: #138a57;
-  --red: #c23a2f;
+  --gold: #815600;
+  --logo: #006b3f;
+  --green: #006b3f;
+  --red: #ce1126;
   --shadow: rgb(0 0 0 / 0.14);
   color-scheme: light;
 }
@@ -147,7 +150,7 @@
   --line-2: var(--f-line-2);
   --btn: var(--f-btn);
   --btn-ink: var(--f-btn-ink);
-  --logo: #a9e2f8;
+  --logo: #8ce1b5;
   background: var(--bg);
   color: var(--text);
 }
@@ -437,3 +440,8 @@ h3 {
   }
 }
 /* biome-ignore-end lint/complexity/noImportantStyles: must override component styles */
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}

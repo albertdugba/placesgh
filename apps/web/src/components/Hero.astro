@@ -16,10 +16,10 @@ const INSTALL = 'npm i @placesgh/sdk';
         <span>Start without a key. Get a free key for higher limits.</span>
       </p>
       <div class="cta">
-        <a class="btn primary" href={DOCS_URL}>Read the docs</a>
+        <a class="btn primary" href={DOCS_URL}>Read the docs <span aria-hidden="true">→</span></a>
         <button type="button" class="btn install" data-install={INSTALL}>
           <code>{INSTALL}</code>
-          <span data-label>Copy</span>
+          <span data-label aria-live="polite">Copy</span>
         </button>
       </div>
     </div>
@@ -28,23 +28,16 @@ const INSTALL = 'npm i @placesgh/sdk';
 </section>
 
 <script>
-  const COPIED_FOR_MS = 1400;
+  import { bindCopy } from '../lib/copy-example';
 
   const button = document.querySelector<HTMLButtonElement>('[data-install]')!;
-  const label = button.querySelector<HTMLElement>('[data-label]')!;
-
-  async function copyInstall() {
-    await navigator.clipboard.writeText(button.dataset.install!);
-    label.textContent = 'Copied';
-    setTimeout(() => {
-      label.textContent = 'Copy';
-    }, COPIED_FOR_MS);
-  }
-
-  button.addEventListener('click', () => copyInstall().catch(() => {}));
+  bindCopy(button, () => button.dataset.install!, button.querySelector<HTMLElement>('[data-label]')!);
 </script>
 
 <style>
+  h1 span:first-child {
+    color: var(--green);
+  }
   h1 span {
     display: block;
     text-wrap: balance;
@@ -67,7 +60,8 @@ const INSTALL = 'npm i @placesgh/sdk';
   }
   h1 {
     font-size: clamp(3.25rem, 7.4vw, 7rem);
-    line-height: 0.9;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
     color: inherit;
   }
   .lead {
@@ -87,28 +81,40 @@ const INSTALL = 'npm i @placesgh/sdk';
     color: var(--brand-ink);
   }
   .btn.primary {
-    background: var(--brand-ink);
+    background: var(--forest);
+    border-color: var(--forest);
     color: #fff;
   }
   @media (hover: hover) and (pointer: fine) {
     .btn.primary:hover {
-      background: #263137;
+      background: #004c30;
   }
   }
   .install {
     gap: 0.9rem;
-    padding-inline: 1.1rem;
+    padding-inline: 0.85rem;
+    font-size: clamp(0.76rem, 3.6vw, 0.92rem);
     background: none;
     font-family: inherit;
     cursor: pointer;
   }
   @media (hover: hover) and (pointer: fine) {
     .install:hover {
-      background: rgb(12 20 24 / 0.08);
+      background: rgb(23 28 25 / 0.08);
   }
   }
   .install code {
     font-weight: 500;
+  }
+  .primary span {
+    transition: translate 180ms var(--ease);
+  }
+  .primary:hover span { translate: 3px 0; }
+  .install [data-label] {
+    font-weight: 600;
+    min-width: 5.2em;
+    border-left: 1px solid rgb(23 28 25 / 0.3);
+    padding-left: 0.75rem;
   }
   .map {
     width: min(100%, calc((100svh - 130px) * 0.7));

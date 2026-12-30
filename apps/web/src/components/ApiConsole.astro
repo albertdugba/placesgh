@@ -218,7 +218,7 @@ const panels = examples.map(toPanel);
         <div class="examples" role="tablist" aria-label="Example requests">
           {
             panels.map(({ example }, index) => (
-              <button type="button" role="tab" aria-selected={index === 0 ? 'true' : 'false'} data-ex={example.id}>
+              <button type="button" role="tab" id={`tab-${example.id}`} aria-controls={`panel-${example.id}`} aria-selected={index === 0 ? 'true' : 'false'} data-ex={example.id}>
                 <b>{example.label}</b>
                 <span>{example.where}</span>
               </button>
@@ -233,12 +233,12 @@ const panels = examples.map(toPanel);
 
       {
         panels.map(({ example, place, json, curl, ts, plain, trail, attrs }, index) => (
-          <div class="panel" data-panel={example.id} hidden={index !== 0}>
+          <div class="panel" role="tabpanel" tabindex="0" id={`panel-${example.id}`} aria-labelledby={`tab-${example.id}`} data-panel={example.id} hidden={index !== 0}>
             <div class="request">
               <span class="verb">GET</span>
               <code class="req curl" set:html={curl} />
               <code class="req ts" set:html={ts} />
-              <button type="button" class="copy" data-copy-curl={plain.curl} data-copy-ts={plain.ts} aria-label="Copy request">
+              <button type="button" class="copy" data-copy-curl={plain.curl} data-copy-ts={plain.ts} aria-live="polite" title="Copy request">
                 Copy
               </button>
             </div>
@@ -308,9 +308,10 @@ const panels = examples.map(toPanel);
 </section>
 
 <script>
+  import { bindCopy } from '../lib/copy-example';
+
   const ARROW_STEP: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1 };
 
-  const COPIED_FOR_MS = 1400;
 
   // Restarting the animation replays the response coming in.
   function replayEntrance(panel: HTMLElement) {
@@ -339,6 +340,12 @@ const panels = examples.map(toPanel);
       tab.addEventListener('click', () => show(tab.dataset.ex!));
 
       tab.addEventListener('keydown', (event) => {
+        if (event.key === 'Home' || event.key === 'End') {
+          event.preventDefault();
+          show(tabs.at(event.key === 'Home' ? 0 : -1)!.dataset.ex!, true);
+          return;
+        }
+
         const step = ARROW_STEP[event.key];
         if (!step) return;
 
@@ -379,15 +386,7 @@ const panels = examples.map(toPanel);
 
   function setUpCopyButtons(root: HTMLElement) {
     for (const button of root.querySelectorAll<HTMLButtonElement>('.copy')) {
-      button.addEventListener('click', async () => {
-        const text = root.dataset.lang === 'ts' ? button.dataset.copyTs : button.dataset.copyCurl;
-
-        await navigator.clipboard.writeText(text ?? '');
-        button.textContent = 'Copied';
-        setTimeout(() => {
-          button.textContent = 'Copy';
-        }, COPIED_FOR_MS);
-      });
+      bindCopy(button, () => (root.dataset.lang === 'ts' ? button.dataset.copyTs : button.dataset.copyCurl) ?? '');
     }
   }
 
@@ -414,7 +413,7 @@ const panels = examples.map(toPanel);
   .api {
     scroll-margin-top: 112px;
     padding-top: 0;
-    background: #fff;
+    background: var(--panel);
   }
   .actions {
     display: flex;
@@ -424,16 +423,16 @@ const panels = examples.map(toPanel);
 
   /* A black console in both themes: the dark palette, set on the console itself. */
   .console {
-    --panel: #0b0b0b;
-    --raise: #191919;
+    --panel: #101713;
+    --raise: #1b2b23;
     --hi: var(--d-hi);
     --text: var(--d-text);
     --muted: #b8b8b8;
-    --syn-key: #8cc8ff; /* keys, parameter names */
-    --syn-str: #a8e0a0; /* strings */
+    --syn-key: #8ce1b5; /* keys, parameter names */
+    --syn-str: #f3d48a; /* strings */
     --syn-num: #ffb86b; /* numbers */
     --syn-lit: #d4a6ff; /* true, false, null; keywords */
-    --syn-fn: #7ee0d6; /* methods */
+    --syn-fn: #8ee3cb; /* methods */
     --syn-punc: #999999; /* braces, commas */
     --accent: var(--brand);
     --line: rgb(255 255 255 / 0.16);
@@ -442,7 +441,7 @@ const panels = examples.map(toPanel);
     --card-head: #121212;
     font-family: var(--mono);
     background: var(--panel);
-    border-color: #0b0b0b;
+    border-color: #101713;
     color: var(--text);
   }
   :global([data-theme='dark']) .console {

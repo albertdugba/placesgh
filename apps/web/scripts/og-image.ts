@@ -1,4 +1,4 @@
-// Renders public/og.png, the preview shown when the site is shared.
+// Renders public/og.png and public/og-demos.png, the previews shown when the site or its demos are shared.
 // Run after `data`: pnpm --filter @placesgh/web og
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -22,16 +22,19 @@ type Query = { city: string; km: number; path: string; at: Point; total: number;
 
 type Text = { font: fontkit.Font; text: string; x: number; y: number; size: number; fill: string; tracking?: number };
 
+type Copy = { lines: { text: string; fill: string }[]; summary: string; address: string };
+
 type Tooltip = { query: Query; x: number; y: number };
 
 const WIDTH = 1200;
 const HEIGHT = 630;
 const MARGIN = 64;
 
-const BRAND = '#58c4ee';
-const BRAND_PALE = '#8cd8f5';
-const INK = '#0c1418';
-const FOUND = '#ffffff';
+const BRAND = '#8ce1b5';
+const LAND = '#faf8f2';
+const INK = '#171c19';
+const FOREST = '#006b3f';
+const FOUND = '#e9b949';
 const GREEN_BRIGHT = '#3ddc84';
 
 const MAP_HEIGHT = 582;
@@ -167,9 +170,9 @@ function mapLayer(map: MapData, queries: Query[]) {
     .join('');
 
   return `<g transform="translate(${MAP_LEFT} ${MAP_TOP}) scale(${mapScale(map)})">
-    <path d="${map.country}" fill="${BRAND_PALE}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>
-    <g fill="none" stroke="${INK}" stroke-width="0.6" opacity="0.25">${borders}</g>
-    <g fill="${INK}">${gridDots(map)}</g>
+    <path d="${map.country}" fill="${LAND}" stroke="${FOREST}" stroke-width="1.6" stroke-linejoin="round"/>
+    <g fill="none" stroke="${FOREST}" stroke-width="0.6" opacity="0.4">${borders}</g>
+    <g fill="${FOREST}">${gridDots(map)}</g>
     <g fill="${FOUND}">${found}</g>
   </g>`;
 }
@@ -186,33 +189,36 @@ function tooltipLayer({ query, x, y }: Tooltip) {
 
   return `<rect x="${x}" y="${y}" width="${right - x + TIP_PADDING}" height="${TIP_HEIGHT}" rx="12" fill="${INK}"/>
     ${drawText({ ...verb, x: left, y: y + 34, fill: '#fff' })}
-    ${drawText({ ...path, x: pathLeft, y: y + 34, fill: BRAND })}
-    ${drawText({ ...place, x: left, y: y + 63, fill: '#c7d0d5' })}
+    ${drawText({ ...path, x: pathLeft, y: y + 34, fill: FOUND })}
+    ${drawText({ ...place, x: left, y: y + 63, fill: '#c5cfc8' })}
     <circle cx="${totalLeft - 14}" cy="${y + 57}" r="4.5" fill="${GREEN_BRIGHT}"/>
     ${drawText({ ...total, x: totalLeft, y: y + 63, fill: '#fff' })}`;
 }
 
-function copyLayer(total: number) {
+function copyLayer({ lines, summary, address }: Copy) {
   const mark = readFileSync(join(root, 'scripts/mark.svg'), 'utf8')
     .replace('<svg ', `<svg x="${MARGIN}" y="54" width="50" height="50" `)
-    .replaceAll('currentColor', INK);
+    .replaceAll('currentColor', FOREST);
 
   return [
     mark,
-    drawText({ font: brand, text: 'PlacesGH', x: MARGIN + 64, y: 91, size: 36, fill: INK }),
-    drawText({ font: headline, text: "Ghana's places,", x: MARGIN - 4, y: 236, size: 106, fill: INK, tracking: -2 }),
-    drawText({ font: headline, text: 'in one free', x: MARGIN - 4, y: 334, size: 106, fill: INK, tracking: -2 }),
-    drawText({ font: headline, text: 'open API.', x: MARGIN - 4, y: 432, size: 106, fill: INK, tracking: -2 }),
-    drawText({
-      font: body,
-      text: `Over ${formatThousands(total)} schools, hospitals, banks and more`,
-      x: MARGIN,
-      y: 494,
-      size: 31,
-      fill: INK,
-    }),
-    drawText({ font: mono, text: 'placesgh.dev', x: MARGIN, y: 570, size: 28, fill: INK }),
+    drawText({ font: brand, text: 'PlacesGH', x: MARGIN + 64, y: 91, size: 36, fill: FOREST }),
+    ...lines.map((line, index) => drawText({ ...line, font: headline, x: MARGIN - 4, y: 236 + index * 98, size: 106, tracking: -2 })),
+    drawText({ font: body, text: summary, x: MARGIN, y: 494, size: 31, fill: INK }),
+    drawText({ font: mono, text: address, x: MARGIN, y: 570, size: 28, fill: INK }),
   ].join('');
+}
+
+async function writeImage(name: string, layers: string[]) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">
+    <rect width="${WIDTH}" height="${HEIGHT}" fill="${BRAND}"/>
+    ${layers.join('')}
+  </svg>`;
+
+  await sharp(Buffer.from(svg))
+    .png({ compressionLevel: 9 })
+    .toFile(join(root, 'public', name));
+  console.log(`wrote public/${name}`);
 }
 
 const map: MapData = readJson('src/data/map.json');
@@ -222,14 +228,31 @@ const queryAt = (city: string) => queries.find((query) => query.city === city)!;
 const kumasi = queryAt('Kumasi');
 const tamale = queryAt('Tamale');
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">
-  <rect width="${WIDTH}" height="${HEIGHT}" fill="${BRAND}"/>
-  ${mapLayer(map, [kumasi, tamale])}
-  ${tooltipLayer({ query: tamale, x: 806, y: 78 })}
-  ${tooltipLayer({ query: kumasi, x: 838, y: 316 })}
-  ${copyLayer(readJson('src/data/coverage.json').total)}
-</svg>`;
+const HOME_COPY: Copy = {
+  lines: [
+    { text: "Ghana's places,", fill: FOREST },
+    { text: 'in one free', fill: INK },
+    { text: 'open API.', fill: INK },
+  ],
+  summary: `Over ${formatThousands(readJson('src/data/coverage.json').total)} schools, hospitals, banks and more`,
+  address: 'placesgh.dev',
+};
 
-await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toFile(join(root, 'public/og.png'));
+const DEMOS_COPY: Copy = {
+  lines: [
+    { text: 'Build', fill: FOREST },
+    { text: 'something', fill: INK },
+    { text: 'with it.', fill: INK },
+  ],
+  summary: 'Live demos, with the code to copy',
+  address: 'placesgh.dev/demos',
+};
 
-console.log('wrote public/og.png');
+const MAP_LAYERS = [
+  mapLayer(map, [kumasi, tamale]),
+  tooltipLayer({ query: tamale, x: 806, y: 78 }),
+  tooltipLayer({ query: kumasi, x: 838, y: 316 }),
+];
+
+await writeImage('og.png', [...MAP_LAYERS, copyLayer(HOME_COPY)]);
+await writeImage('og-demos.png', [...MAP_LAYERS, copyLayer(DEMOS_COPY)]);

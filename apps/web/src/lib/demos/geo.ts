@@ -14,6 +14,14 @@ export function offset(from: Point, to: Point) {
   };
 }
 
+/** The point a number of metres away in a compass direction. */
+export function pointFrom({ lat, lng }: Point, heading: number, metres: number): Point {
+  const east = Math.sin(radians(heading)) * metres;
+  const north = Math.cos(radians(heading)) * metres;
+
+  return { lat: lat + north / METRES_PER_DEGREE, lng: lng + east / (METRES_PER_DEGREE * Math.cos(radians(lat))) };
+}
+
 export function metresBetween(from: Point, to: Point) {
   const { east, north } = offset(from, to);
 

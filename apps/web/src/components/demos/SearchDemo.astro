@@ -9,10 +9,11 @@ const EXAMPLES = ['prempe', 'korle bu', 'legon', 'makola'];
   <div class="wrap grid">
     <div class="intro">
       <h1>Build something with it.</h1>
-      <p>Four small demos running on the live PlacesGH API. Use them here, then copy what makes them work.</p>
+      <p>Five small demos running on the live PlacesGH API. Use them here, then copy what makes them work.</p>
       <nav aria-label="Demos">
         <a href="#spaces">Get things done</a>
         <a href="#toilets">Toilet finder</a>
+        <a href="#hostels">Hostels near campus</a>
         <a href="#where">Which district is this?</a>
       </nav>
     </div>
@@ -95,9 +96,10 @@ const EXAMPLES = ['prempe', 'korle bu', 'legon', 'makola'];
     overflow: hidden;
     border-radius: 22px;
     background: #fff;
+    color: var(--brand-ink);
     box-shadow:
-      0 1px 2px rgb(6 50 72 / 0.12),
-      0 24px 60px -16px rgb(6 50 72 / 0.45);
+      0 1px 2px rgb(0 32 19 / 0.12),
+      0 24px 60px -16px rgb(0 32 19 / 0.45);
   }
   .box {
     padding: 1.4rem 1.4rem 0.9rem;
@@ -114,19 +116,19 @@ const EXAMPLES = ['prempe', 'korle bu', 'legon', 'makola'];
     margin-top: 0.6rem;
     padding: 0 1rem;
     border-radius: 14px;
-    background: #eff2f4;
+    background: #eff4ee;
     transition: box-shadow 0.2s ease;
   }
   .field span {
     display: flex;
-    color: #576268;
+    color: #56635b;
   }
   .field :global(svg) {
     width: 20px;
     height: 20px;
   }
   .field:focus-within {
-    box-shadow: 0 0 0 2px var(--brand);
+    box-shadow: 0 0 0 2px var(--forest);
   }
   input {
     flex: 1;
@@ -147,7 +149,7 @@ const EXAMPLES = ['prempe', 'korle bu', 'legon', 'makola'];
     gap: 0.15rem;
     margin-top: 0.4rem;
     font-size: 0.9rem;
-    color: #576268;
+    color: #56635b;
   }
   .examples button {
     min-height: 36px;
@@ -163,7 +165,7 @@ const EXAMPLES = ['prempe', 'korle bu', 'legon', 'makola'];
   @media (hover: hover) and (pointer: fine) {
     .examples button:hover,
     li a:hover {
-      background: #eff2f4;
+      background: #eff4ee;
     }
   }
   .results {
@@ -191,8 +193,8 @@ const EXAMPLES = ['prempe', 'korle bu', 'legon', 'makola'];
     width: 42px;
     height: 42px;
     border-radius: 12px;
-    background: color-mix(in srgb, var(--brand) 13%, #fff);
-    color: #0b5f80;
+    background: color-mix(in srgb, var(--brand) 28%, #fff);
+    color: var(--forest);
   }
   .icon :global(svg) {
     width: 20px;
@@ -214,7 +216,7 @@ const EXAMPLES = ['prempe', 'korle bu', 'legon', 'makola'];
   }
   .text span {
     font-size: 0.875rem;
-    color: #576268;
+    color: #56635b;
   }
   .results p {
     margin: 0;
@@ -225,6 +227,9 @@ const EXAMPLES = ['prempe', 'korle bu', 'legon', 'makola'];
   }
   .search :focus-visible {
     outline-color: var(--brand-ink);
+  }
+  .demo :focus-visible {
+    outline-color: var(--forest);
   }
   .search input:focus-visible {
     outline: 0;

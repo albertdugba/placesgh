@@ -48,7 +48,7 @@ const cards: Card[] = [
 
 <style>
   .covers {
-    background: #fff;
+    background: var(--panel);
   }
   .head {
     display: grid;
@@ -63,7 +63,7 @@ const cards: Card[] = [
     font-size: 1.125rem;
   }
   .head a {
-    color: var(--brand-ink);
+    color: var(--hi);
     text-decoration-color: var(--line-2);
     text-underline-offset: 4px;
   }
@@ -92,7 +92,7 @@ const cards: Card[] = [
   }
   li {
     grid-column: span 2;
-    background: #fff;
+    background: var(--panel);
     transition: background-color 0.2s ease;
   }
   li:nth-child(-n + 2) {
@@ -100,7 +100,7 @@ const cards: Card[] = [
   }
   @media (hover: hover) and (pointer: fine) {
     li:hover {
-      background: #f0f9fd;
+      background: var(--raise);
   }
   }
   li a {
@@ -108,7 +108,7 @@ const cards: Card[] = [
     grid-template-rows: auto auto 1fr;
     height: 100%;
     padding-top: 1.3rem;
-    color: var(--brand-ink);
+    color: var(--hi);
     text-decoration: none;
   }
   b,
@@ -147,7 +147,7 @@ const cards: Card[] = [
     object-fit: contain;
   }
   li a:focus-visible {
-    outline: 3px solid var(--brand-ink);
+    outline: 3px solid var(--hi);
     outline-offset: -5px;
     border-radius: 12px;
   }
@@ -186,7 +186,7 @@ const cards: Card[] = [
   }
   li a:active {
     opacity: 1;
-    background: #e2f4fc;
+    background: #d8eee0;
   }
   @media (pointer: coarse) {
     .head p {

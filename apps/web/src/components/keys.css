@@ -51,7 +51,7 @@
   height: 38px;
   margin-bottom: 14px;
   border-radius: 10px;
-  color: #0c1418;
+  color: #171c19;
   background: var(--brand);
 }
 .key-title {
@@ -130,7 +130,7 @@
   border-color: color-mix(in srgb, var(--text) 26%, transparent);
 }
 .key-copy[data-copied] {
-  color: #0c1418;
+  color: #171c19;
   background: var(--brand);
   border-color: var(--brand);
 }
@@ -164,7 +164,7 @@
 .key-done.btn.primary {
   border-color: var(--brand);
   background: var(--brand);
-  color: #0c1418;
+  color: #171c19;
   cursor: pointer;
 }
 .key-done.btn.primary:hover {

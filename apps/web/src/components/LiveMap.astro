@@ -86,9 +86,9 @@ const data = {
   const RESULTS_SPREAD_MS = 1500;
   const FULL_CIRCLE = Math.PI * 2;
 
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const mobileQuery = matchMedia('(max-width: 900px)');
-  let staticMode = reducedMotion || mobileQuery.matches;
+  let staticMode = reducedMotion.matches || mobileQuery.matches;
 
   const root = document.querySelector<HTMLElement>('[data-live]')!;
   const data: Data = JSON.parse(root.querySelector('[data-live-data]')!.textContent!);
@@ -178,7 +178,7 @@ const data = {
 
   const dots = buildDots();
 
-  let colors = { dot: '#0c1418', hot: '#ffffff', line: '#0c1418', land: '#8cd8f5' };
+  let colors = { dot: '#171c19', hot: '#ffffff', line: '#171c19', land: '#c2e7ce' };
 
   // Pale dots vanish on the light page, so the light theme starts them darker.
   let baseAlpha = 0.14;
@@ -480,8 +480,13 @@ const data = {
   let onScreen = true;
   let frame = 0;
 
+  let lastPaint = 0;
+
   function loop(now: number) {
-    draw(now);
+    if (now - lastPaint >= 1000 / 60 - 1) {
+      draw(now);
+      lastPaint = now;
+    }
     frame = requestAnimationFrame(loop);
   }
 
@@ -505,12 +510,15 @@ const data = {
 
   document.addEventListener('visibilitychange', updateRunning);
 
-  mobileQuery.addEventListener('change', () => {
-    staticMode = reducedMotion || mobileQuery.matches;
+  function updateMotion() {
+    staticMode = reducedMotion.matches || mobileQuery.matches;
     onPointerLeave();
     updateRunning();
     draw(performance.now());
-  });
+  }
+
+  mobileQuery.addEventListener('change', updateMotion);
+  reducedMotion.addEventListener('change', updateMotion);
 
   new ResizeObserver(resize).observe(canvas);
 
@@ -527,9 +535,9 @@ const data = {
 
 <style>
   .live {
-    --map-dot: var(--brand-ink);
-    --map-hot: var(--query);
-    --map-land: var(--brand-pale);
+    --map-dot: var(--green);
+    --map-hot: var(--sun);
+    --map-land: var(--ivory);
     position: relative;
     width: 100%;
     perspective: 1400px;
@@ -557,8 +565,8 @@ const data = {
     border-radius: 10px;
     background: var(--brand-ink);
     box-shadow:
-      0 2px 6px rgb(12 20 24 / 0.25),
-      0 16px 28px -6px rgb(12 20 24 / 0.5);
+      0 2px 6px rgb(23 28 25 / 0.25),
+      0 16px 28px -6px rgb(23 28 25 / 0.5);
     color: #fff;
     font-size: 0.8125rem;
     line-height: 1.35;
@@ -586,7 +594,7 @@ const data = {
     color: #fff;
   }
   .req code {
-    color: var(--brand);
+    color: var(--sun);
     font-size: 0.8125rem;
   }
   .res {

@@ -40,17 +40,20 @@ const widthOf = (places: number) => `width: ${((places / mostPlaces) * PERCENT).
   <div class="wrap">
     <h2 id="sources-heading">All 16 regions, with a third of the places in Greater Accra.</h2>
     <div class="grid">
-      <ol class="regions" aria-label="Places in each region">
-        {
-          coverage.regions.map((region) => (
-            <li>
-              <span>{region.name}</span>
-              <span class="track"><i style={widthOf(region.places)} /></span>
-              <b>{formatCount(region.places)}</b>
-            </li>
-          ))
-        }
-      </ol>
+      <div class="coverage">
+        <p id="regions-note">Places you can look up in each region. Shorter bars mean less has been mapped there so far.</p>
+        <ol class="regions" aria-describedby="regions-note">
+          {
+            coverage.regions.map((region) => (
+              <li>
+                <span>{region.name}</span>
+                <span class="track"><i style={widthOf(region.places)} /></span>
+                <b>{formatCount(region.places)}</b>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
       <div class="origin">
         <h3>Where it comes from</h3>
         <p>Every record lists its sources, so you can trace it back. Some places are confirmed by more than one.</p>
@@ -80,7 +83,7 @@ const widthOf = (places: number) => `width: ${((places / mostPlaces) * PERCENT).
 
 <style>
   .sources {
-    background: #fff;
+    background: var(--panel);
   }
   h2 {
     max-width: 20ch;
@@ -97,8 +100,17 @@ const widthOf = (places: number) => `width: ${((places / mostPlaces) * PERCENT).
     padding: 0;
     list-style: none;
   }
+  .coverage {
+    display: flex;
+    flex-direction: column;
+  }
+  .coverage p {
+    max-width: 52ch;
+    margin: 0 0 1.5rem;
+  }
   .regions {
     display: grid;
+    flex: 1;
     align-content: space-between;
     gap: 0.45rem;
   }
@@ -117,10 +129,10 @@ const widthOf = (places: number) => `width: ${((places / mostPlaces) * PERCENT).
     height: 100%;
     min-width: 3px;
     border-radius: 3px;
-    background: var(--brand-ink);
+    background: color-mix(in srgb, var(--forest) 45%, var(--brand-pale));
   }
   .regions li:first-child i {
-    background: var(--brand);
+    background: var(--forest);
   }
   .regions b {
     font-weight: 600;

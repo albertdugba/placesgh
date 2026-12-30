@@ -10,9 +10,18 @@ interface Props {
   description: string;
   // The social preview image, relative to the site root.
   image?: string;
+  imageAlt?: string;
+  // Structured data for this page only.
+  pageData?: Record<string, unknown>[];
 }
 
-const { title, description, image = '/og.png?v=16' } = Astro.props;
+const {
+  title,
+  description,
+  image = '/og.png?v=19',
+  imageAlt = "PlacesGH: Ghana's places, in one free open API. A dotted map of Ghana on mint green, with two example API requests.",
+  pageData = [],
+} = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(image, Astro.site);
 
@@ -47,6 +56,7 @@ const jsonLd = [
     dateModified: stats.generated_at,
     distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${API_URL}/v1/places` }],
   },
+  ...pageData,
 ];
 ---
 
@@ -58,9 +68,9 @@ const jsonLd = [
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.svg?v=7" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#58c4ee" />
+    <meta name="theme-color" content="#8ce1b5" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_NAME} />
@@ -70,13 +80,13 @@ const jsonLd = [
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="PlacesGH: Ghana's places, in one free open API. A dotted map of Ghana on sky blue, with two example API requests." />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta property="og:locale" content="en_GH" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
-    <meta name="twitter:image:alt" content="PlacesGH: Ghana's places, in one free open API. A dotted map of Ghana on sky blue, with two example API requests." />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 

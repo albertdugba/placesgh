@@ -48,25 +48,25 @@ const githubMark = `<svg viewBox="0 0 16 16" width="16" height="16" fill="curren
     height: 86px;
     margin-bottom: -86px;
     padding-top: 0.75rem;
-    --glass: color-mix(in srgb, var(--brand) 70%, transparent);
+    --glass: color-mix(in srgb, var(--brand) 88%, transparent);
     --ink: var(--brand-ink);
-    --edge: rgb(12 20 24 / 0.12);
-    --solid: var(--brand-ink);
-    --solid-hover: #263137;
+    --edge: rgb(23 28 25 / 0.2);
+    --solid: var(--forest);
+    --solid-hover: #004c30;
     --solid-ink: #fff;
     color: var(--ink);
     pointer-events: none;
   }
   .nav[data-over='white'] {
     --glass: rgb(255 255 255 / 0.7);
-    --edge: rgb(12 20 24 / 0.07);
+    --edge: rgb(23 28 25 / 0.07);
   }
   .nav[data-over='dark'] {
-    --glass: rgb(12 20 24 / 0.7);
+    --glass: rgb(23 28 25 / 0.7);
     --ink: #fff;
     --edge: rgb(255 255 255 / 0.13);
     --solid: var(--brand);
-    --solid-hover: #8cd8f5;
+    --solid-hover: #c2e7ce;
     --solid-ink: var(--brand-ink);
   }
   .menu-toggle {
@@ -93,6 +93,9 @@ const githubMark = `<svg viewBox="0 0 16 16" width="16" height="16" fill="curren
     background: var(--glass);
     backdrop-filter: blur(12px);
     pointer-events: auto;
+  }
+  .nav:not([data-over=dark]) .brand {
+    color: var(--forest);
   }
   .brand {
     display: flex;
@@ -289,10 +292,6 @@ const githubMark = `<svg viewBox="0 0 16 16" width="16" height="16" fill="curren
     .github {
       display: none;
     }
-    .actions :global(.theme) {
-      width: 40px;
-      height: 40px;
-    }
   }
   @media (max-width: 370px) {
     .brand {
@@ -353,7 +352,10 @@ const githubMark = `<svg viewBox="0 0 16 16" width="16" height="16" fill="curren
       if ((event.target as HTMLElement).closest('a')) setOpen(false);
     });
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key === 'Escape' && !menu.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
     });
     document.addEventListener('click', (event) => {
       const target = event.target as Node;

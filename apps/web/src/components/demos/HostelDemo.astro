@@ -15,12 +15,6 @@ const byRegion = Object.entries(Object.groupBy(CAMPUSES, ({ region }) => region)
 }));
 
 const [minLng, maxLat] = map.origin;
-
-const GHANA_SCALE = 0.43;
-
-const VIEW = { width: 640, height: 730 };
-
-const CIRCLE = { x: 382, y: 432, radius: 252 };
 ---
 
 <section id="hostels" class="hostels" data-tone="white" data-hostel-demo>
@@ -46,64 +40,7 @@ const CIRCLE = { x: 382, y: 432, radius: 252 };
 
     <div class="grid">
       <div class="city" data-map role="region" aria-label="3D map of the hostels around the campus"></div>
-      <svg
-        class="map"
-        viewBox={`0 0 ${VIEW.width} ${VIEW.height}`}
-        data-drawn-map
-        data-scale={map.scale}
-        data-min-lng={minLng}
-        data-max-lat={maxLat}
-        data-ghana-scale={map.scale * GHANA_SCALE}
-        data-center-x={CIRCLE.x}
-        data-center-y={CIRCLE.y}
-        data-radius={CIRCLE.radius}
-        role="img"
-        aria-label="Map of Ghana showing the campus's region, with a close-up of the hostels around the campus"
-      >
-        <defs>
-          <clipPath id="hostel-circle"><circle cx={CIRCLE.x} cy={CIRCLE.y} r={CIRCLE.radius}></circle></clipPath>
-          <g id="hostel-pin">
-            <path class="body" d="M0 0C0 0 13 -12.5 13 -21A13 13 0 1 0 -13 -21C-13 -12.5 0 0 0 0Z"></path>
-            <path
-              class="bed"
-              transform="translate(-8 -29.5) scale(0.667)"
-              d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M12 4v6M2 18h20"></path>
-          </g>
-        </defs>
-
-        <g transform={`scale(${GHANA_SCALE})`}>
-          {map.regions.map(({ id, name, d }) => <path class="region" data-region={id} data-name={name} d={d} />)}
-        </g>
-        <text class="region-name" x="214" y="46" data-region-name></text>
-        <text class="region-word" x="215" y="76">Region</text>
-
-        <polygon class="beam" data-beam></polygon>
-        <circle class="land" cx={CIRCLE.x} cy={CIRCLE.y} r={CIRCLE.radius}></circle>
-        <g clip-path="url(#hostel-circle)">
-          <g class="scene" data-scene>
-            <path class="grounds" data-layer="grounds"></path>
-            <path class="streets" data-layer="streets"></path>
-            <path class="streams" data-layer="streams"></path>
-            <path class="water" data-layer="water"></path>
-            <path class="roads" data-layer="roads"></path>
-            <path class="walk-line" data-walk-line></path>
-          </g>
-        </g>
-        <circle class="edge" cx={CIRCLE.x} cy={CIRCLE.y} r={CIRCLE.radius}></circle>
-        <g class="campus-spot" data-campus-spot><circle r="6"></circle></g>
-
-        <g class="names" data-names></g>
-        <g class="campus" data-campus-label transform={`translate(${CIRCLE.x} ${CIRCLE.y})`}>
-          <rect x="-8" y="-8" width="16" height="16"></rect>
-          <text data-campus-name></text>
-        </g>
-        <g class="pins" data-pins></g>
-        <g class="picked" data-picked-pin>
-          <use href="#hostel-pin"></use>
-          <g class="tip"><rect rx="8" data-tip-box></rect><text data-tip></text></g>
-        </g>
-        <text class="range-name" x={CIRCLE.x} y="716" data-range-name></text>
-      </svg>
+      <p class="no-map" data-no-map hidden>The map couldn't load. You can still use the list.</p>
 
       <div class="side">
         <div class="ranges" role="group" aria-label="How far from campus?">
@@ -125,11 +62,23 @@ const CIRCLE = { x: 382, y: 432, radius: 252 };
 
     <p class="note">
       Distances are straight lines from the main campus. Pick a hostel to see the walk. PlacesGH doesn't have prices or free rooms, so ask the
-      hostel. Roads are drawn from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.
+      hostel.
     </p>
     <div class="request"><RequestBar /></div>
   </div>
 
+  <svg class="shapes" data-shapes data-scale={map.scale} data-min-lng={minLng} data-max-lat={maxLat} aria-hidden="true">
+    <defs>
+      <g id="hostel-pin">
+        <path class="body" d="M0 0C0 0 13 -12.5 13 -21A13 13 0 1 0 -13 -21C-13 -12.5 0 0 0 0Z"></path>
+        <path
+          class="bed"
+          transform="translate(-8 -29.5) scale(0.667)"
+          d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M12 4v6M2 18h20"></path>
+      </g>
+      {map.regions.map(({ id, name, d }) => <path data-region={id} data-name={name} d={d} />)}
+    </defs>
+  </svg>
   <template data-pin>
     <button type="button" class="pin" tabindex="-1">
       <span class="stand">
@@ -221,11 +170,18 @@ const CIRCLE = { x: 382, y: 432, radius: 252 };
     border-radius: 22px;
     background: #e6f4ea;
   }
-  .hostels[data-drawn] .city {
-    display: none;
+  .no-map:not([hidden]) {
+    display: grid;
+    place-items: center;
+    min-height: 220px;
+    margin: 0;
+    padding: 2rem;
+    border-radius: 22px;
+    background: #e6f4ea;
+    text-align: center;
   }
-  .hostels[data-drawn] .map {
-    display: block;
+  .shapes {
+    display: none;
   }
   .pin {
     width: 34px;
@@ -312,117 +268,6 @@ const CIRCLE = { x: 382, y: 432, radius: 252 };
       scale: 0;
     }
   }
-  .map {
-    --unit: 1;
-    display: none;
-    width: 100%;
-    overflow: visible;
-    fill: var(--brand-ink);
-    font-family: var(--sans);
-  }
-  .region {
-    fill: #e6f4ea;
-    stroke: #fff;
-    stroke-width: 2;
-  }
-  .region[data-active] {
-    fill: var(--brand);
-  }
-  .region-name {
-    font-size: 40px;
-    font-stretch: 85%;
-    font-weight: 750;
-  }
-  .region-word {
-    font-size: calc(18px * var(--unit));
-    font-weight: 600;
-  }
-  .beam {
-    fill: rgb(0 107 63 / 0.18);
-  }
-  .campus-spot {
-    fill: var(--brand-ink);
-    stroke: #fff;
-    stroke-width: 2;
-  }
-  .land {
-    fill: #e0f1e5;
-  }
-  .edge {
-    fill: none;
-    stroke: var(--brand-ink);
-    stroke-width: 3;
-  }
-  .scene {
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    transition: transform 0.7s var(--ease);
-  }
-  .scene path {
-    vector-effect: non-scaling-stroke;
-  }
-  .grounds {
-    fill: #fff;
-  }
-  .streets {
-    stroke: #b9d9c5;
-    stroke-width: 1.25;
-  }
-  .roads {
-    stroke: #86b89b;
-    stroke-width: 3.5;
-  }
-  .streams {
-    stroke: #a9ccd3;
-    stroke-width: 1.75;
-  }
-  .water {
-    fill: #bcd9de;
-  }
-  .walk-line {
-    stroke: var(--forest);
-    stroke-width: 5;
-  }
-  .names {
-    fill: #3f5a4b;
-    stroke: #f1f9f3;
-    stroke-width: 4px;
-    paint-order: stroke;
-    font-size: calc(13px * var(--unit));
-    font-weight: 600;
-    text-anchor: middle;
-  }
-  .campus rect {
-    fill: var(--brand-ink);
-    stroke: #fff;
-    stroke-width: 4;
-  }
-  .campus text {
-    transform: translate(16px, calc(6px * var(--unit)));
-    stroke: #fff;
-    stroke-width: 5px;
-    paint-order: stroke;
-    font-size: calc(18px * var(--unit));
-    font-weight: 750;
-  }
-  .campus[data-left] text {
-    transform: translate(-16px, calc(6px * var(--unit)));
-    text-anchor: end;
-  }
-  .pins :global(g) {
-    cursor: pointer;
-    transition: transform 0.7s var(--ease);
-  }
-  .map :global([data-far]) {
-    display: none;
-  }
-  .pins :global([data-picked]) {
-    opacity: 0;
-  }
-  .pins :global(use) {
-    scale: var(--unit);
-  }
   .body {
     fill: var(--pin, var(--brand-ink));
     stroke: var(--pin-line, #fff);
@@ -434,35 +279,6 @@ const CIRCLE = { x: 382, y: 432, radius: 252 };
     stroke-width: 2.25;
     stroke-linecap: round;
     stroke-linejoin: round;
-  }
-  .picked {
-    --pin: var(--brand);
-    --pin-line: var(--brand-ink);
-    display: none;
-    pointer-events: none;
-  }
-  .picked[data-shown] {
-    display: block;
-  }
-  .picked use {
-    scale: calc(1.5 * var(--unit));
-  }
-  .tip {
-    transform: translateY(calc(-68px * var(--unit)));
-  }
-  .picked[data-tip-below] .tip {
-    transform: translateY(calc(24px * var(--unit)));
-  }
-  .tip text {
-    fill: #fff;
-    font-size: calc(15px * var(--unit));
-    font-weight: 650;
-    text-anchor: middle;
-  }
-  .range-name {
-    font-size: calc(16px * var(--unit));
-    font-weight: 600;
-    text-anchor: middle;
   }
   .ranges {
     display: flex;
@@ -595,9 +411,7 @@ const CIRCLE = { x: 382, y: 432, radius: 252 };
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .scene,
-    .stand,
-    .pins :global(g) {
+    .stand {
       animation: none;
       transition: none;
     }
@@ -609,17 +423,10 @@ const CIRCLE = { x: 382, y: 432, radius: 252 };
     .city {
       height: min(120vw, 560px);
     }
-    .map {
-      max-width: 600px;
-      margin-inline: auto;
-    }
   }
   @media (max-width: 640px) {
     .hostels {
       scroll-margin-top: 40px;
-    }
-    .map {
-      --unit: 1.6;
     }
     .address {
       display: block;

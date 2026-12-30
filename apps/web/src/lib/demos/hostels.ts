@@ -1,10 +1,9 @@
 import { getPlaces, latestOnly, type Place, pointText, UNREACHABLE } from './api';
-import { createCampusScene } from './campus-scene';
+import { createCampusScene, type HostelMap } from './campus-scene';
 import { CAMPUSES } from './campuses';
 import { all, cloneTemplate, one, pressOnly, whenNear } from './dom';
 import { metresBetween } from './geo';
 import { comforts, contactsOf, nicknameOf, whereabouts } from './hostel-facts';
-import { createDrawnMap, type HostelMap } from './hostel-map';
 import { sdkCode, setUpRequestBar, showRequest } from './request-bar';
 import { findWalk } from './walk';
 
@@ -36,8 +35,6 @@ const requestFor = (near: string) => ({
     '}',
   ),
 });
-
-const wantsDrawnMap = () => new URLSearchParams(location.search).get('map') === 'drawn';
 
 function contactLink({ text, href, label }: ReturnType<typeof contactsOf>[number]) {
   const link = document.createElement('a');
@@ -171,20 +168,15 @@ export function setUpHostels(root: HTMLElement) {
     }
   }
 
-  async function createMap(): Promise<HostelMap> {
-    const options = { root, onHover: pick, onSelect: visitFromMap };
-
-    if (!wantsDrawnMap()) {
-      const scene = await createCampusScene(options).catch(() => undefined);
-      if (scene) return scene;
-    }
-    root.toggleAttribute('data-drawn', true);
-
-    return createDrawnMap(options);
+  function showNoMap() {
+    one(root, '[data-map]').hidden = true;
+    one(root, '[data-no-map]').hidden = false;
   }
 
   async function loadMap() {
-    map = await createMap();
+    map = await createCampusScene({ root, onHover: pick, onSelect: visitFromMap }).catch(() => undefined);
+    if (!map) return showNoMap();
+
     map.showCampus(campus);
     map.showHostels(hostels);
     if (hasLoaded) map.showRange(range);

@@ -5,7 +5,17 @@ import type { Campus } from './campuses';
 import { addRoute, createCity, hideRoute, lngLat, reducedMotion, setRoute } from './city';
 import { all, cloneTemplate, one, whenSeen } from './dom';
 import { bearing, pointFrom } from './geo';
-import type { HostelMap, HostelMapOptions } from './hostel-map';
+
+type HostelMapOptions = { root: HTMLElement; onHover: (id: string) => void; onSelect: (id: string) => void };
+
+export type HostelMap = {
+  showCampus: (campus: Campus) => void;
+  showHostels: (hostels: Place[]) => void;
+  showRange: (metres: number) => void;
+  pick: (id: string | undefined) => void;
+  /** Draws the walk from campus to a hostel. An empty line clears it. */
+  showWalk: (line: Point[]) => void;
+};
 
 type Pin = { hostel: Place; marker: Marker };
 
@@ -88,8 +98,8 @@ function regionShape(path: SVGPathElement, { minLng, maxLat, scale }: DOMStringM
 }
 
 function addRegions(map: MlMap, root: HTMLElement) {
-  const { dataset } = one<SVGSVGElement>(root, '[data-drawn-map]');
-  const features = all<SVGPathElement>(root, '[data-drawn-map] [data-region]').map((path) => regionShape(path, dataset));
+  const { dataset } = one<SVGSVGElement>(root, '[data-shapes]');
+  const features = all<SVGPathElement>(root, '[data-shapes] [data-region]').map((path) => regionShape(path, dataset));
   const slot = MAPBOX_TOKEN && { slot: 'middle' };
 
   map.addSource('regions', { type: 'geojson', data: { type: 'FeatureCollection', features } });

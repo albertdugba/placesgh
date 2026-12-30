@@ -11,8 +11,7 @@
     "typecheck": "astro check",
     "test": "vitest run",
     "og": "tsx scripts/og-image.ts",
-    "examples": "tsx scripts/fetch-examples.ts",
-    "campuses": "tsx scripts/campus-maps.ts"
+    "examples": "tsx scripts/fetch-examples.ts"
   },
   "dependencies": {
     "@astrojs/react": "^6.0.6",

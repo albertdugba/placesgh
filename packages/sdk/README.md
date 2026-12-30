@@ -23,18 +23,17 @@ import { createClient } from '@placesgh/sdk';
 
 const placesgh = createClient();
 
-// Nearest banks to a point, closest first
 const banks = await placesgh.banks({ near: '5.6037,-0.1870', radius: 2000 });
 for (const bank of banks.data) {
   console.log(bank.name, bank.attributes.institution?.ussd);
 }
 
-// A single place by id
 const place = await placesgh.places.get('gh_pl_wa2hqstwr429');
 
-// Which region/district/town is a point in?
 const area = await placesgh.where(5.6505, -0.1862);
 ```
+
+`banks` returns the nearest ones first, `places.get` fetches one place by id, and `where` tells you the region, district and town of a point.
 
 ## Digital addresses
 
@@ -43,15 +42,14 @@ Search by GhanaPostGPS address or postcode, with or without dashes:
 ```ts
 const { data } = await placesgh.places.list({ digital_address: 'GA-221-1570' });
 
-console.log(data[0]?.name); // Korle Bu Teaching Hospital
-console.log(data[0]?.location); // { lat, lng } of the place
-console.log(data[0]?.digital_address_center); // centre of the address square, or null
-console.log(data[0]?.bounds); // its edges, or null
+console.log(data[0]?.name, data[0]?.location);
 
 const samePostcode = await placesgh.places.list({ postcode: 'GA221' });
 ```
 
-An empty list means we have no place at that address, not that the address is wrong.
+The first search finds Korle Bu Teaching Hospital. An empty list means we have no place at that address, not that the address is wrong.
+
+Places also have `digital_address_center` and `bounds`, the centre and edges of the address square. Both are `null` when we don't have them.
 
 ## Configuration
 
@@ -59,10 +57,12 @@ The API works **without a key**, so `createClient()` is enough to start. For hig
 
 ```ts
 const placesgh = createClient({
-  apiKey: process.env.PLACESGH_API_KEY, // optional
-  baseUrl: 'https://api.placesgh.dev', // default; change it to point at your own deployment
+  apiKey: process.env.PLACESGH_API_KEY,
+  baseUrl: 'https://api.placesgh.dev',
 });
 ```
+
+Both are optional. Change `baseUrl` only if you run your own copy of the API.
 
 ## Endpoints
 
@@ -84,9 +84,10 @@ Every list method accepts the shared filters `near`, `q`, `region`, `district`, 
 Hotels, guest houses and resorts moved from `tourism` to `accommodation`:
 
 ```ts
-await placesgh.tourism({ type: 'hotel' }); // 0.1
-await placesgh.accommodation({ type: 'hotel' }); // 0.2
+await placesgh.accommodation({ type: 'hotel' });
 ```
+
+In 0.1 this was `placesgh.tourism({ type: 'hotel' })`.
 
 ## Pagination
 

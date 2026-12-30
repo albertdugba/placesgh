@@ -1,5 +1,3 @@
-// Types come from the API's own OpenAPI document (`pnpm generate`), so the
-// client can't drift from the server.
 import createFetchClient from 'openapi-fetch';
 import { PlacesGHError } from './error';
 import type { components, paths } from './openapi';
@@ -17,12 +15,17 @@ export type Region = Schemas['Region'];
 export type District = Schemas['District'];
 export type Locality = Schemas['Locality'];
 export type Where = Schemas['Where'];
+export type Category = Schemas['Category'];
+export type Stats = Schemas['Stats'];
+export type Suggestion = Schemas['Suggestion'];
+export type SuggestionInput = Schemas['SuggestionInput'];
+export type Report = Schemas['Report'];
+export type ReportInput = Schemas['ReportInput'];
 
 export type ClientOptions = { baseUrl?: string; apiKey?: string };
 
 type QueryOf<P extends keyof paths> = paths[P] extends { get: { parameters: { query?: infer Q } } } ? Q : never;
 
-// Every path whose GET answers with a page of places, such as /v1/schools.
 type ListPath = {
   [P in keyof paths]: paths[P] extends {
     get: { responses: { 200: { content: { 'application/json': PlaceList } } } };
@@ -61,6 +64,7 @@ export function createClient({ baseUrl = DEFAULT_BASE_URL, apiKey }: ClientOptio
     places: {
       list: list('/v1/places'),
       get: (id: string) => unwrap(api.GET('/v1/places/{id}', { params: { path: { id } } })),
+      report: (id: string, body: ReportInput) => unwrap(api.POST('/v1/places/{id}/reports', { params: { path: { id } }, body })),
     },
 
     schools: list('/v1/schools'),
@@ -96,6 +100,21 @@ export function createClient({ baseUrl = DEFAULT_BASE_URL, apiKey }: ClientOptio
     where: (lat: number, lng: number) => unwrap(api.GET('/v1/where', { params: { query: { lat, lng } } })),
     regions: () => unwrap(api.GET('/v1/regions')),
     districts: (query: QueryOf<'/v1/districts'> = {}) => unwrap(api.GET('/v1/districts', { params: { query } })),
+    district: (id: string, query: QueryOf<'/v1/districts/{id}'> = {}) =>
+      unwrap(api.GET('/v1/districts/{id}', { params: { path: { id }, query } })),
     localities: (query: QueryOf<'/v1/localities'> = {}) => unwrap(api.GET('/v1/localities', { params: { query } })),
+    locality: (id: string) => unwrap(api.GET('/v1/localities/{id}', { params: { path: { id } } })),
+
+    categories: () => unwrap(api.GET('/v1/categories')),
+    stats: () => unwrap(api.GET('/v1/stats')),
+
+    suggestions: {
+      create: (body: SuggestionInput) => unwrap(api.POST('/v1/suggestions', { body })),
+      check: (query: QueryOf<'/v1/suggestions/check'>) => unwrap(api.GET('/v1/suggestions/check', { params: { query } })),
+      get: (id: string) => unwrap(api.GET('/v1/suggestions/{id}', { params: { path: { id } } })),
+    },
+    reports: {
+      get: (id: string) => unwrap(api.GET('/v1/reports/{id}', { params: { path: { id } } })),
+    },
   };
 }

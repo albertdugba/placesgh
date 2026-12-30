@@ -2,15 +2,16 @@ import { strict as assert } from 'node:assert';
 import { test } from 'vitest';
 import { createClient, PlacesGHError } from './index';
 
-type Captured = { url: string; headers: Headers };
+type Captured = { url: string; headers: Headers; method: string; body: string };
 
-// Replaces global fetch with a stub that records the request and returns `body`.
 function stubFetch(status: number, body: unknown): Captured {
-  const captured: Captured = { url: '', headers: new Headers() };
+  const captured: Captured = { url: '', headers: new Headers(), method: '', body: '' };
   globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
     if (input instanceof Request) {
       captured.url = input.url;
       captured.headers = new Headers(input.headers);
+      captured.method = input.method;
+      captured.body = await input.clone().text();
     } else {
       captured.url = typeof input === 'string' ? input : input.toString();
       captured.headers = new Headers(init?.headers);
@@ -33,6 +34,17 @@ test('a list method hits the right path with its query and returns the page', as
   assert.equal(banks.data[0]?.id, 'gh_pl_x');
   assert.ok(req.url.startsWith('https://api.example.test/v1/banks'), req.url);
   assert.match(req.url, /region=greater-accra/);
+});
+
+test('reporting a place posts the report to that place', async () => {
+  const req = stubFetch(201, { id: 'gh_rp_x', status: 'pending' });
+  const placesgh = createClient({ baseUrl: 'https://api.example.test' });
+
+  await placesgh.places.report('gh_pl_x', { issue: 'closed' });
+
+  assert.equal(req.method, 'POST');
+  assert.equal(req.url, 'https://api.example.test/v1/places/gh_pl_x/reports');
+  assert.deepEqual(JSON.parse(req.body), { issue: 'closed' });
 });
 
 test('apiKey is sent as a Bearer token', async () => {

@@ -36,6 +36,23 @@ const place = await placesgh.places.get('gh_pl_wa2hqstwr429');
 const area = await placesgh.where(5.6505, -0.1862);
 ```
 
+## Digital addresses
+
+Search by GhanaPostGPS address or postcode, with or without dashes:
+
+```ts
+const { data } = await placesgh.places.list({ digital_address: 'GA-221-1570' });
+
+console.log(data[0]?.name); // Korle Bu Teaching Hospital
+console.log(data[0]?.location); // { lat, lng } of the place
+console.log(data[0]?.digital_address_center); // centre of the address square, or null
+console.log(data[0]?.bounds); // its edges, or null
+
+const samePostcode = await placesgh.places.list({ postcode: 'GA221' });
+```
+
+An empty list means we have no place at that address, not that the address is wrong.
+
 ## Configuration
 
 The API works **without a key**, so `createClient()` is enough to start. For higher limits, [get a free key](https://placesgh.dev/keys) and pass it in. Keep it on your server: anyone who has it can use your quota.
@@ -49,16 +66,18 @@ const placesgh = createClient({
 
 ## Endpoints
 
-Every list method accepts the shared filters `near`, `q`, `region`, `district`, `locality`, `neighbourhood`, plus its own (see the [API reference](https://docs.placesgh.dev)).
+Every list method accepts the shared filters `near`, `q`, `region`, `district`, `locality`, `neighbourhood`, `digital_address`, `postcode`, plus its own (see the [API reference](https://docs.placesgh.dev)).
 
-- `places.list(query)`, `places.get(id)`
+- `places.list(query)`, `places.get(id)`, `places.report(id, report)`
 - `schools`, `studentHostels`, `churches`, `mosques`
 - `banks`, `atms`, `forexBureaus`, `mobileMoney`
 - `hospitals`, `clinics`, `pharmacies`
 - `emergency`, `government`, `courts`
 - `accommodation`, `tourism`, `telecom`, `markets`
 - `workspaces`, `fuelStations`, `libraries`, `parks`, `communityCentres`, `toilets`
-- `where(lat, lng)`, `regions()`, `districts(query)`, `localities(query)`
+- `where(lat, lng)`, `regions()`, `districts(query)`, `district(id)`, `localities(query)`, `locality(id)`
+- `categories()`, `stats()`
+- `suggestions.create(place)`, `suggestions.check(query)`, `suggestions.get(id)`, `reports.get(id)`
 
 ## Upgrading from 0.1
 

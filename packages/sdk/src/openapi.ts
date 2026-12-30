@@ -3451,6 +3451,7 @@ export interface paths {
          *
          *     - `category=finance.atm`: one category, or a group like `education`
          *     - `near=5.6037,-0.1870&radius=2000`: closest first
+         *     - `digital_address=AK-041-1588` matches the address recorded on a place.
          *     - `q=ecobank`: search by name
          *     - `region`, `district`, `locality`, `neighbourhood`: filter by area
          *
@@ -4450,6 +4451,8 @@ export interface components {
          *       },
          *       "address": "Korle Dudor, Accra, Greater Accra",
          *       "digital_address": null,
+         *       "digital_address_center": null,
+         *       "bounds": null,
          *       "postcode": null,
          *       "plus_code": "6CQXGQWM+JR",
          *       "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.546559,-0.2154766",
@@ -4485,6 +4488,18 @@ export interface components {
             address: string | null;
             /** @description GhanaPostGPS digital address. The mapped pin may differ from the entrance. */
             digital_address: string | null;
+            /** @description Centre of the GhanaPostGPS cell in decimal degrees. Null when cell data is unavailable or unresolved. */
+            digital_address_center: {
+                lat: number;
+                lng: number;
+            } | null;
+            /** @description Edges of the digital address cell in decimal degrees. These do not describe the property boundary. Null without a confirmed cell. */
+            bounds: {
+                north: number;
+                south: number;
+                east: number;
+                west: number;
+            } | null;
             /** @description Postcode derived from the digital address or an unambiguous OSM postcode, e.g. GA183. Null if unavailable. */
             postcode: string | null;
             /** @description Open Location Code for the pin, accurate to about 14 m. Works in Google Maps search, offline and without a licence. */
@@ -4594,6 +4609,8 @@ export interface components {
          *       },
          *       "address": "Korle Dudor, Accra, Greater Accra",
          *       "digital_address": null,
+         *       "digital_address_center": null,
+         *       "bounds": null,
          *       "postcode": null,
          *       "plus_code": "6CQXGQWM+JR",
          *       "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.546559,-0.2154766",

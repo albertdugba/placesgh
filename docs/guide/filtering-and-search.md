@@ -42,4 +42,26 @@ curl "https://api.placesgh.dev/v1/schools?region=ashanti&limit=100&cursor=eyJpZ.
 
 The [SDK](sdk.md) returns the same `{ data, next_cursor }` shape, so you pass the cursor back the same way.
 
+## Digital address coordinates
+
+Use `digital_address=AK-041-1588` for an exact address or `postcode=AK041` for its postal area. These filters search stored records. A place can have an address even if its coordinates have not yet been checked.
+
+The following excerpt shows the difference between the place pin and its address cell.
+
+```json
+{
+  "location": { "lat": 6.6890594, "lng": -1.6072708 },
+  "digital_address": "AK-041-1588",
+  "digital_address_center": { "lat": 6.689040537083848, "lng": -1.60728801027304 },
+  "bounds": {
+    "north": 6.68906301828379,
+    "south": 6.68901807920224,
+    "east": -1.60726570631061,
+    "west": -1.60731062207482
+  }
+}
+```
+
+Use `location` for the place marker, distance and directions. Use `digital_address_center` for the reported cell centre and `bounds` to draw the cell. All values are decimal degrees. Cell edges do not describe the property or guarantee an entrance. Both fields are `null` together when the cell is unavailable or unresolved.
+
 Next: **[TypeScript SDK](sdk.md)**.

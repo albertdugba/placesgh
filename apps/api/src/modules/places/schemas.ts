@@ -20,6 +20,8 @@ export const CategoryParam = z.enum(categoryValues).openapi({
   example: 'finance.atm',
 });
 
+const AddressFilter = z.string().trim().regex(DIGITAL_ADDRESS, 'expected a GhanaPostGPS address like GA-183-8164').optional();
+
 export const commonQuery = {
   q: z.string().trim().min(2).max(100).optional().openapi({ description: 'Search by name. Tolerates typos: `achimota`, `prempe`.' }),
   near: z
@@ -55,7 +57,7 @@ export const commonQuery = {
     .regex(postcodePattern, 'expected a postcode like GA183 or AKW484')
     .optional()
     .openapi({ description: 'Exact postal area, e.g. GA183 or GA-183. Leading zeros matter.' }),
-  digital_address: z.string().trim().regex(DIGITAL_ADDRESS, 'expected a GhanaPostGPS address like GA-183-8164').optional().openapi({
+  digital_address: AddressFilter.openapi({
     description: 'GhanaPostGPS address like `GA-183-8164`, with or without dashes: the place recorded at it.',
   }),
   min_confidence: z.coerce
@@ -100,6 +102,8 @@ const examplePlace = {
   },
   address: 'Korle Dudor, Accra, Greater Accra',
   digital_address: null,
+  digital_address_center: null,
+  bounds: null,
   postcode: null,
   plus_code: '6CQXGQWM+JR',
   directions_url: 'https://www.google.com/maps/dir/?api=1&destination=5.546559,-0.2154766',
@@ -143,6 +147,13 @@ export const PlaceSchema = z
     }),
     digital_address: z.string().nullable().openapi({
       description: 'GhanaPostGPS digital address. The mapped pin may differ from the entrance.',
+    }),
+    digital_address_center: z.object({ lat: z.number(), lng: z.number() }).nullable().openapi({
+      description: 'Centre of the GhanaPostGPS cell in decimal degrees. Null when cell data is unavailable or unresolved.',
+    }),
+    bounds: z.object({ north: z.number(), south: z.number(), east: z.number(), west: z.number() }).nullable().openapi({
+      description:
+        'Edges of the digital address cell in decimal degrees. These do not describe the property boundary. Null without a confirmed cell.',
     }),
     postcode: z.string().nullable().openapi({
       description: 'Postcode derived from the digital address or an unambiguous OSM postcode, e.g. GA183. Null if unavailable.',

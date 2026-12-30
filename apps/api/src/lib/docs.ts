@@ -105,6 +105,16 @@ A place can have a postcode even when its digital address is missing. PlacesGH
 uses the postcode from the full address when available, then falls back to a
 consistent OpenStreetMap postcode.
 
+### Place pin and address cell
+
+\`location\` is the mapped place pin used for nearby searches, distances, plus codes and directions.
+\`digital_address_center\` is the reported centre of its GhanaPostGPS cell. Both use
+\`{ lat, lng }\` in decimal degrees. The cell may differ from the building entrance.
+
+\`bounds\` describes only the address cell. Compare latitude to \`south\` and \`north\`,
+and longitude to \`west\` and \`east\`. Both new fields are \`null\` together when the
+cell is missing, unverified or inconsistent. Search continues to use stored data only.
+
 ### How address changes are reviewed
 
 The API returns the current stored address. Conflicting suggestions go into

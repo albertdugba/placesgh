@@ -44,3 +44,15 @@ Back up production and verify the restore in isolation. Review the deployment mi
 The command locks affected rows, checks the expected address, priority, location, status and lock state, and recomputes decisions. A mismatch aborts the entire batch. Review items live in place_address_review. Inspect place_address_history ordered by id for old and new addresses, sources, scores and verification times. To recover after commit, compare the current state with the recorded change before preparing a separately reviewed correction or restoring from the private backup. Do not bypass the trigger or run the old direct-write job.
 
 Tests requiring spatial writes use ADDRESS_TEST_DATABASE_URL, a separate temporary PostGIS instance on loopback. Never point this variable at the shared database.
+
+## Importing address cells
+
+Migration 0014 adds two nullable fields to `places`. It clears both if the place pin or digital address changes. Keep the source files private. Run the preview against a database with the migration applied.
+
+```sh
+pnpm --filter @placesgh/ingest addresses:cells preview /private/lookups.jsonl
+```
+
+Each JSONL record contains the requested `code` and the returned `cell` object. The importer checks the address, postcode, four distinct corners, reported centre and mapped pin. It skips locked addresses, existing geometry and conflicting results. A point outside the cell can indicate a different entrance and needs review.
+
+After reviewing the counts, backing up the target and freezing the input files, use `apply-reviewed` in place of `preview`. This recalculates eligibility against the target database. Re-run the preview afterwards to check for remaining eligible rows. No provider requests are made during import.

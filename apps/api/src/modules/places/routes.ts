@@ -16,6 +16,7 @@ const listRoute = createRoute({
     '',
     '- `category=finance.atm`: one category, or a group like `education`',
     '- `near=5.6037,-0.1870&radius=2000`: closest first',
+    '- `digital_address=AK-041-1588` matches the address recorded on a place.',
     '- `q=ecobank`: search by name',
     '- `region`, `district`, `locality`, `neighbourhood`: filter by area',
     '',

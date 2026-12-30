@@ -13,6 +13,7 @@
     "reports": "tsx --env-file=../../.env src/reports.ts",
     "merge-duplicates": "tsx --env-file=../../.env src/merge-duplicates.ts",
     "dry-run": "tsx --env-file=../../.env src/dry-run.ts",
+    "addresses:cells": "tsx --env-file=../../.env src/address-cell-import.ts",
     "addresses:preview": "tsx --env-file=../../.env src/address-preview.ts",
     "addresses:apply": "tsx --env-file=../../.env src/apply-address-plan.ts",
     "known-names": "tsx --env-file=../../.env src/known-names/apply.ts",

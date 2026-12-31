@@ -1,6 +1,6 @@
 export const API_URL = import.meta.env.PUBLIC_API_URL ?? 'http://localhost:3000';
 
-export const API_HOST = import.meta.env.PUBLIC_API_HOST ?? 'https://api.placesgh.dev';
+export const API_HOST = import.meta.env.PUBLIC_API_HOST ?? API_URL;
 
 export const DOCS_URL = import.meta.env.PUBLIC_DOCS_URL ?? 'https://docs.placesgh.dev';
 

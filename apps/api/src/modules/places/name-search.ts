@@ -5,7 +5,8 @@ import { denominationSearch } from '@placesgh/categories';
 import { places } from '@placesgh/db';
 import { and, or, type SQL, sql } from 'drizzle-orm';
 import { containsPattern } from '../../lib/like';
-import { spellOutSchool } from './school-search';
+import { namesInstitution, spellOutSchool } from './school-search';
+import { searchWords } from './search-words';
 
 export type NameSearch = {
   condition: SQL;
@@ -23,6 +24,11 @@ function similarName(query: string): SQL {
   return sql`${places.id} IN (SELECT other.id FROM places other WHERE other.name % ${query})`;
 }
 
+/** Every word starts a word of the name, so "SDA Koforidua" finds "SDA Senior High School, Koforidua". */
+function hasEveryWord(query: string): SQL | undefined {
+  return and(...searchWords(query).map((word) => sql`${places.name} ~* ${`\\m${word}`}`));
+}
+
 // Alternative names count too, so "Korle-Bu" finds Korle Bu.
 function nameMatches(query: string): SQL {
   const pattern = containsPattern(query);
@@ -30,6 +36,7 @@ function nameMatches(query: string): SQL {
   return or(
     sql`${places.name} ILIKE ${pattern}`,
     similarName(query),
+    hasEveryWord(query),
     sql`(${hasAltNames} AND EXISTS (SELECT 1 FROM unnest(${places.altNames}) a WHERE a ILIKE ${pattern} OR a % ${query}))`,
   )!;
 }
@@ -55,29 +62,36 @@ const nameSimilarity = (query: string) =>
 
 const matchFirst = (match: SQL, similarity: SQL) => sql<number>`(CASE WHEN ${match} THEN 2 ELSE 0 END + ${similarity})`;
 
+/** Names with every word come before names that only look similar. */
+function nameRank(query: string): SQL<number> {
+  const everyWord = hasEveryWord(query);
+
+  return everyWord ? matchFirst(everyWord, nameSimilarity(query)) : nameSimilarity(query);
+}
+
 export function nameSearch(query: string): NameSearch {
   const school = spellOutSchool(query);
 
   if (school) {
     return {
       condition: or(nameMatches(query), nameMatches(school))!,
-      rank: sql<number>`GREATEST(${nameSimilarity(query)}, ${nameSimilarity(school)})`,
+      rank: sql<number>`GREATEST(${nameRank(query)}, ${nameRank(school)})`,
     };
   }
 
-  const church = denominationSearch(query);
+  const church = namesInstitution(query) ? null : denominationSearch(query);
+
+  if (!church) return { condition: nameMatches(query), rank: nameRank(query) };
+
   const similarity = nameSimilarity(query);
-
-  if (!church) return { condition: nameMatches(query), rank: similarity };
-
   const inBody = inChurchBody(church.denominations);
 
   if (!church.rest) return { condition: or(nameMatches(query), inBody)!, rank: matchFirst(inBody, similarity) };
 
   // The fuzzy match is too loose here ("icgc osu" resembles every "ICGC"), so
-  // only the exact phrase in the name counts besides the area.
-  const areaHit = areaMatches(church.rest);
-  const condition = or(sql`${places.name} ILIKE ${containsPattern(query)}`, and(inBody, areaHit))!;
+  // only the exact phrase or every word in the name counts besides the area.
+  const branchInArea = and(inBody, areaMatches(church.rest))!;
+  const condition = or(sql`${places.name} ILIKE ${containsPattern(query)}`, hasEveryWord(query), branchInArea)!;
 
-  return { condition, rank: matchFirst(areaHit, similarity) };
+  return { condition, rank: matchFirst(branchInArea, similarity) };
 }

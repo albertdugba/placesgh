@@ -1,0 +1,729 @@
+{
+  "merges": [
+    {
+      "keep": "gh_pl_eypbwqccc3ps",
+      "keepName": "Damongo Health Centre",
+      "drop": "gh_pl_pa9vh9cx3c0x",
+      "dropName": "Damongo Health Centre"
+    },
+    {
+      "keep": "gh_pl_5fjwe7mkfg6r",
+      "keepName": "Presby JSS",
+      "drop": "gh_pl_q1d789rtv6kh",
+      "dropName": "Presby JSS"
+    },
+    {
+      "keep": "gh_pl_5fjwe7mkfg6r",
+      "keepName": "Presby JSS",
+      "drop": "gh_pl_r11504r4ntvk",
+      "dropName": "Presby JSS"
+    },
+    {
+      "keep": "gh_pl_6dghn3s1d1z6",
+      "keepName": "Perez Chapel International",
+      "drop": "gh_pl_dqd0ar0jaran",
+      "dropName": "Perez Chapel International"
+    },
+    {
+      "keep": "gh_pl_zwe0mhzfkykx",
+      "keepName": "Christ Way Cathedral Ghana",
+      "drop": "gh_pl_2gy5jn1tna7m",
+      "dropName": "Christ Way Cathedral Ghana"
+    },
+    {
+      "keep": "gh_pl_khn0kdjvb27v",
+      "keepName": "The Lord's Banner International School",
+      "drop": "gh_pl_ts4p19h5a3sr",
+      "dropName": "The Lords Banner International School"
+    },
+    {
+      "keep": "gh_pl_a9py236mvh1a",
+      "keepName": "Ministry of Food and Agriculture.",
+      "drop": "gh_pl_gxgvb59sc34z",
+      "dropName": "Ministry of Food and Agriculture."
+    },
+    {
+      "keep": "gh_pl_j10j9pmdzma4",
+      "keepName": "D/A JHS Kari",
+      "drop": "gh_pl_kvqm61h6tpst",
+      "dropName": "D/A JHS Kari"
+    },
+    {
+      "keep": "gh_pl_j10j9pmdzma4",
+      "keepName": "D/A JHS Kari",
+      "drop": "gh_pl_njgd71zhbd8n",
+      "dropName": "D/A JHS Kari"
+    },
+    {
+      "keep": "gh_pl_5xn21zhkaz9c",
+      "keepName": "O'Reilly Senior High School.",
+      "drop": "gh_pl_t7me2dr2290y",
+      "dropName": "O'Reilly Senior High School"
+    },
+    {
+      "keep": "gh_pl_cm85kc7s1qp5",
+      "keepName": "Community Library",
+      "drop": "gh_pl_pcazb6qmc9y2",
+      "dropName": "Community library"
+    },
+    {
+      "keep": "gh_pl_760x6hvb3k54",
+      "keepName": "First Atlantic Bank",
+      "drop": "gh_pl_trq99at1bxzr",
+      "dropName": "First Atlantic Bank"
+    },
+    {
+      "keep": "gh_pl_sjeffy601242",
+      "keepName": "Commey Memorial JHS",
+      "drop": "gh_pl_w7kq53bqevcy",
+      "dropName": "Commey Memorial JHS"
+    },
+    {
+      "keep": "gh_pl_ane7pngc8ez3",
+      "keepName": "Goaso M/A School",
+      "drop": "gh_pl_v5z0vw805h23",
+      "dropName": "Goaso M/A School"
+    },
+    {
+      "keep": "gh_pl_7prmskwbwkjz",
+      "keepName": "Odome Challah L/A",
+      "drop": "gh_pl_agccs8ntq7rn",
+      "dropName": "Odome Challah L/A"
+    },
+    {
+      "keep": "gh_pl_92v0yt4dwx5t",
+      "keepName": "Divine Healers Church, Ablekuma",
+      "drop": "gh_pl_cwaxv1gqpj0d",
+      "dropName": "Divine Healers Church, Ablekuma"
+    },
+    {
+      "keep": "gh_pl_zg1kr64ztqw8",
+      "keepName": "Motorway Basic School",
+      "drop": "gh_pl_zk07013z4ekn",
+      "dropName": "Motorway Basic School"
+    },
+    {
+      "keep": "gh_pl_zaceh5fcwck9",
+      "keepName": "British International School (East Legon Hills)",
+      "drop": "gh_pl_vqpfp2ttgzes",
+      "dropName": "British International School (East Legon Hills)"
+    },
+    {
+      "keep": "gh_pl_6pzg3wm7w9wr",
+      "keepName": "ACODEP",
+      "drop": "gh_pl_zxv50ne06p01",
+      "dropName": "ACODEP"
+    },
+    {
+      "keep": "gh_pl_b8f883chqgxs",
+      "keepName": "Zogbeli School",
+      "drop": "gh_pl_q8sb15173f25",
+      "dropName": "Zogbeli School"
+    },
+    {
+      "keep": "gh_pl_5jgmwqdrmzgn",
+      "keepName": "Methodist Basic and JHS School",
+      "drop": "gh_pl_hmes7esvy82h",
+      "dropName": "Methodist Basic and JHS School"
+    },
+    {
+      "keep": "gh_pl_5jgmwqdrmzgn",
+      "keepName": "Methodist Basic and JHS School",
+      "drop": "gh_pl_zk0sv2qsahzq",
+      "dropName": "Methodist Basic and JHS School"
+    },
+    {
+      "keep": "gh_pl_5c0t02ybcysp",
+      "keepName": "Foripua-Zugni Route",
+      "drop": "gh_pl_dgv0x98p4vj5",
+      "dropName": "Foripua-Zugni Route"
+    },
+    {
+      "keep": "gh_pl_e90e6bt1dsb3",
+      "keepName": "Société Générale",
+      "drop": "gh_pl_t4xxc76bdqq6",
+      "dropName": "Société Générale"
+    },
+    {
+      "keep": "gh_pl_3cskmyzmj88k",
+      "keepName": "Kpoeta (Kpɔ̃ta) CHPs Compound",
+      "drop": "gh_pl_s6xe9mprhbp1",
+      "dropName": "Kpoeta (Kpɔ̃ta) CHPs Compound"
+    },
+    {
+      "keep": "gh_pl_6fgs7w813cj6",
+      "keepName": "Offinso College of Education",
+      "drop": "gh_pl_1j4pqapkx5vb",
+      "dropName": "OFFINSO COLLEGE OF EDUCATION"
+    },
+    {
+      "keep": "gh_pl_h8qn47eeh0gf",
+      "keepName": "Auditorium 900",
+      "drop": "gh_pl_pkk71nch2db2",
+      "dropName": "Auditorium 900"
+    },
+    {
+      "keep": "gh_pl_5p3dvx5yq68z",
+      "keepName": "Kpando Gadza Junior High School",
+      "drop": "gh_pl_j7veb1qq2y2q",
+      "dropName": "Kpando Gadza Junior High School"
+    },
+    {
+      "keep": "gh_pl_1839dr6sqf5s",
+      "keepName": "Sabronum Health Centre",
+      "drop": "gh_pl_46b7nyfkbcc5",
+      "dropName": "Sabronum Health Centre"
+    },
+    {
+      "keep": "gh_pl_b9r6ccvv4kem",
+      "keepName": "Bethel Methodist School",
+      "drop": "gh_pl_pts3cnfbd1ej",
+      "dropName": "Bethel Methodist School"
+    },
+    {
+      "keep": "gh_pl_gdegk2qvyvg1",
+      "keepName": "Peter's Lodge",
+      "drop": "gh_pl_xcwdv8bhh93r",
+      "dropName": "Peter's Lodge"
+    },
+    {
+      "keep": "gh_pl_2ytq6g75s9wp",
+      "keepName": "GCB Bank",
+      "drop": "gh_pl_nw731drfrkzn",
+      "dropName": "GCB Bank"
+    },
+    {
+      "keep": "gh_pl_csrh07yzayn4",
+      "keepName": "Catholic Junior High School",
+      "drop": "gh_pl_tq9472re3eqy",
+      "dropName": "Catholic Junior High School"
+    },
+    {
+      "keep": "gh_pl_0t1ng97f83js",
+      "keepName": "Abokobi Area Rural Bank",
+      "drop": "gh_pl_qe2dsskpjg6w",
+      "dropName": "Abokobi Area Rural Bank"
+    },
+    {
+      "keep": "gh_pl_eb8m56az0s8c",
+      "keepName": "BestPoint Savings and Loan",
+      "drop": "gh_pl_v92v33gvegmq",
+      "dropName": "BestPoint Savings and Loan"
+    },
+    {
+      "keep": "gh_pl_07n1z0ess6s3",
+      "keepName": "Winners Glory Ministry",
+      "drop": "gh_pl_yp8jxmaaak64",
+      "dropName": "Winners Glory Ministry"
+    },
+    {
+      "keep": "gh_pl_b7a1f09xrd9v",
+      "keepName": "Abodom L/A Primary/JHS School",
+      "drop": "gh_pl_fftrczrqtqff",
+      "dropName": "Abodom L/A Primary/JHS School"
+    },
+    {
+      "keep": "gh_pl_96ncefymr70s",
+      "keepName": "ISOS clinic",
+      "drop": "gh_pl_jeepmaqasbe1",
+      "dropName": "ISOS Clinic"
+    },
+    {
+      "keep": "gh_pl_hv5sayvmax9v",
+      "keepName": "KNH Market",
+      "drop": "gh_pl_jksjzsaq8dv4",
+      "dropName": "KNH Market"
+    },
+    {
+      "keep": "gh_pl_6ae2hge32c8k",
+      "keepName": "Lemon Beach Resort",
+      "drop": "gh_pl_xykvdfmhev53",
+      "dropName": "Lemon Beach Resort"
+    },
+    {
+      "keep": "gh_pl_q5n4h1tgywx6",
+      "keepName": "LA Primary School",
+      "drop": "gh_pl_tf0qptbmw8k5",
+      "dropName": "LA Primary School"
+    },
+    {
+      "keep": "gh_pl_q5n4h1tgywx6",
+      "keepName": "LA Primary School",
+      "drop": "gh_pl_vhzx2101g31k",
+      "dropName": "LA Primary School"
+    },
+    {
+      "keep": "gh_pl_q5n4h1tgywx6",
+      "keepName": "LA Primary School",
+      "drop": "gh_pl_z4828qxa3rt3",
+      "dropName": "LA Primary School"
+    },
+    {
+      "keep": "gh_pl_2wcyw6w2tm30",
+      "keepName": "Effiduase Senior High School",
+      "drop": "gh_pl_t7evqp44smtb",
+      "dropName": "Effiduase senior High School"
+    },
+    {
+      "keep": "gh_pl_4z6nmv4v0sby",
+      "keepName": "Kumfia Healthcare",
+      "drop": "gh_pl_sddt965bmxe3",
+      "dropName": "Kumfia Healthcare"
+    },
+    {
+      "keep": "gh_pl_3b8z7px3961n",
+      "keepName": "Amedzofe Post Office",
+      "drop": "gh_pl_q2yfzgb2f9ra",
+      "dropName": "Amedzofe Post Office"
+    },
+    {
+      "keep": "gh_pl_hxj711ckrhkc",
+      "keepName": "University Junior High School",
+      "drop": "gh_pl_azpsgapcmcqa",
+      "dropName": "University Junior High School"
+    },
+    {
+      "keep": "gh_pl_bh9jm55nkqjs",
+      "keepName": "Linda Dor Hotel",
+      "drop": "gh_pl_h2wznxxva1mh",
+      "dropName": "Linda Dor Hotel"
+    },
+    {
+      "keep": "gh_pl_xmkz834ayfqp",
+      "keepName": "Voice of Delivrance Preparatory School",
+      "drop": "gh_pl_zjtnebf3pyge",
+      "dropName": "Voice of Delivrance Preparatory School"
+    },
+    {
+      "keep": "gh_pl_7fg2b6sbak0k",
+      "keepName": "Kassena-Nankana East Health Centre",
+      "drop": "gh_pl_wj1gsvqphq5t",
+      "dropName": "Kassena-Nankana East Health Centre"
+    },
+    {
+      "keep": "gh_pl_rv4p6v8bxqqb",
+      "keepName": "Huhunya Waterfalls",
+      "drop": "gh_pl_zj2sa6w6z4f0",
+      "dropName": "Huhunya Waterfalls"
+    },
+    {
+      "keep": "gh_pl_83mzt9qr13fc",
+      "keepName": "Cross Medical Centre",
+      "drop": "gh_pl_47etn8ex63zk",
+      "dropName": "Cross Medical Centre"
+    },
+    {
+      "keep": "gh_pl_by4v6pz0ce9q",
+      "keepName": "Methodist School",
+      "drop": "gh_pl_qhfkbf5sz8dd",
+      "dropName": "Methodist School"
+    },
+    {
+      "keep": "gh_pl_8wj1k9k5bh2n",
+      "keepName": "Methodist Primary School",
+      "drop": "gh_pl_gppdzzakjnzf",
+      "dropName": "Methodist Primary School"
+    },
+    {
+      "keep": "gh_pl_8wj1k9k5bh2n",
+      "keepName": "Methodist Primary School",
+      "drop": "gh_pl_h8tn00s9nrm7",
+      "dropName": "Methodist Primary School"
+    },
+    {
+      "keep": "gh_pl_7bxrw1mk5dyz",
+      "keepName": "Na-Emiya Islamic Primary School",
+      "drop": "gh_pl_hq4h2pvjp2kn",
+      "dropName": "Na-Emiya Islamic Primary School"
+    },
+    {
+      "keep": "gh_pl_ej4bc76p96xe",
+      "keepName": "Villagio Hotel",
+      "drop": "gh_pl_k7rcgs64rzr2",
+      "dropName": "VILLAGIO HOTEL"
+    },
+    {
+      "keep": "gh_pl_sb93xbvn2a0e",
+      "keepName": "Edikay Pharmacy",
+      "drop": "gh_pl_z31zag2yksek",
+      "dropName": "Edikay Pharmacy"
+    },
+    {
+      "keep": "gh_pl_g0vdnpe483vn",
+      "keepName": "Safari City Hotel",
+      "drop": "gh_pl_qrs7cvbvwwsd",
+      "dropName": "Safari City Hotel"
+    },
+    {
+      "keep": "gh_pl_a7dv8k01av23",
+      "keepName": "Justice Hotel",
+      "drop": "gh_pl_ggaeg6vdscxf",
+      "dropName": "Justice Hotel"
+    },
+    {
+      "keep": "gh_pl_5xbcgds3v8qa",
+      "keepName": "Nakore Primary",
+      "drop": "gh_pl_9hqbvr4ck1ef",
+      "dropName": "Nakore Primary"
+    },
+    {
+      "keep": "gh_pl_ag1hxeaqdyd5",
+      "keepName": "Buterisa primary",
+      "drop": "gh_pl_f7s6a7tz5m00",
+      "dropName": "Buterisa Primary"
+    },
+    {
+      "keep": "gh_pl_8w7bxwarrj88",
+      "keepName": "Nsuta Presby Church",
+      "drop": "gh_pl_8wx87c98xe91",
+      "dropName": "Nsuta Presby Church"
+    },
+    {
+      "keep": "gh_pl_hgbrmc717edj",
+      "keepName": "Oasis Beach Resort",
+      "drop": "gh_pl_xs5xy4jt6qzz",
+      "dropName": "Oasis Beach Resort"
+    },
+    {
+      "keep": "gh_pl_wvja4ym8wzgr",
+      "keepName": "Capital Rural Bank",
+      "drop": "gh_pl_x6f6r1zx5s9b",
+      "dropName": "Capital Rural Bank"
+    },
+    {
+      "keep": "gh_pl_8chtabx596dv",
+      "keepName": "Shiva Hotel",
+      "drop": "gh_pl_wmqahs6mpgdr",
+      "dropName": "Shiva Hotel"
+    },
+    {
+      "keep": "gh_pl_a1r7jh3qdwrc",
+      "keepName": "Guggisberg and Nkrumah House",
+      "drop": "gh_pl_bjsv8wq2cc17",
+      "dropName": "Guggisberg & Nkrumah"
+    },
+    {
+      "keep": "gh_pl_1266f9rampak",
+      "keepName": "Shepperdsville Hostel",
+      "drop": "gh_pl_gq8j4n5a4jwb",
+      "dropName": "shepherdsville Hostel"
+    },
+    {
+      "keep": "gh_pl_y4pv9mnns5zd",
+      "keepName": "Delissa Hostel (Main)",
+      "drop": "gh_pl_emhh5xxg310j",
+      "dropName": "Delisa Hostel"
+    },
+    {
+      "keep": "gh_pl_gfegvgzkx786",
+      "keepName": "Canam Hall",
+      "drop": "gh_pl_bh8pevhhzgcv",
+      "dropName": "Canam Hal"
+    },
+    {
+      "keep": "gh_pl_3c8k6nkgna1w",
+      "keepName": "University of Ghana Basic School",
+      "drop": "gh_pl_5s61z4y1wdf9",
+      "dropName": "University Basic School"
+    },
+    {
+      "keep": "gh_pl_gkp3p5gc6dqc",
+      "keepName": "Wenchiki D/A Primary School",
+      "drop": "gh_pl_q1fqg8w8zqfq",
+      "dropName": "wenchiki D/A primary"
+    },
+    {
+      "keep": "gh_pl_h82dbm1swgqq",
+      "keepName": "University of Cape Coast Primary School",
+      "drop": "gh_pl_4bh8jqh4ett5",
+      "dropName": "University Primary School"
+    },
+    {
+      "keep": "gh_pl_dzzqpmym457a",
+      "keepName": "Ngleshie Amanfro Senior High School",
+      "drop": "gh_pl_409z7skcejrf",
+      "dropName": "Ngleshie Afafrom Senior High School"
+    },
+    {
+      "keep": "gh_pl_hyfcf1qd5r30",
+      "keepName": "Ashanti Regional Police Headquarters",
+      "drop": "gh_pl_gb9vjy5ygng8",
+      "dropName": "Regional Police Headquarters, Ashanti"
+    },
+    {
+      "keep": "gh_pl_a05a0harw5sn",
+      "keepName": "Abuakwa Police station",
+      "drop": "gh_pl_5y2vvqk6wp4p",
+      "dropName": "Abuakuaa Police Station"
+    },
+    {
+      "keep": "gh_pl_9v4hkz8tmqfz",
+      "keepName": "Akotoshie No2 M/A Basic, Cluster of schools",
+      "drop": "gh_pl_8bqjg83qpba0",
+      "dropName": "Akotoshie No2 Cluster of schools"
+    },
+    {
+      "keep": "gh_pl_j385109cjagm",
+      "keepName": "Economic and Organised Crime, head office, Accra",
+      "drop": "gh_pl_64v5pd8mk1qn",
+      "dropName": "Economic and Organized Crime Office"
+    },
+    {
+      "keep": "gh_pl_xntexskwcxqy",
+      "keepName": "Land Use and Spatial Planning Authority",
+      "drop": "gh_pl_jtpwkztnz0pj",
+      "dropName": "Landuse and Spatial Planning Authority"
+    },
+    {
+      "keep": "gh_pl_563za0j45s1t",
+      "keepName": "Sawla Health Centre",
+      "drop": "gh_pl_aj4mktjvb07m",
+      "dropName": "S awla Health Centre"
+    },
+    {
+      "keep": "gh_pl_r8ez7ajq6y9h",
+      "keepName": "St. Micheal Hospital",
+      "drop": "gh_pl_s8nypcpxcwbx",
+      "dropName": "St Michael's Hospital"
+    },
+    {
+      "keep": "gh_pl_heb1s1ve1kj0",
+      "keepName": "St. Anthony's Hospital",
+      "drop": "gh_pl_n9gzrmh6zgbe",
+      "dropName": "Dzodze - St Anthony Hospital"
+    },
+    {
+      "keep": "gh_pl_ybjw30k5cfcr",
+      "keepName": "Rabito Pharmacy",
+      "drop": "gh_pl_vm8c7abhym1r",
+      "dropName": "Rabitto Pharmacy"
+    },
+    {
+      "keep": "gh_pl_krg74dyzkhnv",
+      "keepName": "St. Theresa's RC Church",
+      "drop": "gh_pl_1yr19qhajavp",
+      "dropName": "St Therresas RC church"
+    },
+    {
+      "keep": "gh_pl_jwagpdtah1w5",
+      "keepName": "Bethel Mehodist Church",
+      "drop": "gh_pl_rjaapabk6q96",
+      "dropName": "Bethel Methodist Church"
+    },
+    {
+      "keep": "gh_pl_5bwz3665br4v",
+      "keepName": "Kamgbunli Central Mosque",
+      "drop": "gh_pl_03sthscng634",
+      "dropName": "Kamgbunli mosque"
+    },
+    {
+      "keep": "gh_pl_04etakgfcygk",
+      "keepName": "East Legon Central Masjid",
+      "drop": "gh_pl_p426082yk21m",
+      "dropName": "East Legon Central Mosque"
+    },
+    {
+      "keep": "gh_pl_tdjtc0j77dm4",
+      "keepName": "UEW central mosque",
+      "drop": "gh_pl_nkcjkemnznv1",
+      "dropName": "UEW central mosques"
+    },
+    {
+      "keep": "gh_pl_1egh4sz2f00r",
+      "keepName": "Maxmart Shopping Center",
+      "drop": "gh_pl_0e3vb1z740ez",
+      "dropName": "Max Mart Shopping Center"
+    },
+    {
+      "keep": "gh_pl_wn58c2s3aw4a",
+      "keepName": "Accra Marriott Hotel",
+      "drop": "gh_pl_8377vtwrbcwx",
+      "dropName": "Accra Marriot Hotel"
+    },
+    {
+      "keep": "gh_pl_wn58c2s3aw4a",
+      "keepName": "Accra Marriott Hotel",
+      "drop": "gh_pl_917spy9p71ns",
+      "dropName": "Marriott Accra Hotel"
+    },
+    {
+      "keep": "gh_pl_neqmechjbcyr",
+      "keepName": "Blue Diamond Hotel",
+      "drop": "gh_pl_k94efpjwyadv",
+      "dropName": "Hotel de Blue Diamond"
+    },
+    {
+      "keep": "gh_pl_ga11rxefwkda",
+      "keepName": "Mascot Hotel",
+      "drop": "gh_pl_k2shy930st1a",
+      "dropName": "Masvot Hotel"
+    },
+    {
+      "keep": "gh_pl_sczahycn08r9",
+      "keepName": "Salmarise Hotel",
+      "drop": "gh_pl_d25wt0r19xbc",
+      "dropName": "SalmaRise"
+    },
+    {
+      "keep": "gh_pl_e4g1h77znhtv",
+      "keepName": "Ghana Fire Service",
+      "drop": "gh_pl_nac75d8j6s4q",
+      "dropName": "Ghana National Fire\nService"
+    },
+    {
+      "keep": "gh_pl_pr3kezhd20sc",
+      "keepName": "Ghana National Fire Service Headquarters",
+      "drop": "gh_pl_9qq33b3gj6s1",
+      "dropName": "Fire Service"
+    },
+    {
+      "keep": "gh_pl_ghavge2999yg",
+      "keepName": "Absa",
+      "drop": "gh_pl_09bedpkge90y",
+      "dropName": "Barclays Bank"
+    },
+    {
+      "keep": "gh_pl_rhqc9h0pxvqt",
+      "keepName": "Absa",
+      "drop": "gh_pl_gbs3353dd6bz",
+      "dropName": "Barclays Bank"
+    },
+    {
+      "keep": "gh_pl_6q9ze9fzhct5",
+      "keepName": "Absa",
+      "drop": "gh_pl_jnw0xnkse4c7",
+      "dropName": "Barclays Bank"
+    },
+    {
+      "keep": "gh_pl_mp9rvg0mjavm",
+      "keepName": "Republic Bank",
+      "drop": "gh_pl_5jdqjzrsbmmr",
+      "dropName": "HFC Bank"
+    },
+    {
+      "keep": "gh_pl_dwmqw0fykbv5",
+      "keepName": "First Atlantic Bank",
+      "drop": "gh_pl_ng4cyfvhj635",
+      "dropName": "Energy Bank"
+    }
+  ],
+  "closures": [
+    {
+      "id": "gh_pl_r1k1w2bkv5yz",
+      "name": "uniBank",
+      "reason": "uniBank, licence revoked August 2018"
+    },
+    {
+      "id": "gh_pl_b1x8adcaxv0r",
+      "name": "uniBank",
+      "reason": "uniBank, licence revoked August 2018"
+    },
+    {
+      "id": "gh_pl_macwr36azvqe",
+      "name": "uniBank",
+      "reason": "uniBank, licence revoked August 2018"
+    },
+    {
+      "id": "gh_pl_jhp73jsrtt8r",
+      "name": "uniBank",
+      "reason": "uniBank, licence revoked August 2018"
+    },
+    {
+      "id": "gh_pl_nsmjrj6vn6d9",
+      "name": "UniBank",
+      "reason": "uniBank, licence revoked August 2018"
+    },
+    {
+      "id": "gh_pl_fyhxej57h8wv",
+      "name": "Uni bank",
+      "reason": "uniBank, licence revoked August 2018"
+    },
+    {
+      "id": "gh_pl_m9d1qefkfeh3",
+      "name": "uniBank",
+      "reason": "uniBank, licence revoked August 2018"
+    },
+    {
+      "id": "gh_pl_att6cj4pqq9g",
+      "name": "The Royal Bank ATM",
+      "reason": "The Royal Bank, licence revoked August 2018"
+    },
+    {
+      "id": "gh_pl_b38dcnrwrqfp",
+      "name": "The Royal Bank",
+      "reason": "The Royal Bank, licence revoked August 2018"
+    },
+    {
+      "id": "gh_pl_nk2jg114enb1",
+      "name": "The Beige Bank",
+      "reason": "The Beige Bank, licence revoked August 2018"
+    },
+    {
+      "id": "gh_pl_5cbrwntqpk83",
+      "name": "Beige Capital",
+      "reason": "The Beige Bank, licence revoked August 2018"
+    },
+    {
+      "id": "gh_pl_gxdbpq3wet9a",
+      "name": "BEIGE Capital",
+      "reason": "The Beige Bank, licence revoked August 2018"
+    },
+    {
+      "id": "gh_pl_jabqyr7wnr50",
+      "name": "Beige capital",
+      "reason": "The Beige Bank, licence revoked August 2018"
+    },
+    {
+      "id": "gh_pl_31p27efbbph8",
+      "name": "Construction Bank",
+      "reason": "Construction Bank, licence revoked August 2018"
+    },
+    {
+      "id": "gh_pl_8r5debn0j7nx",
+      "name": "Heritage Bank",
+      "reason": "Heritage Bank, licence revoked January 2019"
+    },
+    {
+      "id": "gh_pl_3x59pjd6e814",
+      "name": "Heritage Bank",
+      "reason": "Heritage Bank, licence revoked January 2019"
+    },
+    {
+      "id": "gh_pl_m1xth7js6pk7",
+      "name": "Premium Bank",
+      "reason": "Premium Bank, licence revoked January 2019"
+    },
+    {
+      "id": "gh_pl_gt6v3b1gp9v3",
+      "name": "Premium Bank",
+      "reason": "Premium Bank, licence revoked January 2019"
+    },
+    {
+      "id": "gh_pl_gqpfdy8x6aev",
+      "name": "Premium Bank",
+      "reason": "Premium Bank, licence revoked January 2019"
+    },
+    {
+      "id": "gh_pl_vkhf8x9zg59c",
+      "name": "UT bank (haatso branch)",
+      "reason": "UT Bank, licence revoked August 2017"
+    },
+    {
+      "id": "gh_pl_kka8gtz5xe7v",
+      "name": "Ut bank",
+      "reason": "UT Bank, licence revoked August 2017"
+    },
+    {
+      "id": "gh_pl_9p2mx9epa1qk",
+      "name": "UT Bank, Airport City Branch/HQ",
+      "reason": "UT Bank, licence revoked August 2017"
+    }
+  ],
+  "recategorised": [
+    {
+      "id": "gh_pl_7xjp1hkshxgq",
+      "name": "CAL BANK ATM",
+      "category": "finance.atm"
+    }
+  ]
+}

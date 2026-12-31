@@ -1,6 +1,7 @@
 import { assignAreas } from './areas/assign';
 import { importBoundaries } from './areas/boundaries';
 import { importLocalities } from './areas/localities';
+import { cleanUpTask } from './clean-up';
 import { ingestSource } from './ingest-source';
 import { sources } from './sources';
 import type { Task } from './task';
@@ -16,6 +17,7 @@ export const tasks: Record<string, Task> = {
     description: 'Assign region, district, town and neighbourhood to places',
     run: assignAreas,
   },
+  'clean-up-2026-12': cleanUpTask,
   ...sourceTasks,
 };
 

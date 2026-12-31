@@ -1,9 +1,11 @@
 import { sql } from 'drizzle-orm';
 import { db } from '../../lib/db';
+import { publishedLocationCondition } from '../places/filters';
 
 export async function countByCategory() {
   return db.execute<{ category: string; count: number }>(sql`
-    SELECT category, count(*)::int AS count FROM places WHERE status = 'active' GROUP BY category`);
+    SELECT category, count(*)::int AS count FROM places
+    WHERE status = 'active' AND ${publishedLocationCondition()} GROUP BY category`);
 }
 
 export async function countAreas() {
@@ -26,7 +28,7 @@ export async function countAreas() {
 
 export async function countByRegion() {
   return db.execute<{ id: string; name: string; places: number }>(sql`
-    SELECT r.id, r.name, count(p.id)::int AS places
-    FROM admin_areas r LEFT JOIN places p ON p.region_id = r.id AND p.status = 'active'
+    SELECT r.id, r.name, count(places.id)::int AS places
+    FROM admin_areas r LEFT JOIN places ON places.region_id = r.id AND places.status = 'active' AND ${publishedLocationCondition()}
     WHERE r.level = 'region' GROUP BY r.id, r.name ORDER BY places DESC`);
 }

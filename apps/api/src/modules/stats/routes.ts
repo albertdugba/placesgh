@@ -11,7 +11,7 @@ const route = createRoute({
   path: '/',
   tags: ['Categories and coverage'],
   summary: 'Coverage statistics',
-  description: 'How many places, by category and region. Shows where data is thin.',
+  description: 'How many places the API lists by default, by category and region. Shows where data is thin.',
   responses: { 200: json(StatsSchema, 'Statistics') },
 });
 

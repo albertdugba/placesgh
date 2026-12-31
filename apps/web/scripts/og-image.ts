@@ -1,15 +1,18 @@
-// Renders public/og.png and public/og-demos.png, the previews shown when the site or its demos are shared.
+// Renders public/og.png, og-demos.png and og-toilets.png, the previews shown when those pages are shared.
 // Run after `data`: pnpm --filter @placesgh/web og
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as fontkit from 'fontkit';
 import sharp from 'sharp';
 import { decompress } from 'wawoff2';
+import { FIGURES } from '../src/lib/demos/toilet-signs';
 import { formatCount, formatThousands } from '../src/lib/format';
 
 type Point = [x: number, y: number];
 
 type MapData = {
+  origin: [minLng: number, maxLat: number];
+  scale: number;
   width: number;
   height: number;
   country: string;
@@ -209,9 +212,9 @@ function copyLayer({ lines, summary, address }: Copy) {
   ].join('');
 }
 
-async function writeImage(name: string, layers: string[]) {
+async function writeImage(name: string, layers: string[], background = BRAND) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">
-    <rect width="${WIDTH}" height="${HEIGHT}" fill="${BRAND}"/>
+    <rect width="${WIDTH}" height="${HEIGHT}" fill="${background}"/>
     ${layers.join('')}
   </svg>`;
 
@@ -219,6 +222,29 @@ async function writeImage(name: string, layers: string[]) {
     .png({ compressionLevel: 9 })
     .toFile(join(root, 'public', name));
   console.log(`wrote public/${name}`);
+}
+
+function toiletMapLayer(map: MapData, toilets: { lat: number; lng: number }[]) {
+  const [minLng, maxLat] = map.origin;
+  const dots = toilets
+    .map(({ lat, lng }) => `<circle cx="${(lng - minLng) * map.scale}" cy="${(maxLat - lat) * map.scale}" r="5"/>`)
+    .join('');
+
+  return `<g transform="translate(${MAP_LEFT} ${MAP_TOP}) scale(${mapScale(map)})">
+    <path d="${map.country}" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="1.6" stroke-linejoin="round"/>
+    <g fill="${BRAND}">${dots}</g>
+  </g>`;
+}
+
+function toiletSignLayer() {
+  const figures = FIGURES.replace('<svg ', `<svg x="${MARGIN}" y="60" width="185" height="170" color="#fff" `);
+  const lines = ['Toilet', 'finder'].map((text, index) =>
+    drawText({ font: headline, text, x: MARGIN - 6, y: 372 + index * 122, size: 146, tracking: -3, fill: '#fff' }),
+  );
+
+  return [figures, ...lines, drawText({ font: mono, text: 'placesgh.dev/toilets', x: MARGIN, y: 572, size: 28, fill: BRAND })].join(
+    '',
+  );
 }
 
 const map: MapData = readJson('src/data/map.json');
@@ -256,3 +282,4 @@ const MAP_LAYERS = [
 
 await writeImage('og.png', [...MAP_LAYERS, copyLayer(HOME_COPY)]);
 await writeImage('og-demos.png', [...MAP_LAYERS, copyLayer(DEMOS_COPY)]);
+await writeImage('og-toilets.png', [toiletMapLayer(map, readJson('src/data/toilets.json')), toiletSignLayer()], INK);

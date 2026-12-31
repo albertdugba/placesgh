@@ -6,6 +6,16 @@ import { toiletFacts } from './toilet-facts';
 import { createScene, type Scene } from './toilet-scene';
 import { findToilets, isInGhana, NEARBY, toiletsCode, toiletsPath } from './toilet-search';
 import { findWalk, pointAt, stepAt, type Walk } from './walk';
+import {
+  APPROACH_MS,
+  firstHeading,
+  kilometres,
+  LOOK_AHEAD_METRES,
+  playWalk,
+  readableDistance,
+  roundedMetres,
+  WALKABLE_METRES,
+} from './walk-player';
 
 type Phase = 'loading' | 'choosing' | 'ready' | 'far' | 'walking' | 'arrived';
 
@@ -19,14 +29,9 @@ type State = {
   scene?: Scene;
   phase: Phase;
   along: number;
-  frame: number;
+  timer: number;
+  halt?: () => void;
 };
-
-const WALKABLE_METRES = 3500;
-const LOOK_AHEAD_METRES = 22;
-const APPROACH_MS = 1700;
-const MS_PER_METRE = 34;
-const TURN_SPEED = 0.06;
 
 const BUTTON: Record<Phase, string> = {
   loading: 'Finding the way',
@@ -36,14 +41,6 @@ const BUTTON: Record<Phase, string> = {
   walking: 'Stop',
   arrived: 'Walk it again',
 };
-
-const turnBetween = (from: number, to: number) => ((((to - from) % 360) + 540) % 360) - 180;
-
-const roundedMetres = (metres: number) => `${Math.round(metres / 5) * 5} m`;
-
-const kilometres = (metres: number) => `${(metres / 1000).toFixed(metres < 10_000 ? 1 : 0)} km`;
-
-const durationFor = ({ metres }: Walk) => Math.min(20_000, Math.max(8000, metres * MS_PER_METRE));
 
 export function setUpToilets(root: HTMLElement) {
   const bar = setUpRequestBar(root);
@@ -59,7 +56,7 @@ export function setUpToilets(root: HTMLElement) {
   const arrow = one(root, '[data-arrow]');
   const getLatest = latestOnly(findToilets);
   const getWalk = latestOnly(({ from, to }: { from: Point; to: Point }) => findWalk(from, to));
-  const state: State = { from: parsePoint(spots[0]!.dataset.spot!), places: [], selected: 0, phase: 'loading', along: 0, frame: 0 };
+  const state: State = { from: parsePoint(spots[0]!.dataset.spot!), places: [], selected: 0, phase: 'loading', along: 0, timer: 0 };
 
   function enter(phase: Phase) {
     state.phase = phase;
@@ -84,12 +81,12 @@ export function setUpToilets(root: HTMLElement) {
 
   function showSummary(walk: Walk) {
     big.textContent = `${walk.minutes} min`;
-    line.textContent = `${walk.metres < 1000 ? roundedMetres(walk.metres) : kilometres(walk.metres)} on foot`;
+    line.textContent = `${readableDistance(walk.metres)} on foot`;
   }
 
   function stopWalking() {
-    cancelAnimationFrame(state.frame);
-    clearTimeout(state.frame);
+    clearTimeout(state.timer);
+    state.halt?.();
   }
 
   function arrive() {
@@ -106,26 +103,15 @@ export function setUpToilets(root: HTMLElement) {
   }
 
   function walkFrom(walk: Walk, scene: Scene) {
-    const duration = durationFor(walk);
-    const started = performance.now();
-    let heading = bearing(walk.line[0]!, pointAt(walk, LOOK_AHEAD_METRES));
-
-    function frame(now: number) {
-      const share = Math.min(1, Math.max(0, now - started) / duration);
-      state.along = share * walk.metres;
-
-      const here = pointAt(walk, state.along);
-      const ahead = pointAt(walk, state.along + LOOK_AHEAD_METRES);
-      if (share < 0.97) heading += turnBetween(heading, bearing(here, ahead)) * TURN_SPEED;
-
-      scene.follow(here, heading, share);
-      showProgress(walk);
-
-      if (share < 1) state.frame = requestAnimationFrame(frame);
-      else arrive();
-    }
-
-    state.frame = requestAnimationFrame(frame);
+    state.halt = playWalk({
+      walk,
+      onMove({ here, heading, share, along }) {
+        state.along = along;
+        scene.follow(here, heading, share);
+        showProgress(walk);
+      },
+      onArrive: arrive,
+    });
   }
 
   function startWalking() {
@@ -142,8 +128,8 @@ export function setUpToilets(root: HTMLElement) {
       return;
     }
 
-    scene.approach(walk.line[0]!, bearing(walk.line[0]!, pointAt(walk, LOOK_AHEAD_METRES)));
-    state.frame = window.setTimeout(() => walkFrom(walk, scene), APPROACH_MS);
+    scene.approach(walk.line[0]!, firstHeading(walk));
+    state.timer = window.setTimeout(() => walkFrom(walk, scene), APPROACH_MS);
   }
 
   function rest() {

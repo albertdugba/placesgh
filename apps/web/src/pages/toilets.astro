@@ -1,0 +1,29 @@
+---
+import Nav from '../components/Nav.astro';
+import ToiletFinder from '../components/toilets/ToiletFinder.astro';
+import toilets from '../data/toilets.json';
+import Base from '../layouts/Base.astro';
+
+const pageData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Ghana toilet finder',
+    url: new URL(Astro.url.pathname, Astro.site).href,
+    applicationCategory: 'TravelApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'GHS' },
+  },
+];
+---
+
+<Base
+  title="Find a public toilet near you in Ghana | PlacesGH"
+  description={`${toilets.length} toilets so far, in all 16 regions of Ghana, with more on the way. See the nearest one, whether it is open to the public, how far it is and how to walk there.`}
+  image="/og-toilets.png?v=1"
+  imageAlt="A black toilet sign that says Toilet finder, beside a map of Ghana dotted with toilets."
+  pageData={pageData}
+>
+  <Nav compact />
+  <ToiletFinder />
+</Base>

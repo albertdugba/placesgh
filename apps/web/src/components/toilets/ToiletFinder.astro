@@ -1,0 +1,770 @@
+---
+import ghana from '../../data/map.json';
+import toilets from '../../data/toilets.json';
+import { ARROW, FIGURES } from '../../lib/demos/toilet-signs';
+import { pinSvg } from '../../lib/toilets/pins';
+import { SHORT_USE_NAMES, USE_NAMES, type Use } from '../../lib/toilets/toilets';
+import ToiletSheet from './ToiletSheet';
+
+const countIn = (region: string) => toilets.filter((toilet) => toilet.region === region).length;
+
+const regions = ghana.regions.map(({ id, name }) => ({ id, name, count: countIn(id) })).sort((a, b) => b.count - a.count);
+
+const uses = Object.entries(USE_NAMES).map(([use, label]) => ({ use: use as Use, label, short: SHORT_USE_NAMES[use as Use] }));
+
+const WANTS = [
+  { id: 'public', label: 'Public' },
+  { id: 'free', label: 'Free' },
+  { id: 'flush', label: 'Flush' },
+  { id: 'wheelchair', label: 'Wheelchair' },
+];
+
+const PROBLEMS = [
+  { id: 'closed', label: "It's closed or gone" },
+  { id: 'not_public', label: 'Not open to the public' },
+  { id: 'other', label: 'Add or correct details' },
+];
+---
+
+<main id="main" class="finder" data-tone="white" data-finder data-view="start" data-phase="resting">
+  <div class="map" data-map></div>
+
+  <ul class="key" aria-label="What the pins mean">
+    {
+      uses.map(({ use, label }) => (
+        <li>
+          <span set:html={pinSvg(use)} />
+          {label}
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="board" data-board>
+    <ul class="strip" aria-label="What the pins mean">
+      {
+        uses.map(({ use, short }) => (
+          <li>
+            <span set:html={pinSvg(use)} />
+            {short}
+          </li>
+        ))
+      }
+    </ul>
+    <section data-panel="start">
+      <div class="title">
+        <h1>Toilet finder</h1>
+        <span class="figures" set:html={FIGURES} />
+      </div>
+      <p class="intro">Showing {toilets.length} toilets so far. More are on the way.</p>
+      <button type="button" class="main" data-locate>Find the nearest to me</button>
+      <p class="status" role="status" data-start-status></p>
+      <form class="search" role="search" data-search>
+        <input type="search" name="town" placeholder="Or type a town, like Koforidua" aria-label="Town" autocomplete="off" />
+      </form>
+      <ul class="rows" data-towns-found></ul>
+      <p class="status" role="status" data-search-status></p>
+      <ul class="rows regions">
+        {
+          regions.map(({ id, name, count }) => (
+            <li>
+              <button type="button" data-region={id} data-name={name}>
+                <b>{name}</b>
+                <span class="side">{count}</span>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+      <button type="button" class="plain" data-add-open>Know one we don't have? Add it</button>
+      <p class="credit">
+        Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, through the <a href="/demos#toilets"
+          >PlacesGH API</a
+        >.
+      </p>
+    </section>
+
+    <section data-panel="region" hidden>
+      <button type="button" class="back" data-back>Back</button>
+      <h2 data-region-name></h2>
+      <ul class="rows" data-towns></ul>
+    </section>
+
+    <section data-panel="near" hidden>
+      <button type="button" class="back" data-back>Back</button>
+      <h2 data-near-name></h2>
+      <div class="wants" role="group" aria-label="Show only">
+        {
+          WANTS.map(({ id, label }) => (
+            <button type="button" data-want={id} aria-pressed="false">
+              {label}
+            </button>
+          ))
+        }
+      </div>
+      <p class="status" role="status" data-near-status></p>
+      <ul class="rows" data-near></ul>
+      <button type="button" class="plain" data-add-open>Know one we don't have? Add it</button>
+    </section>
+
+    <section data-panel="toilet" hidden>
+      <button type="button" class="back" data-back>Back</button>
+      <p class="big" data-big></p>
+      <p class="line" data-line aria-live="polite"></p>
+      <div class="about">
+        <p><b data-toilet-name></b></p>
+        <p class="use" data-use></p>
+        <p data-facts></p>
+        <p data-code-row>Digital address <span data-code></span></p>
+      </div>
+      <div class="actions">
+        <button type="button" class="main" data-go hidden>Walk me there</button>
+        <button type="button" class="main" data-from-me hidden>How far from me?</button>
+        <a data-directions target="_blank" rel="noopener">Open in Maps</a>
+        <button type="button" class="link" data-share>Share</button>
+      </div>
+      <p class="status" role="status" data-toilet-status></p>
+      <div class="facility">
+        <dl data-amenities></dl>
+        <p data-notes></p>
+      </div>
+      <details class="report" data-report>
+        <summary>Suggest an update or report a problem</summary>
+        <form>
+          {
+            PROBLEMS.map(({ id, label }, index) => (
+              <label class="choice">
+                <input type="radio" name="problem" value={id} checked={index === 0} />
+                {label}
+              </label>
+            ))
+          }
+          <input type="text" name="note" maxlength="400" placeholder="Fees, hours, access or other details" aria-label="Anything that helps" />
+          <button type="submit" class="main">Send</button>
+        </form>
+        <p class="status" role="status" data-report-status></p>
+      </details>
+    </section>
+
+    <section data-panel="add" hidden>
+      <button type="button" class="back" data-add-close>Back</button>
+      <h2>Add a toilet</h2>
+      <form data-add-form>
+        <p class="intro">Zoom in, then drag the pin onto it.</p>
+        <input type="text" name="name" maxlength="120" placeholder="Name on the sign, if it has one" aria-label="Name" />
+        <input type="text" name="note" maxlength="400" placeholder="Free or paid? Clean? Anything that helps" aria-label="Details" />
+        <button type="submit" class="main">Send it in</button>
+      </form>
+      <p class="status" role="status" data-add-status></p>
+    </section>
+  </div>
+
+  <template data-place-row>
+    <li><button type="button"><b data-title></b><span class="side" data-side></span></button></li>
+  </template>
+  <template data-toilet-row>
+    <li>
+      <button type="button">
+        <span class="arrow" data-arrow set:html={ARROW} />
+        <span class="words"><b data-title></b><small data-more></small></span>
+        <span class="side" data-side></span>
+      </button>
+    </li>
+  </template>
+  <template data-sign-post>
+    <div class="post"><em data-post-name></em><span set:html={FIGURES} /></div>
+  </template>
+  <template data-new-post>
+    <div class="post new"><em>Drag me</em><span set:html={FIGURES} /></div>
+  </template>
+  <template data-walker>
+    <div class="walker" role="img" aria-label="Where you start. Drag to move it."></div>
+  </template>
+
+  <ToiletSheet client:only="react" />
+</main>
+
+<script>
+  import { setUpFinder } from '../../lib/toilets/finder';
+
+  setUpFinder(document.querySelector<HTMLElement>('[data-finder]')!);
+</script>
+
+<style>
+  .finder {
+    --quiet: #a9b5ad;
+    --rule: rgb(255 255 255 / 0.18);
+    position: relative;
+    height: 100dvh;
+    overflow: hidden;
+    background: #edf0e8;
+    color: #fff;
+  }
+  .map {
+    position: absolute;
+    inset: 0;
+    isolation: isolate;
+  }
+  .board {
+    position: absolute;
+    top: 98px;
+    left: max(1.5rem, calc((100vw - var(--max)) / 2));
+    width: 430px;
+    max-height: calc(100dvh - 98px - 1.5rem);
+    padding: 1.6rem 1.6rem 1.35rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 0.3) transparent;
+    border-radius: 10px;
+    background: var(--brand-ink);
+  }
+  .key {
+    position: absolute;
+    top: 98px;
+    right: max(1.5rem, calc((100vw - var(--max)) / 2));
+    margin: 0;
+    padding: 0.7rem 1rem 0.7rem 0.8rem;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--brand-ink);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    list-style: none;
+  }
+  .key li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-block: 0.2rem;
+  }
+  .key :global(svg) {
+    display: block;
+    width: 21px;
+    height: 28px;
+  }
+  .finder:is([data-phase='walking'], [data-no-map]) .key {
+    display: none;
+  }
+  .strip {
+    display: none;
+  }
+  .finder :global(.sheet-space) {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .finder :global(.sheet) {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 14px 14px 0 0;
+    outline: none;
+    background: var(--brand-ink);
+    pointer-events: auto;
+    touch-action: none;
+    transform: translateY(calc(var(--drawer-snap-point-offset) + var(--drawer-swipe-movement-y)));
+    transition: transform 0.42s cubic-bezier(0.32, 0.72, 0, 1);
+    will-change: transform;
+  }
+  .finder :global(.sheet[data-swiping]) {
+    transition: none;
+    user-select: none;
+  }
+  .finder :global(.sheet-handle) {
+    flex: none;
+    display: grid;
+    place-items: center;
+    cursor: grab;
+  }
+  .finder :global(.sheet-handle)::before {
+    content: '';
+    width: 40px;
+    height: 5px;
+    border-radius: 3px;
+    background: rgb(255 255 255 / 0.4);
+  }
+  .finder:is([data-view='start'], [data-view='region'], [data-view='near']):not([data-no-map]) :global(.sheet-handle) {
+    background: #fff;
+  }
+  .finder:is([data-view='start'], [data-view='region'], [data-view='near']):not([data-no-map]) :global(.sheet-handle)::before {
+    background: rgb(23 28 25 / 0.28);
+  }
+  .finder :global(.sheet-toggle) {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 2;
+    padding: 0.2rem 0.8rem;
+    border-radius: 0 0 6px 6px;
+    background: var(--brand);
+    color: var(--brand-ink);
+    font-weight: 650;
+    translate: -50% 0;
+  }
+  .finder :global(.sheet-toggle:not(:focus-visible)) {
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .finder :global(.sheet-body) {
+    flex: 1;
+    min-height: 0;
+  }
+  .use {
+    color: #fff;
+  }
+  section {
+    padding: 0;
+  }
+  p {
+    margin: 0;
+  }
+  .title {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  h1,
+  h2 {
+    font-size: 4.25rem;
+    line-height: 0.86;
+    letter-spacing: -0.025em;
+    color: #fff;
+  }
+  h2 {
+    font-size: 3.25rem;
+    line-height: 0.95;
+  }
+  .figures :global(svg) {
+    display: block;
+    width: auto;
+    height: 74px;
+  }
+  .intro {
+    margin-top: 1rem;
+    font-size: 1.125rem;
+    line-height: 1.4;
+  }
+  button {
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .main {
+    min-height: 50px;
+    padding-inline: 1.25rem;
+    border-radius: 6px;
+    background: var(--brand);
+    color: var(--brand-ink);
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+  .main:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+  [data-locate] {
+    width: 100%;
+    margin-top: 1.25rem;
+  }
+  input:not([type='radio']) {
+    width: 100%;
+    min-height: 50px;
+    margin-top: 0.75rem;
+    padding-inline: 1rem;
+    border: 1px solid rgb(255 255 255 / 0.4);
+    border-radius: 6px;
+    background: none;
+    color: #fff;
+    font: inherit;
+    font-size: 1rem;
+  }
+  input::placeholder {
+    color: var(--quiet);
+    opacity: 1;
+  }
+  .status:not(:empty) {
+    margin-top: 0.85rem;
+    line-height: 1.45;
+    color: var(--brand);
+  }
+  .rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rows:not(:empty) {
+    margin-top: 1rem;
+  }
+  .rows li {
+    border-top: 1px solid var(--rule);
+  }
+  .rows button {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    width: 100%;
+    min-height: 52px;
+    padding: 0.55rem 0;
+    text-align: left;
+    scale: none;
+  }
+  .rows b {
+    flex: 1;
+    font-size: 1.1875rem;
+    font-weight: 650;
+    line-height: 1.25;
+  }
+  .words {
+    flex: 1;
+    min-width: 0;
+  }
+  .words b {
+    display: block;
+  }
+  small {
+    display: block;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--quiet);
+  }
+  small:empty {
+    display: none;
+  }
+  .side {
+    font-size: 1.5rem;
+    font-stretch: 75%;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  [data-towns-found] .side {
+    font-size: 0.9375rem;
+    font-stretch: 100%;
+    font-weight: 450;
+    color: var(--quiet);
+  }
+  .arrow {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    rotate: calc(var(--to) - var(--turn, 0deg));
+  }
+  .arrow :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .finder[data-searching] :is(.regions, .plain) {
+    display: none;
+  }
+  .plain,
+  .back,
+  .link,
+  .actions a,
+  summary {
+    min-height: 44px;
+    padding: 0;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+  }
+  .plain {
+    margin-top: 0.75rem;
+  }
+  .back {
+    display: block;
+    margin: -0.6rem 0 0.4rem;
+  }
+  .credit {
+    margin-top: 0.4rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--quiet);
+  }
+  .wants {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.1rem;
+    margin-top: 0.6rem;
+  }
+  .wants button {
+    min-height: 44px;
+    padding: 0;
+    font-weight: 600;
+  }
+  .wants button[aria-pressed='true'] {
+    color: var(--brand);
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 7px;
+  }
+  .wants + .status:not(:empty) {
+    margin-top: 0.25rem;
+  }
+  .big {
+    font-size: 5.5rem;
+    font-stretch: 75%;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+    overflow-wrap: anywhere;
+  }
+  .line {
+    min-height: 1.35em;
+    margin-top: 0.6rem;
+    font-size: 1.25rem;
+    font-weight: 560;
+    line-height: 1.35;
+  }
+  .about {
+    margin-top: 1.1rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+    line-height: 1.55;
+    color: var(--quiet);
+  }
+  .about b,
+  .about [data-code] {
+    color: #fff;
+    font-weight: 620;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 1.1rem;
+  }
+  .actions .main {
+    flex: 1;
+    padding-inline: 0.75rem;
+  }
+  .actions .main[hidden] {
+    display: none;
+  }
+  .actions a {
+    display: inline-flex;
+    align-items: center;
+  }
+  .facility {
+    margin-top: 1rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .facility dl, .facility :global(dd) { margin: 0; }
+  .facility dl :global(div) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: .65rem;
+    padding-block: .38rem;
+  }
+  .facility dl :global(div + div) { border-top: 1px solid var(--rule); }
+  .facility :global(dd) { text-align: right; font-weight: 550; }
+  .facility p, .facility :global(.unverified) { color: var(--quiet); font-weight: 400; }
+  .facility :global(.available) { color: var(--brand); }
+  .facility [data-notes] { margin-top: .85rem; }
+
+  .report summary { min-height: 44px; color: var(--brand); }
+  .report {
+    margin-top: 0.6rem;
+  }
+  summary {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--quiet);
+    cursor: pointer;
+  }
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 44px;
+  }
+  .choice input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--brand);
+  }
+  form .main {
+    width: 100%;
+    margin-top: 0.75rem;
+  }
+  .post {
+    padding-bottom: 28px;
+    color: var(--brand-ink);
+  }
+  .post span {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 62px;
+    height: 62px;
+    border-radius: 6px;
+    background: var(--brand);
+  }
+  .post span::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: calc(50% - 2px);
+    width: 4px;
+    height: 28px;
+    background: var(--brand-ink);
+  }
+  .post :global(svg) {
+    display: block;
+    width: 40px;
+    height: 37px;
+  }
+  .post em {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    padding: 0.35rem 0.7rem;
+    border-radius: 6px;
+    background: var(--brand-ink);
+    color: #fff;
+    font: 650 0.9375rem var(--sans);
+    white-space: nowrap;
+    translate: -50% 0;
+  }
+  .post.new {
+    cursor: grab;
+  }
+  .walker {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, var(--brand-ink) 0 15px, #fff 15.5px 23px, transparent 23.5px),
+      conic-gradient(from -30deg at 50% 50%, rgb(0 107 63 / 0.4) 60deg, transparent 0);
+    cursor: grab;
+  }
+  .finder[data-phase='walking'] :is(.about, .facility, .report, .back, .actions > :not(.main)) {
+    display: none;
+  }
+  .finder :focus-visible {
+    outline-color: var(--brand);
+  }
+  .finder[data-no-map] .plain {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .finder :global(.sheet) {
+      transition: none;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .rows button:hover b {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .main:not(:disabled):hover {
+      background: var(--brand-pale);
+    }
+  }
+  @media (max-width: 900px) {
+    .board {
+      top: auto;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: auto;
+      max-height: 56dvh;
+      padding: 1.25rem 1.1rem calc(1rem + env(safe-area-inset-bottom));
+      border-radius: 12px 12px 0 0;
+    }
+    .finder[data-view='start'] .board {
+      max-height: 50dvh;
+    }
+    .map :global(:is(.mapboxgl-ctrl-bottom-left, .mapboxgl-ctrl-bottom-right, .maplibregl-ctrl-bottom-right)) {
+      bottom: var(--board-height, 56dvh);
+    }
+    .key {
+      display: none;
+    }
+    .finder:is([data-view='start'], [data-view='region'], [data-view='near']):not([data-no-map]) .strip {
+      position: sticky;
+      top: -1.25rem;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      margin: -1.25rem -1.1rem 1.1rem;
+      padding: 0 1.1rem 0.45rem;
+      background: #fff;
+      color: var(--brand-ink);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      list-style: none;
+    }
+    .strip li {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .strip :global(svg) {
+      display: block;
+      width: 18px;
+      height: 24px;
+    }
+    .finder[data-finder] :global(.sheet-body) .board {
+      position: relative;
+      inset: auto;
+      height: 100%;
+      max-height: none;
+      overflow: hidden;
+      border-radius: 0;
+    }
+    .finder[data-finder] :global(.sheet[data-full] .sheet-body) .board {
+      overflow-y: auto;
+      touch-action: pan-y;
+    }
+    h1 {
+      font-size: 3.4rem;
+    }
+    h2 {
+      font-size: 2.6rem;
+    }
+    .wants {
+      gap: 0 0.75rem;
+    }
+    .wants button {
+      font-size: 0.9375rem;
+    }
+    .figures :global(svg) {
+      height: 50px;
+    }
+    .intro {
+      margin-top: 0.6rem;
+      font-size: 1.0625rem;
+    }
+    [data-locate] {
+      margin-top: 0.9rem;
+    }
+    .big {
+      font-size: 4.25rem;
+    }
+    .line {
+      margin-top: 0.4rem;
+      font-size: 1.125rem;
+    }
+  }
+</style>

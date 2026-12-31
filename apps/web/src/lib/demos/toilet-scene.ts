@@ -21,7 +21,7 @@ export type Scene = {
   bearing: () => number;
 };
 
-const PALE_CITY = {
+export const PALE_CITY = {
   lightPreset: 'day',
   showPointOfInterestLabels: true,
   densityPointOfInterestLabels: 4,
@@ -43,13 +43,13 @@ const PALE_CITY = {
   colorRoadLabels: '#4a4036',
 };
 
-const ROUTE_LAYERS = [
+export const ROUTE_LAYERS = [
   { id: 'route-edge', color: '#ffffff', width: 16 },
   { id: 'route', color: '#006b3f', width: 9 },
 ];
 
-const OVERVIEW_PITCH = 58;
-const STREET_VIEW = { zoom: 18.1, pitch: 66 };
+export const OVERVIEW_PITCH = 58;
+export const STREET_VIEW = { zoom: 18.1, pitch: 66 };
 const DRAW_MS = 1500;
 
 const PIN_HEIGHT = { wide: 200, narrow: 130 };
@@ -110,7 +110,7 @@ function showTowns(map: MlMap, shown: boolean) {
 
 const isOnMarker = ({ originalEvent }: MapMouseEvent) => !!(originalEvent.target as Element).closest('.post, .walker');
 
-function drawRoute(map: MlMap) {
+export function drawRoute(map: MlMap) {
   if (reducedMotion()) return hideRoute({ map, layers: ROUTE_LAYERS }, [0, 0]);
 
   const started = performance.now();

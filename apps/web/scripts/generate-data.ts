@@ -7,6 +7,7 @@ import { loadProjection } from './data/projection';
 import { buildQueries } from './data/queries';
 import { buildSamples } from './data/samples';
 import { buildStats } from './data/stats';
+import { buildToilets } from './data/toilets';
 
 const projection = await loadProjection();
 
@@ -16,6 +17,7 @@ writeData('map.json', map);
 writeData('coverage.json', await buildCoverage());
 writeData('queries.json', await buildQueries(projection));
 writeData('samples.json', await buildSamples());
+writeData('toilets.json', await buildToilets());
 
 const stats = await buildStats();
 writeData('stats.json', stats);

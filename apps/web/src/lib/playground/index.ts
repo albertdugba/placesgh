@@ -39,7 +39,6 @@ function createMap(gl: MapLibrary, container: HTMLElement) {
     minZoom: 6,
     maxBounds: GHANA_BOUNDS,
     attributionControl: { compact: true },
-    cooperativeGestures: matchMedia('(pointer: coarse)').matches,
   });
 }
 

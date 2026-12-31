@@ -3,9 +3,11 @@ import { all, cloneTemplate, one } from '../demos/dom';
 import { isInGhana } from '../demos/toilet-search';
 import { findWalk, stepAt, type Walk } from '../demos/walk';
 import { APPROACH_MS, firstHeading, playWalk, readableDistance, WALKABLE_METRES } from '../demos/walk-player';
+import type { Address, Spot } from './address-search';
 import { showDetails } from './details';
 import { createFinderMap, type FinderMap } from './finder-map';
 import { setUpAddToilet, setUpReport } from './forms';
+import { setUpSearch } from './search';
 import {
   directionsTo,
   factsOf,
@@ -19,13 +21,12 @@ import {
   USE_NAMES,
   type Want,
 } from './toilets';
-import { setUpTownSearch } from './town-search';
 
 type View = 'start' | 'region' | 'near' | 'toilet' | 'add';
 
 type Phase = 'resting' | 'walking' | 'arrived';
 
-type Start = { point: Point; title: string; from: string };
+type Start = { point: Point; title: string; from: string; note?: string };
 
 type Region = { id: string; name: string };
 
@@ -42,6 +43,13 @@ type State = {
 
 const COPIED_FOR_MS = 1600;
 const FAR_METRES = 3000;
+
+const startAt = ({ area, full }: Address, { point, isExact }: Spot): Start => ({
+  point,
+  title: `Near ${full ?? area}`,
+  from: isExact ? `from ${full}` : `from the middle of ${area}`,
+  ...(!isExact && { note: `This starts from the middle of ${area}. Drag the dot to the right spot.` }),
+});
 
 const HERE = { title: 'Near you', from: 'from you' };
 
@@ -155,7 +163,7 @@ export async function setUpFinder(root: HTMLElement) {
     const found = nearest(shown(), start.point);
     one(root, '[data-near-name]').textContent = start.title;
     one(root, '[data-near]').replaceChildren(...found.map(toiletRow));
-    one(root, '[data-near-status]').textContent = nearStatus(found);
+    one(root, '[data-near-status]').textContent = [start.note, nearStatus(found)].filter(Boolean).join(' ');
 
     return found;
   }
@@ -340,9 +348,12 @@ export async function setUpFinder(root: HTMLElement) {
 
   const report = setUpReport(root);
 
-  setUpTownSearch({
+  setUpSearch({
     root,
-    onChoose: (name, point) => startFrom({ point, title: `In ${name}`, from: `from the middle of ${name}` }),
+    toilets: () => state.toilets,
+    onChooseTown: (name, point) => startFrom({ point, title: `In ${name}`, from: `from the middle of ${name}` }),
+    onChooseAddress: (address, spot) => startFrom(startAt(address, spot)),
+    onOpenToilet: open,
   });
 
   for (const button of all(root, '[data-region]')) {

@@ -1,4 +1,5 @@
 ---
+import { ARROW, FIGURES } from '../../lib/demos/toilet-signs';
 import RequestBar from './RequestBar.astro';
 
 const SPOTS = [
@@ -7,10 +8,6 @@ const SPOTS = [
   { name: 'Tamale', point: '9.4040,-0.8420' },
   { name: 'Cape Coast', point: '5.1036,-1.2413' },
 ];
-
-const FIGURES = `<svg viewBox="0 0 48 44" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="4.8"/><path d="M12 12.4c-3.8 0-5.2 1.9-6 4.8L2.4 29.6h5.8V43h7.6V29.6h5.8L18 17.2c-.8-2.9-2.2-4.8-6-4.800Z"/><circle cx="36" cy="5.5" r="4.8"/><path d="M31 12.400h10a4.2 4.2 0 0 1 4.2 4.200v13h-4.400V43h-9.600V29.600h-4.400v-13a4.2 4.2 0 0 1 4.2-4.200Z"/></svg>`;
-
-const ARROW = `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="square" aria-hidden="true"><path d="M24 43V9M8.5 23.5 24 8l15.5 15.5"/></svg>`;
 ---
 
 <section id="toilets" class="toilets" data-tone="white" data-toilet-demo data-phase="loading">
@@ -49,6 +46,7 @@ const ARROW = `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke
           <a data-directions target="_blank" rel="noopener">Open in Maps</a>
         </div>
         <p class="status" role="status" data-status></p>
+        <a class="all" href="/toilets">Open the full toilet finder <span set:html={ARROW} /></a>
       </div>
     </div>
   </div>
@@ -241,6 +239,29 @@ const ARROW = `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke
     font-weight: 600;
     text-underline-offset: 5px;
   }
+  .all {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+    margin: 1.25rem -1.75rem -1.5rem;
+    padding-inline: 1.75rem;
+    border-radius: 0 0 10px 10px;
+    background: #fff;
+    color: var(--brand-ink);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .all span {
+    rotate: 90deg;
+    transition: translate 0.2s ease;
+  }
+  .all :global(svg) {
+    display: block;
+    width: 20px;
+    height: 20px;
+  }
   .status:not(:empty) {
     margin-top: 1rem;
   }
@@ -342,13 +363,21 @@ const ARROW = `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke
   .sign :focus-visible {
     outline-color: #fff;
   }
+  .sign .all:focus-visible {
+    outline-color: var(--brand-ink);
+    outline-offset: -5px;
+  }
   @media (hover: hover) and (pointer: fine) {
     .spots button:hover {
       text-decoration: underline;
       text-underline-offset: 7px;
     }
-    .actions button:not(:disabled):hover {
+    .actions button:not(:disabled):hover,
+    .all:hover {
       background: var(--brand-pale);
+    }
+    .all:hover span {
+      translate: 4px 0;
     }
   }
   @media (max-width: 900px) {
@@ -395,11 +424,17 @@ const ARROW = `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke
     }
     .place,
     .actions,
-    .status {
+    .status,
+    .all {
       grid-column: 1 / -1;
     }
     .actions {
       margin-top: 0.75rem;
+    }
+    .all {
+      min-height: 52px;
+      margin: 1rem -1.15rem -1rem;
+      padding-inline: 1.15rem;
     }
   }
 </style>

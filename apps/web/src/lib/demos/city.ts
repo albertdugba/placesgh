@@ -3,7 +3,7 @@ import { MAPBOX_TOKEN, type MapLibrary, OPENFREEMAP_STYLES } from '../map';
 import type { Point } from './api';
 import { one } from './dom';
 
-type City = { gl: MapLibrary; root: HTMLElement; palette: object; center: [number, number]; zoom: number };
+type City = { gl: MapLibrary; root: HTMLElement; palette: object; center: [number, number]; zoom: number; fullPage?: boolean };
 
 export type LineLayer = { id: string; color: string; width: number };
 
@@ -17,17 +17,16 @@ export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)'
 
 export const lngLat = ({ lat, lng }: Point): [number, number] => [lng, lat];
 
-export async function createCity({ gl, root, palette, center, zoom }: City) {
+export async function createCity({ gl, root, palette, center, zoom, fullPage = false }: City) {
   const map = new gl.Map({
     container: one(root, '[data-map]'),
     style: MAPBOX_TOKEN ? 'mapbox://styles/mapbox/standard' : OPENFREEMAP_STYLES.light,
     ...(MAPBOX_TOKEN && { config: { basemap: palette } }),
     center,
     zoom,
-    pitch: 40,
+    pitch: fullPage ? 0 : 40,
     attributionControl: { compact: true },
-    scrollZoom: false,
-    cooperativeGestures: matchMedia('(pointer: coarse)').matches,
+    scrollZoom: fullPage,
   });
 
   await new Promise<void>((resolve) => {

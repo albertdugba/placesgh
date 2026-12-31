@@ -17,7 +17,13 @@ export default defineConfig({
     // MapLibre's worker is an ES module.
     worker: { format: 'es' },
     optimizeDeps: {
-      include: ['better-auth/client', '@better-auth/api-key/client', '@base-ui/react/dialog', '@base-ui/react/menu'],
+      include: [
+        'better-auth/client',
+        '@better-auth/api-key/client',
+        '@base-ui/react/dialog',
+        '@base-ui/react/drawer',
+        '@base-ui/react/menu',
+      ],
     },
   },
 });

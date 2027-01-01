@@ -4,36 +4,60 @@ PlacesGH is a read-only HTTP API over an open dataset of places in Ghana. The pu
 
 ## Your first request
 
-Every place type has a friendly endpoint. Find banks near a point in Accra, closest first:
+Search for Prempeh College in Kumasi.
 
 ```bash
-curl "https://api.placesgh.dev/v1/banks?near=5.5576,-0.1744&radius=3000"
+curl "https://api.placesgh.dev/v1/schools?digital_address=AKW-169-5134"
 ```
 
-A response is a page of places:
+Here is a shortened response showing the fields you need for a map.
 
 ```json
 {
   "data": [
     {
-      "id": "gh_pl_wa2hqstwr429",
-      "name": "GCB Bank",
-      "category": "finance.bank",
-      "location": { "lat": 5.5571, "lng": -0.1763 },
-      "area": {
-        "region": { "id": "GH-AA", "name": "Greater Accra" },
-        "district": { "id": "gh_ds_q6cpjs91ehrn", "name": "Accra Metropolitan District" },
-        "locality": { "id": "gh_lc_kmt11z8kscbq", "name": "Accra" }
+      "id": "gh_pl_ye3vf4rk7j2g",
+      "display_name": "Prempeh College",
+      "category": "education.school.shs",
+      "location": {
+        "lat": 6.7045963,
+        "lng": -1.6460801
       },
-      "attributes": { "phone": ["+233302664910"], "website": "https://gcbbank.com.gh" },
-      "distance_m": 420,
-      "confidence": 0.78,
-      "verification": "corroborated"
+      "address": "Sofoline, Kumasi, Ashanti",
+      "digital_address": "AKW-169-5134",
+      "postcode": "AKW169",
+      "digital_address_center": {
+        "lat": 6.704589753803151,
+        "lng": -1.646095229825572
+      },
+      "bounds": {
+        "north": 6.70461223671863,
+        "south": 6.70456729592152,
+        "east": -1.64607292658371,
+        "west": -1.64611784234791
+      },
+      "directions_url": "https://www.google.com/maps/dir/?api=1&destination=6.7045963,-1.6460801",
+      "distance_m": null
     }
   ],
   "next_cursor": null
 }
 ```
+
+Use `location` for the pin and `directions_url` for navigation. The optional address
+cell describes the digital address. Its edges can be missing even when a code is
+available. Add `near` to a search to get `distance_m` in metres.
+
+## Inspect the source
+
+Use the result’s `id` to load the full record and its `sources`.
+
+```bash
+curl "https://api.placesgh.dev/v1/places/gh_pl_ye3vf4rk7j2g"
+```
+
+For branch contacts, appointment requirements and payment options, see
+[Public services and utility payments](public-services.md).
 
 ## A few more
 

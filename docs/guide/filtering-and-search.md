@@ -10,6 +10,7 @@ Every list endpoint (`/v1/schools`, `/v1/banks`, `/v1/places`, …) accepts the 
 | `radius`                                             | `5000`                 | Metres to search when `near` is set. Default **2,000**, max **50,000**.         |
 | `q`                                                  | `achimota`             | Search by name, tolerant of typos.                                              |
 | `region` / `district` / `locality` / `neighbourhood` | `greater-accra`        | Restrict to an area (id or slug).                                               |
+| `service`                                            | `blood_donation`       | Match an exact listed service ID.                                               |
 | `min_confidence`                                     | `0.7`                  | Only places at least this confident (0–1).                                      |
 | `include_unverified`                                 | `false`                | Drop single-source places.                                                      |
 | `updated_since`                                      | `2026-12-01T00:00:00Z` | Only places changed since then (for syncing).                                   |
@@ -65,3 +66,30 @@ The following excerpt shows the difference between the place pin and its address
 Use `location` for the place marker, distance and directions. Use `digital_address_center` for the reported cell centre and `bounds` to draw the cell. All values are decimal degrees. Cell edges do not describe the property or guarantee an entrance. Both fields are `null` together when the cell is unavailable or unresolved.
 
 Next: **[TypeScript SDK](sdk.md)**.
+
+## Services and branch details
+
+Use `category` for the kind of place and `service` for what you can do there.
+A hospital can offer blood donation without having a separate blood centre listing.
+
+```http
+GET /v1/places?service=blood_donation
+GET /v1/places?category=government.gra&service=taxpayer_assistance
+GET /v1/places?category=utility.electricity
+```
+
+Place lists and individual records share the same optional fields. A missing field
+means the information is unknown. A service search only returns explicit matches.
+Service IDs use lowercase letters, digits and underscores, beginning with a letter.
+
+| Field                                        | Meaning                                                                                                                       |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `contacts`                                   | Phones with optional purpose and scope (branch, shared or national), emails, WhatsApp, website, booking link and social links |
+| `services`                                   | Listed service IDs with optional names, booking links, appointment requirements, source links and verification dates          |
+| `images`                                     | Gallery with source, licence and credit per image. The existing `image` remains the primary photo.                            |
+| `opening_hours`                              | Source text or a timezone and weekly schedule. A branch schedule may differ from individual service hours.                    |
+| `description`, `landmark`, `directions_text` | Short place description and arrival guidance                                                                                  |
+| `parent_place_id`                            | Link from a unit to its host, such as a hospital                                                                              |
+
+The original `attributes` remain available. Clients should tolerate additional keys.
+`location` is the place pin. `digital_address_center` and `bounds` describe the address cell.

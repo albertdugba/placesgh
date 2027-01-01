@@ -36,3 +36,9 @@ test('matches an exact postcode including leading zeros and keeps full address f
   assert.ok(q.params.includes('AKW-004-1234'));
   assert.doesNotMatch(q.sql, /LIKE/);
 });
+
+test('service matches an exact ID even when the service includes metadata', () => {
+  const query = dialect.sqlToQuery(and(...filterConditions({ service: 'blood_donation' }))!);
+  assert.match(query.sql, /->'services' @>/);
+  assert.ok(query.params.includes('[{"id":"blood_donation"}]'));
+});

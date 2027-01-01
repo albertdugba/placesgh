@@ -20,6 +20,7 @@ export type CommonQuery = {
   postcode?: string;
   digital_address?: string;
   min_confidence?: number;
+  service?: string;
   has_image?: boolean;
   include_unverified: boolean;
   updated_since?: string;
@@ -75,6 +76,7 @@ async function buildFilters(query: CommonQuery, extra: repo.PlaceFilters): Promi
     ...(await resolveAreaFilters(query)),
     updatedSince: query.updated_since ? new Date(query.updated_since) : undefined,
     minConfidence: query.min_confidence,
+    service: query.service,
     hasImage: query.has_image || undefined,
     includeUnverified: query.include_unverified,
     postcode: query.postcode ? compactPostcode(query.postcode) : undefined,

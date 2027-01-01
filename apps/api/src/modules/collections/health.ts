@@ -7,6 +7,10 @@ import { categoriesOf, describe, listOf, splitList } from './params';
 const OWNERSHIP = ['government', 'mission', 'quasi_government', 'private'] as const;
 
 const CLINIC_TYPES = {
+  blood_donation: 'health.blood_donation',
+  dialysis: 'health.dialysis',
+  imaging: 'health.imaging',
+
   clinic: 'health.clinic',
   polyclinic: 'health.polyclinic',
   chps: 'health.chps',
@@ -72,7 +76,7 @@ export const clinics = defineCollection({
   summary: 'Clinics, health centres and CHPS',
   description: describe(
     'Everything below a hospital: clinics and health centres, polyclinics, CHPS compounds,',
-    'maternity homes, dental and eye clinics, and diagnostic laboratories.',
+    'maternity homes, dental and eye clinics, laboratories, imaging, dialysis and blood donation centres.',
     'Filter with `type=chps` or several: `type=clinic,polyclinic`.',
   ),
   base: { categories: Object.values(CLINIC_TYPES) },

@@ -34,7 +34,7 @@ describe('parseCommunityFile', () => {
     const { records, problems } = parseCommunityFile(
       'bad',
       file(
-        place({ name: 'Somewhere', category: 'food.chop_bar' }),
+        place({ name: 'Somewhere', category: 'invalid.unknown' }),
         place({ name: 'Ridge Hospital', category: 'health.hospital', colour: 'blue' }),
         place(
           { name: 'Lomé Clinic', category: 'health.clinic' },

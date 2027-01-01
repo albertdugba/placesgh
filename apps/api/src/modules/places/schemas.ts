@@ -2,6 +2,8 @@ import { z } from '@hono/zod-openapi';
 import { categories } from '@placesgh/categories';
 import { DIGITAL_ADDRESS } from '../../lib/digital-address';
 import { DistrictRef, LocalityRef, RegionRef } from '../areas/schemas';
+import { EXAMPLES } from '../collections/examples';
+import { enrichmentFields } from './enrichment';
 import { postcodePattern } from './postcode';
 
 // 'education.school.shs' → ['education', 'education.school', 'education.school.shs']
@@ -17,7 +19,7 @@ const IncludeUnverified = z.coerce.boolean().default(false).openapi({
 
 export const CategoryParam = z.enum(categoryValues).openapi({
   description: 'A category or a group: `education` matches every school; `finance.atm` only ATMs.',
-  example: 'finance.atm',
+  example: EXAMPLES.schools.category,
 });
 
 const AddressFilter = z.string().trim().regex(DIGITAL_ADDRESS, 'expected a GhanaPostGPS address like GA-183-8164').optional();
@@ -66,6 +68,11 @@ export const commonQuery = {
     .max(1)
     .optional()
     .openapi({ description: 'Only places with at least this confidence (0–1).' }),
+  service: z
+    .string()
+    .regex(/^[a-z][a-z0-9_]{0,79}$/)
+    .optional()
+    .openapi({ description: 'Match a listed service ID, e.g. blood_donation.' }),
   has_image: z.coerce.boolean().optional().openapi({ description: 'Only places that have a photo (`has_image=true`).' }),
   include_unverified: IncludeUnverified,
   updated_since: z.iso
@@ -82,40 +89,10 @@ export const PlaceIdParam = z.object({
   id: z
     .string()
     .regex(/^gh_pl_[0-9a-z]{12}$/)
-    .openapi({ example: 'gh_pl_ne83r7z9s2kq' }),
+    .openapi({ example: EXAMPLES.schools.id }),
 });
 
 export const PlaceDetailQuery = z.object({ include_unverified: IncludeUnverified });
-
-const examplePlace = {
-  id: 'gh_pl_ne83r7z9s2kq',
-  name: 'Fidelity Bank ATM',
-  display_name: 'Fidelity Bank ATM',
-  alt_names: [],
-  category: 'finance.atm',
-  location: { lat: 5.546559, lng: -0.2154766 },
-  area: {
-    region: { id: 'GH-AA', name: 'Greater Accra' },
-    district: { id: 'gh_ds_q6cpjs91ehrn', name: 'Accra Metropolitan District', type: 'metropolitan' },
-    locality: { id: 'gh_lc_kmt11z8kscbq', name: 'Accra', type: 'city' },
-    neighbourhood: { id: 'gh_lc_ckha142sg6zk', name: 'Korle Dudor' },
-  },
-  address: 'Korle Dudor, Accra, Greater Accra',
-  digital_address: null,
-  digital_address_center: null,
-  bounds: null,
-  postcode: null,
-  plus_code: '6CQXGQWM+JR',
-  directions_url: 'https://www.google.com/maps/dir/?api=1&destination=5.546559,-0.2154766',
-  attributes: { brand: 'Fidelity Bank', operator: 'Fidelity Bank' },
-  image: null,
-  status: 'active',
-  verification: 'unverified',
-  confidence: 0.6,
-  last_verified_at: null,
-  updated_at: '2026-12-21T14:23:12.094Z',
-  distance_m: 456,
-};
 
 export const PlaceSchema = z
   .object({
@@ -163,6 +140,7 @@ export const PlaceSchema = z
         'Open Location Code for the pin, accurate to about 14 m. Works in Google Maps search, offline and without a licence.',
     }),
     directions_url: z.string().openapi({ description: 'Opens directions to the pin in Google Maps.' }),
+    ...enrichmentFields,
     attributes: z.record(z.string(), z.unknown()).openapi({
       description: 'Category-specific details: `denomination`, `brand`, `operator`, `opening_hours`, `street`, `house_number`…',
     }),
@@ -188,12 +166,12 @@ export const PlaceSchema = z
     updated_at: z.string(),
     distance_m: z.number().nullable().openapi({ description: 'Metres from `near`; null without it.' }),
   })
-  .openapi('Place', { example: examplePlace });
+  .openapi('Place', { example: EXAMPLES.schools });
 
 export const PlaceSourceSchema = z
   .object({
     source: z.string().openapi({ example: 'osm' }),
-    source_id: z.string().openapi({ example: 'node/13144525310' }),
+    source_id: z.string().openapi({ example: EXAMPLES.schoolSources[0]?.source_id }),
     license: z.string().openapi({ example: 'ODbL-1.0' }),
     url: z.string().nullable(),
     fetched_at: z.string(),

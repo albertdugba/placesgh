@@ -52,3 +52,15 @@
 - id: health.eye_clinic
   name: Eye clinic
   attributes: [opening_hours, operator]
+
+- id: health.blood_donation
+  name: Blood donation centre
+  attributes: [operator, ownership, parent_place_id, contacts, services, opening_hours, images]
+
+- id: health.dialysis
+  name: Dialysis centre
+  attributes: [operator, ownership, parent_place_id, contacts, services, opening_hours, images]
+
+- id: health.imaging
+  name: Diagnostic imaging centre
+  attributes: [operator, ownership, parent_place_id, contacts, services, opening_hours, images]

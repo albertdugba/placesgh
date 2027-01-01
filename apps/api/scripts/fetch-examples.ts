@@ -3,6 +3,9 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { enrichment } from '../src/modules/places/enrichment';
+import { PlaceDetailSchema, PlaceSchema } from '../src/modules/places/schemas';
+
 type Example = { id: string; name: string; near?: string };
 
 const API = process.env.EXAMPLES_API_URL ?? 'http://localhost:3000';
@@ -27,21 +30,22 @@ const EXAMPLES: Record<string, Example> = {
   tourism: { id: 'gh_pl_fmnsdj604trr', name: 'Cape Coast Castle' },
   telecom: { id: 'gh_pl_1y27g2vsp32p', name: 'MTN Service Centre' },
   markets: { id: 'gh_pl_hak1jqkpeh7w', name: 'Kejetia' },
-  studentHostels: { id: 'gh_pl_d74qygk0spr7', name: 'Otumfuo Osei Tutu II Hostel' },
+  studentHostels: { id: 'gh_pl_046zhcjeceyk', name: 'Jodok Hostel' },
   forexBureaus: { id: 'gh_pl_q33vac97cd5c', name: 'Giosap Forex Bureau' },
   mobileMoney: { id: 'gh_pl_t135te3qqa7g', name: 'Brightness Plus Ventures' },
   accommodation: { id: 'gh_pl_7jnsccjvd53j', name: 'Kempinski Hotel Gold Coast City' },
   workspaces: { id: 'gh_pl_5d7neyy590pe', name: 'Ispace Foundation' },
   fuelStations: { id: 'gh_pl_m56brtzz6xs6', name: 'Fraga Oil' },
   libraries: { id: 'gh_pl_04bt0pgr6twj', name: 'Prempeh II Library' },
-  parks: { id: 'gh_pl_m4rhehb43zr9', name: 'Aburi Botanic Gardens' },
-  communityCentres: { id: 'gh_pl_thdb9ftscptw', name: 'Enchi Community Centre' },
+  parks: { id: 'gh_pl_0yx81mx4mvk5', name: 'NTI Park' },
+  communityCentres: { id: 'gh_pl_0s9wkr5ev5pm', name: 'Ankwanda Community and Events Centre' },
   toilets: { id: 'gh_pl_h503b3a9a8bm', name: 'Public toilet', near: '5.1200,-1.2925' },
 };
 
-async function fetchExample({ id, name, near }: Example) {
+async function fetchExample(key: string, { id, name, near }: Example) {
   const params = new URLSearchParams({ q: name, limit: '50', ...(near && { near }) });
-  const response = await fetch(`${API}/v1/places?${params}`);
+  const endpoint = key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+  const response = await fetch(`${API}/v1/${endpoint}?${params}`);
 
   if (!response.ok) throw new Error(`${name}: ${response.status} ${await response.text()}`);
 
@@ -50,10 +54,24 @@ async function fetchExample({ id, name, near }: Example) {
 
   if (!place) throw new Error(`${name} (${id}) is not in the results any more; pick another place.`);
 
-  return place;
+  return preview(place);
 }
 
-const entries = await Promise.all(Object.entries(EXAMPLES).map(async ([key, example]) => [key, await fetchExample(example)] as const));
+// Apply the current mapper even when refreshing from an older API deployment.
+function preview(value: unknown) {
+  const place = PlaceSchema.parse(value);
+  return PlaceSchema.parse({ ...place, ...enrichment(place.attributes, place.image) });
+}
 
-writeFileSync(OUTPUT, `${JSON.stringify(Object.fromEntries(entries), null, 2)}\n`);
-console.log(`Saved ${entries.length} examples to ${OUTPUT}`);
+const examples: Record<string, unknown> = {};
+for (const [key, example] of Object.entries(EXAMPLES)) {
+  examples[key] = await fetchExample(key, example);
+}
+
+const response = await fetch(`${API}/v1/places/${EXAMPLES.schools.id}`);
+if (!response.ok) throw new Error(`School detail: ${response.status}`);
+const detail = PlaceDetailSchema.parse(await response.json());
+examples.schoolSources = detail.sources;
+
+writeFileSync(OUTPUT, `${JSON.stringify(examples, null, 2)}\n`);
+console.log(`Saved ${Object.keys(EXAMPLES).length} examples to ${OUTPUT}`);

@@ -9,5 +9,6 @@ An open dataset and API for places in Ghana — schools, banks, hospitals, court
 5. **[Data & contributing](data-and-contributing.md)** — where the data comes from and how to fix it.
 6. **[Self-hosting](self-hosting.md)** — run the API and the ingest yourself.
 7. **[Digital address review](address-precedence.md)** — address history, conflicts and recovery.
+8. **[Public services and utility payments](public-services.md)** — find branches, interpret contacts and check address precision.
 
 The public API is at **`https://api.placesgh.dev`**. An API key is optional: [a free one](https://placesgh.dev/keys) gives you higher limits.

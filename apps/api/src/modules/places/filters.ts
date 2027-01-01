@@ -4,6 +4,7 @@ import { containsPattern, escapeLike } from '../../lib/like';
 import { matchesPostcode } from './postcode';
 
 export type PlaceFilters = {
+  service?: string;
   category?: string;
   categories?: readonly string[];
   regionId?: string;
@@ -81,6 +82,8 @@ function brandCondition(brand: string): SQL {
   )!;
 }
 
+const offersService = (id: string) => sql`${places.attributes}->'services' @> ${JSON.stringify([{ id }])}::jsonb`;
+
 function attributeConditions(filters: PlaceFilters): SQL[] {
   const conditions: SQL[] = [];
 
@@ -88,6 +91,7 @@ function attributeConditions(filters: PlaceFilters): SQL[] {
     conditions.push(inArray(sql`${places.attributes}->>'denomination'`, [...filters.denominations]));
   }
 
+  if (filters.service) conditions.push(offersService(filters.service));
   if (filters.postcode) conditions.push(matchesPostcode(filters.postcode));
   if (filters.digitalAddress) conditions.push(eq(places.digitalAddress, filters.digitalAddress));
 

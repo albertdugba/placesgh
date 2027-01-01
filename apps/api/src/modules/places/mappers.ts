@@ -1,6 +1,7 @@
 import { branchLabel, type Denomination } from '@placesgh/categories';
 import { plusCode } from '../../lib/plus-code';
 import { addressLine } from './address';
+import { enrichment } from './enrichment';
 import type { getPlace, PlaceRow } from './repository';
 
 type PlaceDetailRow = NonNullable<Awaited<ReturnType<typeof getPlace>>>;
@@ -51,6 +52,7 @@ export function toPlace(row: PlaceRow) {
     postcode: row.postcode,
     plus_code: plusCode(row.lat, row.lng),
     directions_url: directionsUrl(row),
+    ...enrichment(row.attributes, row.image),
     attributes: row.attributes,
     image: row.image
       ? {

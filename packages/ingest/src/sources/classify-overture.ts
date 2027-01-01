@@ -161,6 +161,29 @@ function classifyReligiousOrganization(name: string) {
   return null;
 }
 
+const venueCategories = new Map([
+  ['lodging > hotel', 'tourism.hotel'],
+  ['lodging > resort', 'tourism.resort'],
+  ['lodging > private_lodging > guest_house', 'tourism.guest_house'],
+  ['geographic_entities > land_feature > beach', 'tourism.beach'],
+  ['geographic_entities > water_feature > waterfall', 'tourism.attraction'],
+  ['shopping > shopping_mall', 'shopping.mall'],
+  ['shopping > market > farmers_market', 'shopping.market'],
+  ['shopping > second_hand_store > flea_market', 'shopping.market'],
+  ['food_and_drink > casual_eatery > cafe', 'food.cafe'],
+  ['food_and_drink > casual_eatery > fast_food_restaurant', 'food.fast_food'],
+  ['arts_and_entertainment > stadium_arena', 'sports.stadium'],
+  ['sports_and_recreation > sport_or_fitness_facility > gym', 'sports.gym'],
+  ['sports_and_recreation > sport_or_fitness_facility > sport_field > soccer_field', 'sports.pitch'],
+]);
+
+function classifyVenue(path: string, name: string) {
+  if (/^food_and_drink > restaurant(?: > |$)/.test(path)) {
+    return /\bchop[ -]?bar\b/i.test(name) ? 'food.chop_bar' : 'food.restaurant';
+  }
+  return venueCategories.get(path) ?? null;
+}
+
 export function classifyOverture(path: string, name: string): string | null {
   const healthOrFinance = applyRules(HEALTH_AND_FINANCE, path, name);
   if (healthOrFinance !== undefined) return healthOrFinance;
@@ -175,5 +198,5 @@ export function classifyOverture(path: string, name: string): string | null {
   const educationOrPublic = applyRules(EDUCATION_AND_PUBLIC, path, name);
   if (educationOrPublic !== undefined) return educationOrPublic;
 
-  return classifyCoworking(path, name);
+  return classifyCoworking(path, name) ?? classifyVenue(path, name);
 }

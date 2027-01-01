@@ -1,0 +1,1557 @@
+{
+  "places": [
+    {
+      "sourceId": "way/888008625",
+      "name": "Accra Compost and Recycling Plant",
+      "altNames": ["ACARP"],
+      "category": "civic.recycling",
+      "location": {
+        "lat": 5.75920795,
+        "lng": -0.361753197933563
+      },
+      "digitalAddress": "GW-0794-4591",
+      "digitalAddressCenter": {
+        "lat": 5.759196097689113,
+        "lng": -0.361773908855996
+      },
+      "bounds": {
+        "north": 5.7592185930691,
+        "south": 5.75917363980748,
+        "east": -0.361751564906821,
+        "west": -0.361796480671026
+      },
+      "attributes": {
+        "recycling_type": "centre",
+        "phone": ["+233 30 221 3500", "+233 24 494 5713"],
+        "email": ["info@acarpghana.com"],
+        "website": "https://acarpghana.com/",
+        "opening_hours": "Mo-Fr 08:00-17:00"
+      }
+    },
+    {
+      "sourceId": "node/6396216863",
+      "name": "Accra Waste Recovery Park",
+      "category": "civic.recycling",
+      "location": {
+        "lat": 5.5413833,
+        "lng": -0.2239077
+      },
+      "digitalAddress": "GA-222-1447",
+      "digitalAddressCenter": {
+        "lat": 5.54136909684656,
+        "lng": -0.223927436999532
+      },
+      "bounds": {
+        "north": 5.54139162326646,
+        "south": 5.54134663896489,
+        "east": -0.223905084561771,
+        "west": -0.223950000325976
+      },
+      "attributes": {
+        "recycling_type": "centre"
+      }
+    },
+    {
+      "sourceId": "node/4530629790",
+      "name": "Agbogbloshie E-waste Recycling Centre(EPA)",
+      "category": "civic.recycling",
+      "location": {
+        "lat": 5.549655,
+        "lng": -0.2289683
+      },
+      "digitalAddress": "G7-219-0231",
+      "digitalAddressCenter": {
+        "lat": 5.549646094515736,
+        "lng": -0.228958002273945
+      },
+      "bounds": {
+        "north": 5.54966861969208,
+        "south": 5.54962363663406,
+        "east": -0.228935650152727,
+        "west": -0.228980565916932
+      },
+      "attributes": {
+        "recycling_type": "centre"
+      }
+    },
+    {
+      "sourceId": "node/8577168396",
+      "name": "Borla Plus",
+      "category": "civic.recycling",
+      "location": {
+        "lat": 5.5910933,
+        "lng": -0.19505
+      },
+      "digitalAddress": "G3-010-5752",
+      "digitalAddressCenter": {
+        "lat": 5.591072641243226,
+        "lng": -0.195046598708073
+      },
+      "bounds": {
+        "north": 5.59109516023816,
+        "south": 5.59105018336154,
+        "east": -0.195024248177976,
+        "west": -0.195069163942181
+      },
+      "attributes": {
+        "operator": "Borla Plus",
+        "recycling_type": "centre",
+        "opening_hours": "Mo-Fr 00:00-24:00"
+      }
+    },
+    {
+      "sourceId": "node/8577168406",
+      "name": "City Waste Recycling Limited",
+      "category": "civic.recycling",
+      "location": {
+        "lat": 5.70692,
+        "lng": -0.28674
+      },
+      "digitalAddress": "GG-025-1628",
+      "digitalAddressCenter": {
+        "lat": 5.706911416657022,
+        "lng": -0.2867196689373
+      },
+      "bounds": {
+        "north": 5.70693391903818,
+        "south": 5.70688895877534,
+        "east": -0.286697322920318,
+        "west": -0.286742238684523
+      },
+      "attributes": {
+        "operator": "City Waste Recycling Limited",
+        "recycling_type": "centre",
+        "phone": ["+233244315069", "+233244255782"],
+        "email": ["cwmcl@gmx.net"],
+        "website": "https://cwmcl0.wixsite.com/mysite-1",
+        "opening_hours": "Mo-Fr 09:00-17:00; Sa 06:00 -12:00"
+      }
+    },
+    {
+      "sourceId": "node/6285945482",
+      "name": "Coliba Collection Point",
+      "category": "civic.recycling",
+      "location": {
+        "lat": 5.5569491,
+        "lng": -0.2401416
+      },
+      "digitalAddress": "G7-315-5393",
+      "digitalAddressCenter": {
+        "lat": 5.556933261912469,
+        "lng": -0.240142027281946
+      },
+      "bounds": {
+        "north": 5.55695578599596,
+        "south": 5.5569108040308,
+        "east": -0.240119675439765,
+        "west": -0.24016459120397
+      },
+      "attributes": {
+        "operator": "Coliba",
+        "recycling_type": "centre",
+        "opening_hours": "24/7"
+      }
+    },
+    {
+      "sourceId": "node/6286042228",
+      "name": "Coliba Collection Point",
+      "category": "civic.recycling",
+      "location": {
+        "lat": 5.5652329,
+        "lng": -0.1813026
+      },
+      "digitalAddress": "GR-035-6378",
+      "digitalAddressCenter": {
+        "lat": 5.565254810839872,
+        "lng": -0.181302375854369
+      },
+      "bounds": {
+        "north": 5.5652773336779,
+        "south": 5.56523235295819,
+        "east": -0.181280024331255,
+        "west": -0.18132494009546
+      },
+      "attributes": {
+        "operator": "Coliba",
+        "recycling_type": "centre",
+        "opening_hours": "24/7"
+      }
+    },
+    {
+      "sourceId": "node/6286081415",
+      "name": "Coliba Collection Point",
+      "category": "civic.recycling",
+      "location": {
+        "lat": 5.591898,
+        "lng": -0.1809043
+      },
+      "digitalAddress": "G4-007-7270",
+      "digitalAddressCenter": {
+        "lat": 5.591882224002975,
+        "lng": -0.180898132952238
+      },
+      "bounds": {
+        "north": 5.59190474287801,
+        "south": 5.59185976612132,
+        "east": -0.180875782453411,
+        "west": -0.180920698217616
+      },
+      "attributes": {
+        "operator": "Coliba",
+        "recycling_type": "centre",
+        "opening_hours": "24/7"
+      }
+    },
+    {
+      "sourceId": "node/6286092861",
+      "name": "Coliba Collection Point",
+      "category": "civic.recycling",
+      "location": {
+        "lat": 5.576788,
+        "lng": -0.2542358
+      },
+      "digitalAddress": "GA-470-3934",
+      "digitalAddressCenter": {
+        "lat": 5.576769655870366,
+        "lng": -0.254245576480914
+      },
+      "bounds": {
+        "north": 5.57679217699013,
+        "south": 5.57674719798869,
+        "east": -0.254223225400125,
+        "west": -0.25426814116433
+      },
+      "attributes": {
+        "operator": "Coliba",
+        "recycling_type": "centre",
+        "opening_hours": "24/7"
+      }
+    },
+    {
+      "sourceId": "node/6286112540",
+      "name": "Coliba Collection Point",
+      "category": "civic.recycling",
+      "location": {
+        "lat": 5.6449107,
+        "lng": 0.0147414
+      },
+      "digitalAddress": "GT-105-2849",
+      "digitalAddressCenter": {
+        "lat": 5.644905231887508,
+        "lng": 0.014754937978994
+      },
+      "bounds": {
+        "north": 5.64492774300817,
+        "south": 5.64488277400586,
+        "east": 0.014777286423435,
+        "west": 0.01473237065923
+      },
+      "attributes": {
+        "operator": "Coliba",
+        "recycling_type": "centre",
+        "opening_hours": "24/7"
+      }
+    },
+    {
+      "sourceId": "node/6286127964",
+      "name": "Coliba Collection Point",
+      "category": "civic.recycling",
+      "location": {
+        "lat": 5.6377098,
+        "lng": -0.0037545
+      },
+      "digitalAddress": "GT-021-1689",
+      "digitalAddressCenter": {
+        "lat": 5.637710107921613,
+        "lng": -0.003750357153426
+      },
+      "bounds": {
+        "north": 5.63773262008149,
+        "south": 5.63768765003996,
+        "east": -0.003728008429012,
+        "west": -0.003772924193217
+      },
+      "attributes": {
+        "operator": "Coliba",
+        "recycling_type": "centre",
+        "opening_hours": "24/7"
+      }
+    },
+    {
+      "sourceId": "node/8577168395",
+      "name": "Coliba Waste Management Limited",
+      "category": "civic.recycling",
+      "location": {
+        "lat": 5.6031717,
+        "lng": -0.2453867
+      },
+      "digitalAddress": "GI-393-3621",
+      "digitalAddressCenter": {
+        "lat": 5.60317118126424,
+        "lng": -0.245397169914844
+      },
+      "bounds": {
+        "north": 5.60319369847129,
+        "south": 5.60314872338259,
+        "east": -0.245374819851746,
+        "west": -0.245419735615951
+      },
+      "attributes": {
+        "operator": "Coliba Waste Management Limited",
+        "recycling_type": "centre",
+        "street": "Dela Avenue",
+        "house_number": "25",
+        "phone": ["+233208563799", "302963207"],
+        "email": ["info@coliba.com"],
+        "website": "https://www.coliba.com.gh",
+        "opening_hours": "Mo-Sa 08:00-17:00"
+      }
+    },
+    {
+      "sourceId": "node/8577168409",
+      "name": "Ezov Environmental Services",
+      "category": "civic.recycling",
+      "location": {
+        "lat": 5.7021838,
+        "lng": -0.2860565
+      },
+      "digitalAddress": "GG-0050-3123",
+      "digitalAddressCenter": {
+        "lat": 5.70219055462736,
+        "lng": -0.286045932660001
+      },
+      "bounds": {
+        "north": 5.70221305765866,
+        "south": 5.70216809674571,
+        "east": -0.286023586457243,
+        "west": -0.286068502221448
+      },
+      "attributes": {
+        "operator": "Ezov Environmental Services",
+        "recycling_type": "centre",
+        "opening_hours": "Mo-Sa 08:00-17:00"
+      }
+    },
+    {
+      "sourceId": "node/8577168397",
+      "name": "Ga Mantse Aerobic Facility",
+      "category": "civic.recycling",
+      "location": {
+        "lat": 5.534825,
+        "lng": -0.221055
+      },
+      "digitalAddress": "GA-272-7802",
+      "digitalAddressCenter": {
+        "lat": 5.534846301489127,
+        "lng": -0.221052828339379
+      },
+      "bounds": {
+        "north": 5.53486882889048,
+        "south": 5.53482384360747,
+        "east": -0.221030475652653,
+        "west": -0.221075391416858
+      },
+      "attributes": {
+        "operator": "Jakora Ventures",
+        "recycling_type": "centre",
+        "phone": ["+233205462010", "+233289673514"],
+        "opening_hours": "Mo-Sa 00:00-24:00"
+      }
+    },
+    {
+      "sourceId": "node/8577168407",
+      "name": "Ga Odumase",
+      "category": "civic.recycling",
+      "location": {
+        "lat": 5.6698667,
+        "lng": -0.3081617
+      },
+      "digitalAddress": "GW-0360-3904",
+      "digitalAddressCenter": {
+        "lat": 5.669862037295156,
+        "lng": -0.308144489916764
+      },
+      "bounds": {
+        "north": 5.66988454484882,
+        "south": 5.66983957941347,
+        "east": -0.308122142446088,
+        "west": -0.308167058210293
+      },
+      "attributes": {
+        "recycling_type": "centre",
+        "opening_hours": "Mo-Sa 09:00-17:00; Su 13:30-17:00"
+      }
+    },
+    {
+      "sourceId": "node/8579482508",
+      "name": "Jekora Ventures Fortifer Compost Plant",
+      "category": "civic.recycling",
+      "location": {
+        "lat": 5.6625896,
+        "lng": -0.0947481
+      },
+      "digitalAddress": "GD-296-9042",
+      "digitalAddressCenter": {
+        "lat": 5.662577552507044,
+        "lng": -0.094749694463631
+      },
+      "bounds": {
+        "north": 5.66260006109554,
+        "south": 5.6625550946254,
+        "east": -0.09472734670828,
+        "west": -0.094772262472485
+      },
+      "attributes": {
+        "recycling_type": "centre",
+        "phone": ["+233 27 763 2648", "+233 20 546 2010", "+233 28 967 3514"],
+        "email": ["info@jekoraventures.com"],
+        "website": "https://jekoraventures.com/fortifer-compost/",
+        "opening_hours": "Mo-Fr 08:00-17:00"
+      }
+    },
+    {
+      "sourceId": "way/924408450",
+      "name": "Nelplast Ghana Limited",
+      "category": "civic.recycling",
+      "location": {
+        "lat": 5.73638965,
+        "lng": -0.07597407998335443
+      },
+      "digitalAddress": "GK-0520-0884",
+      "digitalAddressCenter": {
+        "lat": 5.736404033991593,
+        "lng": -0.075974902123528
+      },
+      "bounds": {
+        "north": 5.73642653237661,
+        "south": 5.73638157610993,
+        "east": -0.075952557270603,
+        "west": -0.075997473034808
+      },
+      "attributes": {
+        "recycling_type": "centre",
+        "phone": ["+233303970873", "+233 303970879"],
+        "website": "https://www.nelplastgh.com",
+        "opening_hours": "Mo-Fr 08:00-17:00"
+      }
+    },
+    {
+      "sourceId": "node/7171471584",
+      "name": "SESA Collection Point",
+      "category": "civic.recycling",
+      "location": {
+        "lat": 5.623399,
+        "lng": -0.2619345
+      },
+      "digitalAddress": "GC-1155-6871",
+      "digitalAddressCenter": {
+        "lat": 5.623409303621749,
+        "lng": -0.261926170358878
+      },
+      "bounds": {
+        "north": 5.62343181786022,
+        "south": 5.62338684574007,
+        "east": -0.261903821079175,
+        "west": -0.26194873684338
+      },
+      "attributes": {
+        "operator": "SESA Recycling",
+        "recycling_type": "container",
+        "website": "https://www.sesa-recycling.com"
+      }
+    },
+    {
+      "sourceId": "node/6766479902",
+      "name": "SESA collection point",
+      "category": "civic.recycling",
+      "location": {
+        "lat": 5.6886264,
+        "lng": -0.0330388
+      },
+      "digitalAddress": "GB-017-6421",
+      "digitalAddressCenter": {
+        "lat": 5.688612073898855,
+        "lng": -0.033035433426854
+      },
+      "bounds": {
+        "north": 5.6886345788151,
+        "south": 5.6885896160172,
+        "east": -0.033013086690652,
+        "west": -0.033058002454857
+      },
+      "attributes": {
+        "operator": "SESA Recycling",
+        "recycling_type": "container"
+      }
+    },
+    {
+      "sourceId": "node/8428291824",
+      "name": "The Green Wall Bottle",
+      "category": "civic.recycling",
+      "location": {
+        "lat": 4.9778426,
+        "lng": -1.6441997
+      },
+      "digitalAddress": "WS-544-9331",
+      "digitalAddressCenter": {
+        "lat": 4.977850910435509,
+        "lng": -1.644208837344476
+      },
+      "bounds": {
+        "north": 4.97787350890778,
+        "south": 4.97782845255382,
+        "east": -1.6441864644871,
+        "west": -1.6442313802513
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/8582578154",
+      "name": "Toahouse",
+      "category": "civic.recycling",
+      "location": {
+        "lat": 5.5837701,
+        "lng": -0.2505137
+      },
+      "digitalAddress": "GA-433-2290",
+      "digitalAddressCenter": {
+        "lat": 5.583786299167615,
+        "lng": -0.250517567781945
+      },
+      "bounds": {
+        "north": 5.5838088192436,
+        "south": 5.58376384128594,
+        "east": -0.250495216971113,
+        "west": -0.250540132735318
+      },
+      "attributes": {
+        "operator": "Toahouse",
+        "recycling_type": "centre",
+        "opening_hours": "Mo-Fr 08:00-17:00"
+      }
+    },
+    {
+      "sourceId": "node/8577168390",
+      "name": "Universal Plastic Product and Recycling Limited",
+      "category": "civic.recycling",
+      "location": {
+        "lat": 5.6657483,
+        "lng": -0.07109
+      },
+      "digitalAddress": "GD-335-1713",
+      "digitalAddressCenter": {
+        "lat": 5.665770155984028,
+        "lng": -0.071079086602912
+      },
+      "bounds": {
+        "north": 5.66579266411833,
+        "south": 5.66574769810238,
+        "east": -0.071056738972261,
+        "west": -0.071101654736466
+      },
+      "attributes": {
+        "operator": "Universal Plastic Product and Recycling Limited",
+        "recycling_type": "centre",
+        "phone": ["+233577702155", "+233271068421"],
+        "email": ["info@upprghana.com"],
+        "website": "http://www.upprghana.com",
+        "opening_hours": "Mo-Fr 08:00-17:00"
+      }
+    },
+    {
+      "sourceId": "node/8577168405",
+      "name": "Zoompak",
+      "category": "civic.recycling",
+      "location": {
+        "lat": 5.6118833,
+        "lng": -0.1011583
+      },
+      "digitalAddress": "GZ-071-4715",
+      "digitalAddressCenter": {
+        "lat": 5.611896224536218,
+        "lng": -0.101172650715347
+      },
+      "bounds": {
+        "north": 5.61191874045982,
+        "south": 5.61187376665454,
+        "east": -0.10115030098959,
+        "west": -0.101195216753795
+      },
+      "attributes": {
+        "operator": "Zoompak",
+        "recycling_type": "centre"
+      }
+    },
+    {
+      "sourceId": "node/8577168410",
+      "name": "rePATRN Limited",
+      "category": "civic.recycling",
+      "location": {
+        "lat": 5.7027567,
+        "lng": 0.0343467
+      },
+      "digitalAddress": "GK-0058-6436",
+      "digitalAddressCenter": {
+        "lat": 5.702775046011856,
+        "lng": 0.034338213437045
+      },
+      "bounds": {
+        "north": 5.70279754896254,
+        "south": 5.70275258813022,
+        "east": 0.034360559616801,
+        "west": 0.034315643852596
+      },
+      "attributes": {
+        "operator": "rePATRN Limited",
+        "recycling_type": "centre",
+        "phone": ["+23320797341"],
+        "email": ["hello@repatrn.com"],
+        "website": "https://www.repatrn.com",
+        "opening_hours": "Mo-Sa 08:00-17:00"
+      }
+    },
+    {
+      "sourceId": "node/13853347609",
+      "name": "Abertima Polytank",
+      "category": "civic.water_point",
+      "location": {
+        "lat": 6.1284825,
+        "lng": -0.1134594
+      },
+      "digitalAddress": "ER-2361-7309",
+      "digitalAddressCenter": {
+        "lat": 6.128460905200111,
+        "lng": -0.113479549180182
+      },
+      "bounds": {
+        "north": 6.12848336663137,
+        "south": 6.12843844731852,
+        "east": -0.113457220381752,
+        "west": -0.113502136145957
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/13853342793",
+      "name": "Abertima Water Source",
+      "category": "civic.water_point",
+      "location": {
+        "lat": 6.1298616,
+        "lng": -0.1135453
+      },
+      "digitalAddress": "ER-2361-7240",
+      "digitalAddressCenter": {
+        "lat": 6.129853402950793,
+        "lng": -0.113524464885405
+      },
+      "bounds": {
+        "north": 6.12987586431896,
+        "south": 6.1298309450692,
+        "east": -0.113502136145957,
+        "west": -0.113547051910162
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/13853342790",
+      "name": "Abertyma Well",
+      "category": "civic.water_point",
+      "location": {
+        "lat": 6.1319104,
+        "lng": -0.1148123
+      },
+      "digitalAddress": "ER-0650-4386",
+      "digitalAddressCenter": {
+        "lat": 6.131919686351462,
+        "lng": -0.114827021959895
+      },
+      "bounds": {
+        "north": 6.131942147627,
+        "south": 6.13189722846985,
+        "east": -0.114804693307901,
+        "west": -0.114849609072106
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/13853347818",
+      "name": "Agordzor Water Pump",
+      "category": "civic.water_point",
+      "location": {
+        "lat": 6.1405636,
+        "lng": -0.0673087
+      },
+      "digitalAddress": "EY-0316-0178",
+      "digitalAddressCenter": {
+        "lat": 6.140544128529291,
+        "lng": -0.067306143065481
+      },
+      "bounds": {
+        "north": 6.14056658943148,
+        "south": 6.14052167064767,
+        "east": -0.067283814779044,
+        "west": -0.067328730543249
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/7257602385",
+      "name": "Agyemkrom public water",
+      "category": "civic.water_point",
+      "location": {
+        "lat": 7.1697873,
+        "lng": -1.9592025
+      },
+      "digitalAddress": "HS-0702-8078",
+      "digitalAddressCenter": {
+        "lat": 7.169779992224675,
+        "lng": -1.959202999749075
+      },
+      "bounds": {
+        "north": 7.16980254041573,
+        "south": 7.16975753434311,
+        "east": -1.95918071885655,
+        "west": -1.95922563462075
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/10283150253",
+      "name": "Ante Vic Nsuo",
+      "category": "civic.water_point",
+      "location": {
+        "lat": 6.4242103,
+        "lng": -0.8708053
+      },
+      "digitalAddress": "E9-4727-1293",
+      "digitalAddressCenter": {
+        "lat": 6.424193478577203,
+        "lng": -0.870804236614398
+      },
+      "bounds": {
+        "north": 6.42421593940923,
+        "south": 6.42417102069558,
+        "east": -0.870781920641736,
+        "west": -0.870826836405941
+      },
+      "attributes": {
+        "drinking_water": "yes"
+      }
+    },
+    {
+      "sourceId": "node/13853347669",
+      "name": "Ashionya Water Source",
+      "category": "civic.water_point",
+      "location": {
+        "lat": 6.1190214,
+        "lng": -0.0676261
+      },
+      "digitalAddress": "EY-2225-9499",
+      "digitalAddressCenter": {
+        "lat": 6.119027803316733,
+        "lng": -0.067620554325863
+      },
+      "bounds": {
+        "north": 6.11905026518995,
+        "south": 6.11900534543514,
+        "east": -0.067598225128478,
+        "west": -0.067643140892683
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/8281691439",
+      "name": "Assadun Borehole",
+      "category": "civic.water_point",
+      "location": {
+        "lat": 10.061068,
+        "lng": -2.5053639
+      },
+      "digitalAddress": "XW-0018-2041",
+      "digitalAddressCenter": {
+        "lat": 10.06105937010122,
+        "lng": -2.505378518723129
+      },
+      "bounds": {
+        "north": 10.0610818809279,
+        "south": 10.0610369122199,
+        "east": -2.50535641158897,
+        "west": -2.50540132735318
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/7250118085",
+      "name": "Bepoase public water",
+      "category": "civic.water_point",
+      "location": {
+        "lat": 7.7730931,
+        "lng": -2.5596803
+      },
+      "digitalAddress": "BZ-6363-1172",
+      "digitalAddressCenter": {
+        "lat": 7.773077068566646,
+        "lng": -2.559681820127034
+      },
+      "bounds": {
+        "north": 7.77309967655321,
+        "south": 7.77305461068515,
+        "east": -2.55965957051278,
+        "west": -2.55970448627698
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/5316654824",
+      "name": "ESN Standpipe Point",
+      "category": "civic.water_point",
+      "location": {
+        "lat": 5.9732544,
+        "lng": -1.8925698
+      },
+      "digitalAddress": "CU-2230-6454",
+      "digitalAddressCenter": {
+        "lat": 5.973248632019245,
+        "lng": -1.892548060059806
+      },
+      "bounds": {
+        "north": 5.97327110381083,
+        "south": 5.9732261741376,
+        "east": -1.89252572477637,
+        "west": -1.89257064054058
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/5335039025",
+      "name": "Fetish Standpipe",
+      "category": "civic.water_point",
+      "location": {
+        "lat": 5.9486343,
+        "lng": -1.9000354
+      },
+      "digitalAddress": "CU-2351-9706",
+      "digitalAddressCenter": {
+        "lat": 5.948626569953651,
+        "lng": -1.900048993695187
+      },
+      "bounds": {
+        "north": 5.94864904395946,
+        "south": 5.94860411207201,
+        "east": -1.9000266573986,
+        "west": -1.90007157316281
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/13853347614",
+      "name": "Gatsonya Water Source - 2",
+      "category": "civic.water_point",
+      "location": {
+        "lat": 6.2161697,
+        "lng": -0.1105935
+      },
+      "digitalAddress": "EY-0749-3762",
+      "digitalAddressCenter": {
+        "lat": 6.216185148520246,
+        "lng": -0.110604936530811
+      },
+      "bounds": {
+        "north": 6.2162076070727,
+        "south": 6.21616269063863,
+        "east": -0.110582611472634,
+        "west": -0.110627527236839
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/13853347763",
+      "name": "Klo-Begoro Water Pump",
+      "category": "civic.water_point",
+      "location": {
+        "lat": 6.2032298,
+        "lng": -0.082411
+      },
+      "digitalAddress": "EY-0811-6574",
+      "digitalAddressCenter": {
+        "lat": 6.203249175810454,
+        "lng": -0.082397837165034
+      },
+      "bounds": {
+        "north": 6.20327163464588,
+        "south": 6.20322671792887,
+        "east": -0.082375511551913,
+        "west": -0.082420427316118
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/13853347760",
+      "name": "Klo-Begoro Water Source",
+      "category": "civic.water_point",
+      "location": {
+        "lat": 6.2044511,
+        "lng": -0.0821392
+      },
+      "digitalAddress": "EY-0627-7101",
+      "digitalAddressCenter": {
+        "lat": 6.204461926796711,
+        "lng": -0.082128342527812
+      },
+      "bounds": {
+        "north": 6.2044843856035,
+        "south": 6.20443946891512,
+        "east": -0.082106016966684,
+        "west": -0.082150932730889
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/7251099489",
+      "name": "Kwadwokrom public water",
+      "category": "civic.water_point",
+      "location": {
+        "lat": 7.807824,
+        "lng": -2.4260446
+      },
+      "digitalAddress": "BZ-2393-8643",
+      "digitalAddressCenter": {
+        "lat": 7.807823135544211,
+        "lng": -2.426057419736615
+      },
+      "bounds": {
+        "north": 7.80784574420402,
+        "south": 7.80780067766274,
+        "east": -2.426035172003,
+        "west": -2.4260800877672
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/6715239012",
+      "name": "Mahmet Yücel Borehole",
+      "category": "civic.water_point",
+      "location": {
+        "lat": 5.5895101,
+        "lng": -0.1891519
+      },
+      "digitalAddress": "GV-009-8817",
+      "digitalAddressCenter": {
+        "lat": 5.589498446362598,
+        "lng": -0.189162633657889
+      },
+      "bounds": {
+        "north": 5.58952096559083,
+        "south": 5.58947598848091,
+        "east": -0.189140283067125,
+        "west": -0.18918519883133
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/6990163032",
+      "name": "Nima Community Water System",
+      "category": "civic.water_point",
+      "location": {
+        "lat": 5.5834684,
+        "lng": -0.1962782
+      },
+      "digitalAddress": "GV-012-3083",
+      "digitalAddressCenter": {
+        "lat": 5.583471453276863,
+        "lng": -0.196259324634417
+      },
+      "bounds": {
+        "north": 5.58349397339967,
+        "south": 5.58344899539523,
+        "east": -0.19623697381151,
+        "west": -0.196281889575715
+      },
+      "attributes": {
+        "pump": "powered",
+        "drinking_water": "yes",
+        "street": "Chief Tahiru Kuta Close"
+      }
+    },
+    {
+      "sourceId": "node/5669508821",
+      "name": "Nyohini",
+      "category": "civic.water_point",
+      "location": {
+        "lat": 9.4444327,
+        "lng": -0.8349483
+      },
+      "digitalAddress": "NS-190-1018",
+      "digitalAddressCenter": {
+        "lat": 9.444416671990583,
+        "lng": -0.834961290094469
+      },
+      "bounds": {
+        "north": 9.44443912993087,
+        "south": 9.4443942141092,
+        "east": -0.83493914080617,
+        "west": -0.834984056570375
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/6975237661",
+      "name": "Ogboo Afala",
+      "category": "civic.water_point",
+      "location": {
+        "lat": 5.5820996,
+        "lng": -0.1949826
+      },
+      "digitalAddress": "GV-004-5852",
+      "digitalAddressCenter": {
+        "lat": 5.58207713182398,
+        "lng": -0.19500168329036
+      },
+      "bounds": {
+        "north": 5.58209965215397,
+        "south": 5.58205467394231,
+        "east": -0.194979332413771,
+        "west": -0.195024248177976
+      },
+      "attributes": {
+        "drinking_water": "yes",
+        "street": "Mallam Marhaba Street"
+      }
+    },
+    {
+      "sourceId": "node/13853347690",
+      "name": "Oterkpolu Mokola Borehole",
+      "category": "civic.water_point",
+      "location": {
+        "lat": 6.2075421,
+        "lng": -0.1200376
+      },
+      "digitalAddress": "EY-0671-2770",
+      "digitalAddressCenter": {
+        "lat": 6.207561175858869,
+        "lng": -0.1200372473839
+      },
+      "bounds": {
+        "north": 6.20758363459446,
+        "south": 6.20753871797726,
+        "east": -0.120014921955677,
+        "west": -0.120059837719882
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/13853347697",
+      "name": "Oterkpolu Mokola Well",
+      "category": "civic.water_point",
+      "location": {
+        "lat": 6.205428,
+        "lng": -0.1214152
+      },
+      "digitalAddress": "EY-0715-9623",
+      "digitalAddressCenter": {
+        "lat": 6.205450093699162,
+        "lng": -0.121429636164769
+      },
+      "bounds": {
+        "north": 6.20547255248294,
+        "south": 6.20542763581756,
+        "east": -0.121407310646031,
+        "west": -0.121452226410236
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/10283165005",
+      "name": "Owoadwen pipe",
+      "category": "civic.water_point",
+      "location": {
+        "lat": 6.4220287,
+        "lng": -0.8715758
+      },
+      "digitalAddress": "E9-4761-9545",
+      "digitalAddressCenter": {
+        "lat": 6.42203738250725,
+        "lng": -0.871567804701609
+      },
+      "bounds": {
+        "north": 6.42205984325032,
+        "south": 6.42201492462564,
+        "east": -0.87154548863322,
+        "west": -0.871590404397425
+      },
+      "attributes": {
+        "drinking_water": "yes"
+      }
+    },
+    {
+      "sourceId": "node/13853347602",
+      "name": "Pihionya and Abetima Water Source",
+      "category": "civic.water_point",
+      "location": {
+        "lat": 6.1388786,
+        "lng": -0.1087671
+      },
+      "digitalAddress": "EY-0612-7841",
+      "digitalAddressCenter": {
+        "lat": 6.138882132195428,
+        "lng": -0.108763393497124
+      },
+      "bounds": {
+        "north": 6.13890459316794,
+        "south": 6.13885967431385,
+        "east": -0.10874106514023,
+        "west": -0.108785980904435
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/7012078863",
+      "name": "Water Pro Poor Pilot Project",
+      "category": "civic.water_point",
+      "location": {
+        "lat": 5.5843625,
+        "lng": -0.2009311
+      },
+      "digitalAddress": "GV-024-2603",
+      "digitalAddressCenter": {
+        "lat": 5.584371012095925,
+        "lng": -0.200930564077109
+      },
+      "bounds": {
+        "north": 5.58439353208507,
+        "south": 5.58434855421428,
+        "east": -0.200908213288827,
+        "west": -0.200953129053032
+      },
+      "attributes": {
+        "pump": "powered",
+        "drinking_water": "yes",
+        "street": "Mallam Murtala Street"
+      }
+    },
+    {
+      "sourceId": "node/7712748485",
+      "name": "kaleo",
+      "category": "civic.water_point",
+      "location": {
+        "lat": 10.1553801,
+        "lng": -2.57585
+      },
+      "digitalAddress": "XO-4325-5138",
+      "digitalAddressCenter": {
+        "lat": 10.155373218732935,
+        "lng": -2.575851346066425
+      },
+      "bounds": {
+        "north": 10.1553957434611,
+        "south": 10.1553507608516,
+        "east": -2.57582924562657,
+        "west": -2.57587416139077
+      },
+      "attributes": {
+        "street": "kologwegri"
+      }
+    },
+    {
+      "sourceId": "node/4333797593",
+      "name": "Adaa Borehole",
+      "category": "civic.water_well",
+      "location": {
+        "lat": 5.3578659,
+        "lng": -0.841227
+      },
+      "digitalAddress": "CI-0994-7169",
+      "digitalAddressCenter": {
+        "lat": 5.357866795297017,
+        "lng": -0.841204791361435
+      },
+      "bounds": {
+        "north": 5.3578893491909,
+        "south": 5.35784433741532,
+        "east": -0.841182432030661,
+        "west": -0.841227347794866
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/7859731976",
+      "name": "Bulka",
+      "category": "civic.water_well",
+      "location": {
+        "lat": 10.7908092,
+        "lng": -0.7740047
+      },
+      "digitalAddress": "UE-807-6751",
+      "digitalAddressCenter": {
+        "lat": 10.790831006595248,
+        "lng": -0.774010502395848
+      },
+      "bounds": {
+        "north": 10.7908536092628,
+        "south": 10.790808548714,
+        "east": -0.773988448780027,
+        "west": -0.774033364544232
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/6553158311",
+      "name": "Chimchim",
+      "category": "civic.water_well",
+      "location": {
+        "lat": 9.2161174,
+        "lng": -1.8625957
+      },
+      "digitalAddress": "SW-03075-3135",
+      "digitalAddressCenter": {
+        "lat": 9.216099841827585,
+        "lng": -1.86258907424051
+      },
+      "bounds": {
+        "north": 9.21612230612424,
+        "south": 9.21607738394619,
+        "east": -1.86256691005166,
+        "west": -1.86261182581586
+      },
+      "attributes": {
+        "drinking_water": "yes"
+      }
+    },
+    {
+      "sourceId": "node/4390173734",
+      "name": "Ditachiloo",
+      "category": "civic.water_well",
+      "location": {
+        "lat": 9.9512727,
+        "lng": -0.4833604
+      },
+      "digitalAddress": "NR-00481-3899",
+      "digitalAddressCenter": {
+        "lat": 9.95126456324473,
+        "lng": -0.483360653454252
+      },
+      "bounds": {
+        "north": 9.95128705894466,
+        "south": 9.95124210536339,
+        "east": -0.483338538609672,
+        "west": -0.483383454373877
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/6313761194",
+      "name": "E. K Amuzu Project",
+      "category": "civic.water_well",
+      "location": {
+        "lat": 6.7915255,
+        "lng": -2.5149322
+      },
+      "digitalAddress": "HA-0019-0768",
+      "digitalAddressCenter": {
+        "lat": 6.791515123872061,
+        "lng": -2.51494576854692
+      },
+      "bounds": {
+        "north": 6.79153761722727,
+        "south": 6.79149266599044,
+        "east": -2.51492346936463,
+        "west": -2.51496838512883
+      },
+      "attributes": {
+        "pump": "manual",
+        "street": "Iddrisu Imoro Street"
+      }
+    },
+    {
+      "sourceId": "node/6813960956",
+      "name": "Holy Dominicaine Well",
+      "category": "civic.water_well",
+      "location": {
+        "lat": 10.7755132,
+        "lng": -0.7855887
+      },
+      "digitalAddress": "UE-741-0911",
+      "digitalAddressCenter": {
+        "lat": 10.775510582602038,
+        "lng": -0.785598770725041
+      },
+      "bounds": {
+        "north": 10.7755331843051,
+        "south": 10.7754881247208,
+        "east": -0.785576715944909,
+        "west": -0.785621631709114
+      },
+      "attributes": {
+        "pump": "manual",
+        "drinking_water": "yes"
+      }
+    },
+    {
+      "sourceId": "node/13990249004",
+      "name": "Koowaa Well",
+      "category": "civic.water_well",
+      "location": {
+        "lat": 9.9481554,
+        "lng": -2.3897922
+      },
+      "digitalAddress": "XX-1953-9330",
+      "digitalAddressCenter": {
+        "lat": 9.948162780289728,
+        "lng": -2.389810265350695
+      },
+      "bounds": {
+        "north": 9.94818527558554,
+        "south": 9.9481403224084,
+        "east": -2.38978815028959,
+        "west": -2.38983306605379
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/6553121696",
+      "name": "Liman Bulga",
+      "category": "civic.water_well",
+      "location": {
+        "lat": 9.215675,
+        "lng": -1.8609395
+      },
+      "digitalAddress": "SW-03075-6826",
+      "digitalAddressCenter": {
+        "lat": 9.215695542102482,
+        "lng": -1.860927190990982
+      },
+      "bounds": {
+        "north": 9.21571800642366,
+        "south": 9.21567308422108,
+        "east": -1.86090502677607,
+        "west": -1.86094994254028
+      },
+      "attributes": {
+        "drinking_water": "yes"
+      }
+    },
+    {
+      "sourceId": "node/4333797594",
+      "name": "Ngyiresi Borehole",
+      "category": "civic.water_well",
+      "location": {
+        "lat": 5.3557282,
+        "lng": -0.8421754
+      },
+      "digitalAddress": "CI-0994-4921",
+      "digitalAddressCenter": {
+        "lat": 5.355706222360197,
+        "lng": -0.842192938253679
+      },
+      "bounds": {
+        "north": 5.35572877656865,
+        "south": 5.35568376447849,
+        "east": -0.84217057884317,
+        "west": -0.842215494607376
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "way/441215183",
+      "name": "Nurse's Well",
+      "category": "civic.water_well",
+      "location": {
+        "lat": 9.966978950000001,
+        "lng": -0.6476913100378789
+      },
+      "digitalAddress": "NR-06473-7949",
+      "digitalAddressCenter": {
+        "lat": 9.966998677204272,
+        "lng": -0.647707433580717
+      },
+      "bounds": {
+        "north": 9.96702117497634,
+        "south": 9.96697621932298,
+        "east": -0.647685319835654,
+        "west": -0.647730235599859
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/6841545397",
+      "name": "Tiŋanɛ Borehole",
+      "category": "civic.water_well",
+      "location": {
+        "lat": 10.7797489,
+        "lng": -0.7824444
+      },
+      "digitalAddress": "UE-742-7905",
+      "digitalAddressCenter": {
+        "lat": 10.779746196270438,
+        "lng": -0.782454666908967
+      },
+      "bounds": {
+        "north": 10.7797687982467,
+        "south": 10.7797237383892,
+        "east": -0.782432612450562,
+        "west": -0.782477528214766
+      },
+      "attributes": {
+        "pump": "manual",
+        "drinking_water": "yes"
+      }
+    },
+    {
+      "sourceId": "node/6789775243",
+      "name": "Well of Hope",
+      "category": "civic.water_well",
+      "location": {
+        "lat": 10.7833946,
+        "lng": -0.7847074
+      },
+      "digitalAddress": "UE-680-2986",
+      "digitalAddressCenter": {
+        "lat": 10.783396054007548,
+        "lng": -0.784700454841944
+      },
+      "bounds": {
+        "north": 10.7834186562152,
+        "south": 10.7833735961263,
+        "east": -0.78467840066081,
+        "west": -0.784723316425015
+      },
+      "attributes": {
+        "access": "yes",
+        "lit": "yes",
+        "pump": "manual",
+        "drinking_water": "yes",
+        "wikidata": "Q67569211"
+      }
+    },
+    {
+      "sourceId": "node/5731354877",
+      "name": "Fanti Alphabet Medical Care and Diagnostic Centre",
+      "category": "health.laboratory",
+      "location": {
+        "lat": 5.575698,
+        "lng": -0.2497092
+      },
+      "digitalAddress": "GA-435-4010",
+      "digitalAddressCenter": {
+        "lat": 5.575690157825714,
+        "lng": -0.249709084337753
+      },
+      "bounds": {
+        "north": 5.57571267910632,
+        "south": 5.57566769994407,
+        "east": -0.249686733215423,
+        "west": -0.249731648979628
+      },
+      "attributes": {
+        "street": "Nii Amasa street",
+        "opening_hours": "Mo-Sa 09:00-22:00; Su 14:00-21:30",
+        "wheelchair": "limited"
+      }
+    },
+    {
+      "sourceId": "way/936649722",
+      "name": "Atlantic Mall",
+      "category": "shopping.mall",
+      "location": {
+        "lat": 5.6679935,
+        "lng": -0.17814397018356645
+      },
+      "digitalAddress": "GM-033-3362",
+      "digitalAddressCenter": {
+        "lat": 5.667973483255089,
+        "lng": -0.178158268381392
+      },
+      "bounds": {
+        "north": 5.66799599107654,
+        "south": 5.66795102537344,
+        "east": -0.178135920836907,
+        "west": -0.178180836601112
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/14526154269",
+      "name": "China Kabore Mall",
+      "category": "shopping.mall",
+      "location": {
+        "lat": 10.0575671,
+        "lng": -2.5072175
+      },
+      "digitalAddress": "XW-0019-7963",
+      "digitalAddressCenter": {
+        "lat": 10.057551830804032,
+        "lng": -2.507220065303252
+      },
+      "bounds": {
+        "north": 10.0575743411264,
+        "south": 10.0575293729227,
+        "east": -2.50719795792137,
+        "west": -2.50724287368558
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/6153180354",
+      "name": "Benzola Supermarket and Mini Restaurant",
+      "category": "shopping.supermarket",
+      "location": {
+        "lat": 5.6478885,
+        "lng": -0.1854412
+      },
+      "digitalAddress": "G4-455-7115",
+      "digitalAddressCenter": {
+        "lat": 5.647873172147479,
+        "lng": -0.185434622966974
+      },
+      "bounds": {
+        "north": 5.6478956828408,
+        "south": 5.64785071426581,
+        "east": -0.185412274638112,
+        "west": -0.185457190402317
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/14532462201",
+      "name": "Adome Bridge Garden",
+      "category": "tourism.attraction",
+      "location": {
+        "lat": 6.2388699,
+        "lng": 0.0935161
+      },
+      "digitalAddress": "EA-0183-8267",
+      "digitalAddressCenter": {
+        "lat": 6.23886784643135,
+        "lng": 0.093537212756708
+      },
+      "bounds": {
+        "north": 6.23889030460736,
+        "south": 6.23884538854974,
+        "east": 0.093559536838951,
+        "west": 0.093514621074746
+      },
+      "attributes": {}
+    },
+    {
+      "sourceId": "node/14523919107",
+      "name": "Down Town Virgins Hotel",
+      "category": "tourism.hotel",
+      "location": {
+        "lat": 5.0964456,
+        "lng": -1.336716
+      },
+      "digitalAddress": "CK-0020-3963",
+      "digitalAddressCenter": {
+        "lat": 5.096425624440975,
+        "lng": -1.336715511484809
+      },
+      "bounds": {
+        "north": 5.09644821200244,
+        "south": 5.09640316655925,
+        "east": -1.33669314273988,
+        "west": -1.33673805850409
+      },
+      "attributes": {}
+    }
+  ]
+}

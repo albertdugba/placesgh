@@ -10,6 +10,13 @@ const EMERGENCY_TYPES = {
 } as const;
 
 const GOVERNMENT_TYPES = {
+  nhis: 'government.nhis',
+  nia: 'government.nia',
+  passport: 'government.passport',
+  ssnit: 'government.ssnit',
+  gra: 'government.gra',
+  birth_death_registry: 'government.birth_death_registry',
+
   assembly: 'government.assembly',
   ministry: 'government.ministry',
   office: 'government.office',

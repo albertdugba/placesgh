@@ -44,6 +44,12 @@ importers:
       '@hono/zod-openapi':
         specifier: ^1.6.5
         version: 1.6.5(hono@5.0.4)(zod@4.6.7)
+      '@ip-location-db/dbip-asn-mmdb':
+        specifier: ^2.3.2026060407
+        version: 2.3.2026060407
+      '@ip-location-db/geo-whois-asn-country-mmdb':
+        specifier: ^2.3.2026061719
+        version: 2.3.2026061719
       '@octokit/rest':
         specifier: ^22.0.1
         version: 22.0.1
@@ -74,6 +80,9 @@ importers:
       lru-cache:
         specifier: 11.6.6
         version: 11.6.6
+      maxmind:
+        specifier: 5.1.1
+        version: 5.1.1
       proxy-addr:
         specifier: 2.0.8
         version: 2.0.8
@@ -1880,6 +1889,13 @@ packages:
   '@ioredis/commands@2.4.0':
     resolution: {integrity: sha512-fyu7ZM5RvtsYZ3pz4DFlPqSGB3aoVD9ir0vL6/TLtRo8EMuC7f0Z+qGBskDkUL/gJs5fzelxityZAfNNUCrVrQ==}
 
+  '@ip-location-db/dbip-asn-mmdb@2.3.2026060407':
+    resolution: {integrity: sha512-O9unsPzakZVrozPh38SKHuaSDXgbzJfhZd71nlOtnBhOMmKjAgWMf3PKnsMauRBNUBUHxw9LGi8fM7rCIo+mVQ==}
+    deprecated: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+
+  '@ip-location-db/geo-whois-asn-country-mmdb@2.3.2026061719':
+    resolution: {integrity: sha512-xemBDNQl4mCYDuVbqe3jKGKsVDykZGkfvebhtOh/3VGLadq8vsp7t7ontpMUt3hH7sAGT0eLDyJ99SV+0waxZg==}
+
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
 
@@ -3580,6 +3596,10 @@ packages:
     engines: {node: '>= 16'}
     hasBin: true
 
+  maxmind@5.1.1:
+    resolution: {integrity: sha512-CBMmUBFQfeHhkQEsN+UXkACekBf6QoG3N9EBiSnAV23ic0PNoBAg/y9iJrURqmHlK9t1mevCtMmMEATKuC6unQ==}
+    engines: {node: '>=12', npm: '>=6'}
+
   mdast-util-definitions@6.0.0:
     resolution: {integrity: sha512-scTllyX6pnYNZH/AIp/0ePz6s4cZtARxImwoPJ7kS42n+MnVsI4XbnG6d4ibehRIldYMWM2LD7ImQblVhUejVQ==}
 
@@ -3737,6 +3757,10 @@ packages:
 
   mlly@1.8.2:
     resolution: {integrity: sha512-d+ObxMQFmbt10sretNDytwt85VrbkhhUA/JBGm1MPaWJ65Cl4wOgLaB1NYvJSZ0Ef03MMEU/0xpPMXUIQ29UfA==}
+
+  mmdb-lib@3.0.5:
+    resolution: {integrity: sha512-fBhq5SQHKXwL4dPwF4/Xesw6Ai5nsPlft7RWQwBOm5fhfrQs0r1dR7FbLCaaKH9pkub2s4BKrHAeZUjq+KrX7g==}
+    engines: {node: '>=10', npm: '>=6'}
 
   mrmime@2.0.1:
     resolution: {integrity: sha512-Y3wQdFg2Va6etvQ5I82yUhGdsKrcYox6p7FfL1LbK2J4V01F9TGlepTIhnK24t7koZibmg82KGglhA1XK5IsLQ==}
@@ -4321,6 +4345,10 @@ packages:
 
   tiny-inflate@1.0.3:
     resolution: {integrity: sha512-pkY1fj1cKHb2seWDy0B16HeWyczlJA9/WW3u3c4z/NiWDsO3DOU5D7nhTLE9CF0yXv/QZFY7sEJmj24dK+Rrqw==}
+
+  tiny-lru@13.1.1:
+    resolution: {integrity: sha512-5yPLGQspKXPoVMbUj+o/JWV3FJA1WdQAtU7CWvHb+B+RSInhzGs+W2H6FOt3Z0uNnf2DC8BJExJa7AWPW1bzFw==}
+    engines: {node: '>=14'}
 
   tinybench@6.2.6:
     resolution: {integrity: sha512-0VTuwLCnhglnPcrN1N4QAE2OIjYP25YJy6/o5YEYG6I9vrJ+z60WX4tLgozOyxo4M5P0XwLO/SnwPfH+mlR/Yg==}
@@ -6104,6 +6132,10 @@ snapshots:
 
   '@ioredis/commands@2.4.0': {}
 
+  '@ip-location-db/dbip-asn-mmdb@2.3.2026060407': {}
+
+  '@ip-location-db/geo-whois-asn-country-mmdb@2.3.2026061719': {}
+
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
@@ -7738,6 +7770,11 @@ snapshots:
 
   marked@9.1.6: {}
 
+  maxmind@5.1.1:
+    dependencies:
+      mmdb-lib: 3.0.5
+      tiny-lru: 13.1.1
+
   mdast-util-definitions@6.0.0:
     dependencies:
       '@types/mdast': 4.0.4
@@ -8097,6 +8134,8 @@ snapshots:
       pathe: 2.0.3
       pkg-types: 1.3.1
       ufo: 1.6.4
+
+  mmdb-lib@3.0.5: {}
 
   mrmime@2.0.1: {}
 
@@ -8826,6 +8865,8 @@ snapshots:
       any-promise: 1.3.0
 
   tiny-inflate@1.0.3: {}
+
+  tiny-lru@13.1.1: {}
 
   tinybench@6.2.6: {}
 

@@ -48,7 +48,7 @@ function requestOrigin(c: Context): string | null {
   }
 }
 
-function fromDemoOrigin(c: Context): boolean {
+export function fromDemoOrigin(c: Context): boolean {
   const origin = requestOrigin(c);
   return origin !== null && DEMO_ORIGINS.includes(origin);
 }

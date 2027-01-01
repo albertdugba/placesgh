@@ -1,0 +1,12 @@
+---
+import Nav from '../components/Nav.astro';
+import UsageDashboard from '../components/usage/UsageDashboard';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Usage — PlacesGH" description="Requests, accounts and keys." isPrivate>
+  <Nav />
+  <main id="main">
+    <UsageDashboard client:only="react" />
+  </main>
+</Base>

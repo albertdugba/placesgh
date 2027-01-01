@@ -18,6 +18,12 @@ appear here — though the hotels, schools and offices around them do.
 You can try every endpoint right now **without a key**. For higher limits,
 [get a free key](https://placesgh.dev/keys) and send it as \`Authorization: Bearer <key>\`.
 
+## Privacy
+
+We count requests to prevent abuse and understand usage. Without a key, we keep your IP
+address for up to 30 days. With a key, we count what your account uses. We don't save the
+words or locations in your searches.
+
 ## Try it
 
 \`\`\`bash

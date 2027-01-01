@@ -1,6 +1,7 @@
 import { sql } from 'drizzle-orm';
 import {
   type AnyPgColumn,
+  bigint,
   boolean,
   date,
   index,
@@ -283,4 +284,49 @@ export const placeAddressReview = pgTable(
     createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
   },
   (t) => [primaryKey({ columns: [t.placeId, t.candidate, t.source] })],
+);
+
+/** Requests per hour, added up by key, endpoint and status. Holds no addresses, searches or locations. */
+export const apiUsage = pgTable(
+  'api_usage',
+  {
+    hour: timestamp('hour', { withTimezone: true }).notNull(),
+    keyId: text('key_id').notNull(),
+    userId: text('user_id').notNull(),
+    route: text('route').notNull(),
+    status: integer('status').notNull(),
+    requests: integer('requests').notNull(),
+    totalMs: bigint('total_ms', { mode: 'number' }).notNull(),
+    lastAt: timestamp('last_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.hour, t.keyId, t.userId, t.route, t.status] })],
+);
+
+/** Requests per day from people without a key. Private: `ip` is personal data, and is cleared after 30 days. `visitor` is its scrambled form. */
+export const apiVisitors = pgTable(
+  'api_visitors',
+  {
+    day: date('day').notNull(),
+    visitor: text('visitor').notNull(),
+    ip: text('ip'),
+    requests: integer('requests').notNull(),
+    rateLimited: integer('rate_limited').notNull(),
+    lastAt: timestamp('last_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.day, t.visitor] })],
+);
+
+/** Searches per day that found nothing. Holds the kind of place and area asked for, never the words or location. */
+export const apiEmptySearches = pgTable(
+  'api_empty_searches',
+  {
+    day: date('day').notNull(),
+    categories: text('categories').notNull(),
+    regionId: text('region_id').notNull(),
+    districtId: text('district_id').notNull(),
+    searchedBy: text('searched_by').notNull(),
+    searches: integer('searches').notNull(),
+    lastAt: timestamp('last_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.day, t.categories, t.regionId, t.districtId, t.searchedBy] })],
 );

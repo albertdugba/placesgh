@@ -3,6 +3,8 @@ import { decodeCursor, encodeCursor } from '../../lib/cursor';
 import { normalizeDigitalAddress } from '../../lib/digital-address';
 import { apiError } from '../../lib/errors';
 import { requireArea } from '../areas/service';
+import { emptySearchOf } from '../usage/empty-searches';
+import { countEmptySearch } from '../usage/recorder';
 import { toPlace, toPlaceDetail } from './mappers';
 import { compactPostcode } from './postcode';
 import * as repo from './repository';
@@ -80,6 +82,11 @@ async function buildFilters(query: CommonQuery, extra: repo.PlaceFilters): Promi
   };
 }
 
+function noteIfEmpty(query: CommonQuery, filters: repo.PlaceFilters, found: number) {
+  const search = found === 0 ? emptySearchOf(query, filters) : null;
+  if (search) countEmptySearch(search);
+}
+
 // near and q return the best `limit` matches; only plain listing pages. One
 // extra row is fetched to tell whether there's another page.
 export async function find(query: CommonQuery, extra: repo.PlaceFilters = {}) {
@@ -95,6 +102,8 @@ export async function find(query: CommonQuery, extra: repo.PlaceFilters = {}) {
     afterId: paginated ? decodeCursor(query.cursor) : undefined,
     limit: query.limit + 1,
   });
+
+  noteIfEmpty(query, filters, rows.length);
 
   const page = rows.slice(0, query.limit);
   const hasMore = paginated && rows.length > query.limit;

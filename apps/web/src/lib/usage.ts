@@ -29,6 +29,14 @@ export type Visitor = {
   days: number;
   last_call_at: string;
 };
+export type Source = {
+  user_id: string;
+  account: string | null;
+  source: string;
+  country: string;
+  requests: number;
+  last_call_at: string;
+};
 export type EmptySearch = {
   categories: string;
   kind: string;
@@ -50,6 +58,7 @@ export type Usage = {
   accounts: Account[];
   endpoints: Endpoint[];
   failures: Failure[];
+  sources: Source[];
   visitors: { total: number; today: number; top: Visitor[] };
   empty_searches: EmptySearch[];
   review: Review;

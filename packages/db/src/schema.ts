@@ -314,6 +314,19 @@ export const apiVisitors = pgTable(
   (t) => [primaryKey({ columns: [t.day, t.visitor] })],
 );
 
+export const apiSources = pgTable(
+  'api_sources',
+  {
+    day: date('day').notNull(),
+    userId: text('user_id').notNull(),
+    source: text('source').notNull(),
+    country: text('country').notNull(),
+    requests: integer('requests').notNull(),
+    lastAt: timestamp('last_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.day, t.userId, t.source, t.country] })],
+);
+
 export const apiEmptySearches = pgTable(
   'api_empty_searches',
   {

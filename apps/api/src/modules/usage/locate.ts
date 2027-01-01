@@ -30,7 +30,7 @@ for (const [start, bits] of PRIVATE_RANGES) privateAddresses.addSubnet(start, bi
 
 const isPublic = (address: string) => isIP(address) !== 0 && !privateAddresses.check(address, family(address));
 
-let lists: Promise<Lists> | null = null;
+let lists: Promise<Lists | null> | null = null;
 
 async function openLists(): Promise<Lists> {
   const [countries, networks] = await Promise.all([
@@ -41,16 +41,14 @@ async function openLists(): Promise<Lists> {
   return { countries, networks };
 }
 
-async function readLists(): Promise<Lists | null> {
-  lists ??= openLists();
+function reportMissingLists(error: unknown): null {
+  console.error('Opening the IP location lists failed; locations will be unknown until a restart.', error);
+  return null;
+}
 
-  try {
-    return await lists;
-  } catch (error) {
-    lists = null;
-    console.error('Opening the IP location lists failed; showing addresses without a location.', error);
-    return null;
-  }
+function readLists(): Promise<Lists | null> {
+  lists ??= openLists().catch(reportMissingLists);
+  return lists;
 }
 
 export async function locate(ip: string | null): Promise<Origin> {

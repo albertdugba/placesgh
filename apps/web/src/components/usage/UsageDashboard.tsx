@@ -5,7 +5,7 @@ import { count, fetchUsage, RANGES, type Range, shortDate, type Usage } from '..
 import DailyChart from './DailyChart';
 import ReviewQueue from './ReviewQueue';
 import { Callers, Failures } from './Shares';
-import { Accounts, EmptySearches, Endpoints, Visitors } from './UsageTables';
+import { Accounts, EmptySearches, Endpoints, Sources, Visitors } from './UsageTables';
 import '../keys.css';
 import './usage.css';
 
@@ -144,6 +144,15 @@ function Report({ usage, range, onRange }: ReportProps) {
           all their keys.
         </p>
         <Accounts accounts={usage.accounts} limits={usage.limits} />
+      </section>
+
+      <section>
+        <h2>Where it's used</h2>
+        <p className="usage-note">
+          The website or kind of app behind each call. Callers report this themselves, so treat it as a guide. Our own website and docs
+          aren't included.
+        </p>
+        <Sources sources={usage.sources} />
       </section>
 
       <section>

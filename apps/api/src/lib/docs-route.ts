@@ -10,7 +10,7 @@ const OPEN_TOP_GROUPS = `<script>
 (() => {
   let tries = 0;
   const timer = setInterval(() => {
-    const links = document.querySelectorAll('a[href^="#tag-group/"]');
+    const links = document.querySelectorAll('a[href^="#tag-group/"], a[href="#description/introduction"]');
     let closed = 0;
     links.forEach((a) => {
       const toggle = a.parentElement && a.parentElement.querySelector(':scope > button');

@@ -1,8 +1,14 @@
 import { PUBLIC_API_URL } from '../env';
+import { categoryGuide } from './category-guide';
 
 export const API_DESCRIPTION = `
 Search Ghana’s schools, clinics, public offices and other places across all 16 regions.
 Start with a collection when you know the type of place, or use \`/v1/places\` to search across categories.
+
+**[Browse all place categories](#description/browse-categories)** or try
+[food and drink](${PUBLIC_API_URL}/v1/places?category=food.restaurant),
+[sports pitches](${PUBLIC_API_URL}/v1/places?category=sports.pitch) and
+[utility payment points](${PUBLIC_API_URL}/v1/places?category=utility.payment_point).
 
 ## Choose a request
 
@@ -193,6 +199,26 @@ and PlacesGH picks it up on the next import.
 
 Institution logos are the trademarks of their respective owners, shown only to identify a
 branch, and are not part of the open dataset or its licence.
+
+# Browse categories
+
+Use \`GET /v1/places?category=food.chop_bar\` to find a type of place.
+Select any category ID below to see the live response. An empty list means no published matches yet.
+
+## Search by service
+
+A bank may collect bills while remaining a bank. Use a service filter to find it across categories.
+Bill collection and prepaid vending are separate services.
+
+| Find | Try a request |
+|---|---|
+| ECG bill collection | [ecg_bill_payment](${PUBLIC_API_URL}/v1/places?service=ecg_bill_payment) |
+| Ghana Water bill collection | [ghana_water_bill_payment](${PUBLIC_API_URL}/v1/places?service=ghana_water_bill_payment) |
+| Blood donation | [blood_donation](${PUBLIC_API_URL}/v1/places?service=blood_donation) |
+| NHIS offices | [NHIA](${PUBLIC_API_URL}/v1/government?agency=nhia) |
+| Passport offices | [Passport](${PUBLIC_API_URL}/v1/government?agency=passport) |
+
+${categoryGuide(PUBLIC_API_URL)}
 `.trim();
 
 export const API_TAGS = [

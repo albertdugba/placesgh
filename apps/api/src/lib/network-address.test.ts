@@ -12,6 +12,9 @@ describe('networkAddress', () => {
 
   it('keeps IPv4 as it is and refuses anything that is not an address', () => {
     expect(networkAddress('::ffff:192.0.2.1')).toBe('192.0.2.1');
+    expect(networkAddress('::ffff:c000:201')).toBe('192.0.2.1');
+    expect(networkAddress('0:0:0:0:0:FFFF:c000:0201')).toBe('192.0.2.1');
+    expect(networkAddress('fe80::1%eth0')).toBe('fe80:0:0:0::/64');
     expect(networkAddress('192.0.2.1')).toBe('192.0.2.1');
     expect(networkAddress('<script>')).toBe('unknown');
   });

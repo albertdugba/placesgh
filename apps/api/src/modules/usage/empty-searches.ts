@@ -47,8 +47,10 @@ function categoriesOf({ category, categories }: Filters): string {
   return [...new Set(categories)].sort().join(',');
 }
 
+const isLaterPage = ({ cursor, q, near }: Query) => Boolean(cursor) && !q && !near;
+
 export function emptySearchOf(query: Query, filters: Filters): EmptySearch | null {
-  if (query.cursor || query.updated_since) return null;
+  if (isLaterPage(query) || query.updated_since) return null;
 
   return {
     categories: categoriesOf(filters),

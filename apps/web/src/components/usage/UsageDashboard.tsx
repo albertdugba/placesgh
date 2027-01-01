@@ -90,7 +90,7 @@ function Report({ usage, range, onRange }: ReportProps) {
         <h1 className="keys-title">Usage</h1>
         <p className="keys-sub">
           {usage.counting_since ? `Counting since ${shortDate(usage.counting_since)}. ` : 'No requests counted yet. '}
-          New requests show up within a minute.
+          New requests take up to a minute to arrive; reload the page to see them.
         </p>
       </header>
 
@@ -131,7 +131,9 @@ function Report({ usage, range, onRange }: ReportProps) {
 
       <section>
         <h2>Searches that found nothing</h2>
-        <p className="usage-note">What people looked for and we don't have. Their words and location aren't saved.</p>
+        <p className="usage-note">
+          What people looked for and we don't have. We keep the region and district, but not their words or exact location.
+        </p>
         <EmptySearches searches={usage.empty_searches} />
       </section>
 

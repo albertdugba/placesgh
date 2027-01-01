@@ -21,6 +21,7 @@ describe('emptySearchOf', () => {
 
   it('ignores the end of a list and checks for recent changes', () => {
     expect(emptySearchOf({ cursor: 'abc' }, {})).toBeNull();
+    expect(emptySearchOf({ cursor: 'abc', q: 'clinic' }, {})?.searchedBy).toBe('name');
     expect(emptySearchOf({ updated_since: '2027-01-01' }, {})).toBeNull();
   });
 });

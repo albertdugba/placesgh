@@ -11,4 +11,5 @@ export const ONE_TIME_IMPORTS: OneTimeImport[] = [
   { id: 'osm-education-details-2026-12', task: 'osm-education' },
   { id: 'osm-finance-details-2026-12', task: 'osm-finance' },
   { id: 'data-clean-up-2026-12', task: 'clean-up-2026-12' },
+  { id: 'reviewed-places-2027-01', task: 'reviewed-places-2027-01' },
 ];

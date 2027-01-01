@@ -1,0 +1,7 @@
+- id: agriculture.agro_dealer
+  name: Agricultural input dealer
+  attributes: [operator, speciality, contacts, services, opening_hours, images]
+
+- id: agriculture.veterinary
+  name: Veterinary clinic
+  attributes: [operator, speciality, contacts, services, opening_hours, images]

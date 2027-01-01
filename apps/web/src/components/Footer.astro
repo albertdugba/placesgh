@@ -1,5 +1,5 @@
 ---
-import { DOCS_URL, GITHUB_URL, HOST_URL } from '../config';
+import { API_HOST, DOCS_URL, GITHUB_URL, HOST_URL } from '../config';
 import coverage from '../data/coverage.json';
 import DekkaLogo from './DekkaLogo.astro';
 
@@ -56,6 +56,18 @@ const columns: { title: string; items: [string, string][] }[] = [
       ['/v1/places', DOCS_URL],
       ['/v1/categories', DOCS_URL],
       ['/v1/stats', DOCS_URL],
+    ],
+  },
+  {
+    title: 'Service searches',
+    items: [
+      ['ECG bill payments', `${API_HOST}/v1/places?service=ecg_bill_payment`],
+      ['Ghana Water payments', `${API_HOST}/v1/places?service=ghana_water_bill_payment`],
+      ['Passport centres', `${API_HOST}/v1/government?agency=passport`],
+      ['NHIS offices', `${API_HOST}/v1/government?agency=nhia`],
+      ['SSNIT offices', `${API_HOST}/v1/government?agency=ssnit`],
+      ['Ghana Card offices', `${API_HOST}/v1/government?agency=nia`],
+      ['Blood donation', `${API_HOST}/v1/places?service=blood_donation`],
     ],
   },
   {
@@ -183,9 +195,12 @@ const columns: { title: string; items: [string, string][] }[] = [
   }
   .cols {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 2rem;
     margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+  @media (max-width: 1100px) {
+    .cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   .col h3 {
     margin: 0 0 1rem;

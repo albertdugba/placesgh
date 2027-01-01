@@ -5,6 +5,15 @@ import { type Tags, toOsmRecords } from './osm-records';
 
 describe('community services', () => {
   const cases: [Tags, string][] = [
+    [{ amenity: 'restaurant' }, 'food.restaurant'],
+    [{ amenity: 'fast_food' }, 'food.fast_food'],
+    [{ amenity: 'restaurant', name: 'Ama’s Chop Bar' }, 'food.chop_bar'],
+    [{ amenity: 'food_court' }, 'food.food_court'],
+    [{ amenity: 'cafe' }, 'food.cafe'],
+    [{ leisure: 'pitch' }, 'sports.pitch'],
+    [{ leisure: 'fitness_centre' }, 'sports.gym'],
+    [{ leisure: 'sports_centre' }, 'sports.centre'],
+    [{ leisure: 'stadium' }, 'sports.stadium'],
     [{ man_made: 'water_well' }, 'civic.water_well'],
     [{ amenity: 'water_point' }, 'civic.water_point'],
     [{ amenity: 'recycling' }, 'civic.recycling'],
@@ -25,13 +34,12 @@ describe('community services', () => {
       { access: 'private' },
       { name: ' ' },
       { disused: 'yes' },
-      { amenity: 'restaurant' },
       { amenity: 'fuel' },
       { amenity: 'post_office' },
       { amenity: 'bus_station' },
     ];
     for (const tags of excluded) {
-      expect(describeService({ name: 'Example', amenity: 'water_point', ...tags })).toBeNull();
+      expect(describeService({ name: 'Example', amenity: 'restaurant', ...tags })).toBeNull();
     }
   });
 });

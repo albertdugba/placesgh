@@ -1,0 +1,21 @@
+- id: food.restaurant
+  name: Restaurant
+  osm: { amenity: restaurant }
+  attributes: [cuisine, takeaway, outdoor_seating, brand]
+
+- id: food.chop_bar
+  name: Chop bar
+  description: A local eatery identified as a chop bar by its name
+
+- id: food.fast_food
+  name: Fast food
+  osm: { amenity: fast_food }
+  attributes: [cuisine, takeaway, brand]
+
+- id: food.cafe
+  name: Café
+  osm: { amenity: cafe }
+
+- id: food.food_court
+  name: Food court
+  osm: { amenity: food_court }

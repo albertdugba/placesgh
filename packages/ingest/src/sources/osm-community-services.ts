@@ -5,6 +5,10 @@ import { overpassGhana, pickTags } from './overpass';
 
 const groups: Record<string, Record<string, string>> = {
   amenity: {
+    restaurant: 'food.restaurant',
+    fast_food: 'food.fast_food',
+    cafe: 'food.cafe',
+    food_court: 'food.food_court',
     drinking_water: 'civic.water_point',
     water_point: 'civic.water_point',
     water_refill: 'civic.water_point',
@@ -12,6 +16,7 @@ const groups: Record<string, Record<string, string>> = {
     waste_disposal: 'civic.waste_collection',
     waste_transfer_station: 'civic.waste_collection',
   },
+  leisure: { pitch: 'sports.pitch', fitness_centre: 'sports.gym', sports_centre: 'sports.centre', stadium: 'sports.stadium' },
   man_made: { water_well: 'civic.water_well', water_tap: 'civic.water_point' },
 };
 
@@ -19,7 +24,24 @@ const selectors = Object.entries(groups)
   .map(([key, types]) => `nwr["${key}"~"^(${Object.keys(types).join('|')})$"]["name"](area.gh);`)
   .join('\n');
 
-const attributes = ['access', 'operator', 'fee', 'charge', 'pump', 'drinking_water', 'waste', 'recycling_type'];
+const attributes = [
+  'access',
+  'operator',
+  'brand',
+  'fee',
+  'charge',
+  'cuisine',
+  'takeaway',
+  'outdoor_seating',
+  'sport',
+  'surface',
+  'lit',
+  'capacity',
+  'pump',
+  'drinking_water',
+  'waste',
+  'recycling_type',
+];
 
 export function describeService(tags: Tags): OsmPlace | null {
   const name = tags.name?.trim();
@@ -31,7 +53,9 @@ export function describeService(tags: Tags): OsmPlace | null {
   for (const [key, types] of Object.entries(groups)) {
     const value = tags[key];
     if (!value || !Object.hasOwn(types, value)) continue;
-    return { name, category: types[value]!, attributes: pickTags(tags, attributes) };
+    const base = types[value]!;
+    const category = base.startsWith('food.') && /\bchop[ -]?bar\b/i.test(name) ? 'food.chop_bar' : base;
+    return { name, category, attributes: pickTags(tags, attributes) };
   }
   return null;
 }
@@ -39,7 +63,7 @@ export function describeService(tags: Tags): OsmPlace | null {
 export default defineSource({
   id: 'osm',
   name: 'osm-community-services',
-  description: 'Named water points, wells, recycling and waste points in Ghana from OpenStreetMap',
+  description: 'Named eateries, sports facilities, water and waste services in Ghana from OpenStreetMap',
   license: 'ODbL-1.0',
   baseConfidence: 0.5,
   holdBackWithin: 30,

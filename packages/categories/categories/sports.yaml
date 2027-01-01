@@ -1,0 +1,19 @@
+- id: sports.pitch
+  name: Sports pitch
+  osm: { leisure: pitch }
+  attributes: [sport, surface, access, lit]
+
+- id: sports.gym
+  name: Gym
+  osm: { leisure: fitness_centre }
+  attributes: [sport, access, fee]
+
+- id: sports.centre
+  name: Sports centre
+  osm: { leisure: sports_centre }
+  attributes: [sport, access, fee]
+
+- id: sports.stadium
+  name: Stadium
+  osm: { leisure: stadium }
+  attributes: [sport, capacity]

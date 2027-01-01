@@ -30,15 +30,17 @@ export type Visitor = {
   last_call_at: string;
 };
 export type EmptySearch = {
+  categories: string;
   kind: string;
   district: string | null;
   region: string | null;
-  searched_by: 'name' | 'address' | 'nearby' | 'town' | 'area';
+  searched_by: 'name' | 'address' | 'filters' | 'nearby' | 'town' | 'area';
   searches: number;
   last_at: string;
 };
 export type Review = { suggestions: number; reports: number; oldest_at: string | null };
 export type Usage = {
+  days: Range;
   requests: { today: number; week: number; month: number };
   counting_since: string | null;
   people: { accounts: number; new_accounts: number; keys: number; new_keys: number };
@@ -53,7 +55,6 @@ export type Usage = {
   review: Review;
 };
 
-/** Null when the person signed in is not the owner. */
 export async function fetchUsage(days: Range): Promise<Usage | null> {
   const response = await fetch(`${API_URL}/v1/admin/usage?days=${days}`, { credentials: 'include' });
   if (response.status === 404) return null;
@@ -80,7 +81,6 @@ export function ago(value: string | null, now = Date.now()): string {
   return shortDate(value);
 }
 
-/** The next round number at or above `value`, for the top of a chart. */
 export function roundUp(value: number): number {
   const size = 10 ** Math.floor(Math.log10(Math.max(value, 4)));
   return [1, 2, 4, 6, 8, 10].map((step) => step * size).find((top) => top >= value) ?? 10 * size;

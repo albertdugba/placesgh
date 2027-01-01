@@ -14,6 +14,11 @@ describe('emptySearchOf', () => {
     expect(search?.categories).toBe('health.clinic,health.polyclinic');
   });
 
+  it('marks searches narrowed by extra filters, which may not mean missing data', () => {
+    expect(emptySearchOf({}, { category: 'health.hospital', attributeIn: { ownership: ['mission'] } })?.searchedBy).toBe('filters');
+    expect(emptySearchOf({}, { category: 'health.hospital', attributeIn: {} })?.searchedBy).toBe('area');
+  });
+
   it('ignores the end of a list and checks for recent changes', () => {
     expect(emptySearchOf({ cursor: 'abc' }, {})).toBeNull();
     expect(emptySearchOf({ updated_since: '2027-01-01' }, {})).toBeNull();

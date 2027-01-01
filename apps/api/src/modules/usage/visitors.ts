@@ -1,15 +1,22 @@
-import { createTally, laterOf } from './tally';
+import { createTally, dayOf, laterOf } from './tally';
 
-/** One finished request from someone without a key. */
 export type VisitorEvent = { visitor: string; ip: string; status: number };
 
-/** Everything one visitor sent in a day. */
-export type VisitorTotal = { day: string; visitor: string; ip: string; requests: number; rateLimited: number; lastAt: Date };
+export type VisitorTotal = {
+  day: string;
+  visitor: string;
+  ip: string;
+  requests: number;
+  rateLimited: number;
+  lastAt: Date;
+};
+
+const MAX_VISITORS_PER_DAY = 20_000;
 
 const keyOf = ({ day, visitor }: VisitorTotal) => `${day}|${visitor}`;
 
 function toTotal({ visitor, ip, status }: VisitorEvent, at: Date): VisitorTotal {
-  return { day: at.toISOString().slice(0, 10), visitor, ip, requests: 1, rateLimited: status === 429 ? 1 : 0, lastAt: at };
+  return { day: dayOf(at), visitor, ip, requests: 1, rateLimited: status === 429 ? 1 : 0, lastAt: at };
 }
 
 function combine(a: VisitorTotal, b: VisitorTotal): VisitorTotal {
@@ -22,6 +29,6 @@ function combine(a: VisitorTotal, b: VisitorTotal): VisitorTotal {
 }
 
 export function createVisitorCounter(save: (totals: VisitorTotal[]) => Promise<void>) {
-  const { add, flush } = createTally({ keyOf, combine, save });
+  const { add, flush } = createTally({ keyOf, combine, save, maxPerDay: MAX_VISITORS_PER_DAY });
   return { record: (event: VisitorEvent, at = new Date()) => add(toTotal(event, at)), flush };
 }

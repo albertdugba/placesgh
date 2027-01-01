@@ -16,7 +16,6 @@ export const countEmptySearch = emptySearches.record;
 
 const logFailure = (error: unknown) => console.error('Saving API usage failed; trying again later.', error);
 
-/** A failed save keeps its counts for the next one. */
 export async function saveUsage() {
   await Promise.all([usage, visitors, emptySearches].map((counter) => counter.flush().catch(logFailure)));
 }

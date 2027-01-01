@@ -6,7 +6,6 @@ import * as service from './service';
 
 const daysSchema = z.coerce.number().pipe(z.union([z.literal(7), z.literal(30), z.literal(90)]));
 
-/** Left out of the public docs: only the owner can call it. */
 export const usageRoutes = createRouter();
 
 usageRoutes.get('/', requireAdmin(), async (c) => {

@@ -4,6 +4,7 @@ import { RateLimiterMemory, RateLimiterRedis, RateLimiterRes } from 'rate-limite
 import { env } from '../env';
 import { clientIp } from '../lib/client-ip';
 import { errorBody } from '../lib/errors';
+import { networkAddress } from '../lib/network-address';
 import { redis } from '../lib/redis';
 import type { ApiKeyContext, Tier } from './require-api-key';
 
@@ -60,13 +61,11 @@ function tooMany(error: unknown): error is RateLimiterRes {
 const userIdentity = (userId: string) => `user:${userId}`;
 
 function identityOf(c: Context, apiKey: ApiKeyContext | undefined): string {
-  return apiKey ? userIdentity(apiKey.userId) : `ip:${clientIp(c)}`;
+  return apiKey ? userIdentity(apiKey.userId) : `ip:${networkAddress(clientIp(c))}`;
 }
 
-/** What a free key allows, shared by all the keys of a person. */
 export const FREE_LIMITS = { per_minute: PER_MINUTE.free, per_day: PER_DAY.free };
 
-/** How much of the day's limit a person has used. Their day starts at their first call and lasts 24 hours. */
 export async function dailyUse(userId: string): Promise<{ used: number; resets_in_s: number | null }> {
   const current = await perDay.free.get(userIdentity(userId));
   if (!current) return { used: 0, resets_in_s: null };

@@ -286,7 +286,6 @@ export const placeAddressReview = pgTable(
   (t) => [primaryKey({ columns: [t.placeId, t.candidate, t.source] })],
 );
 
-/** Requests per hour, added up by key, endpoint and status. Holds no addresses, searches or locations. */
 export const apiUsage = pgTable(
   'api_usage',
   {
@@ -302,7 +301,6 @@ export const apiUsage = pgTable(
   (t) => [primaryKey({ columns: [t.hour, t.keyId, t.userId, t.route, t.status] })],
 );
 
-/** Requests per day from people without a key. Private: `ip` is personal data, and is cleared after 30 days. `visitor` is its scrambled form. */
 export const apiVisitors = pgTable(
   'api_visitors',
   {
@@ -316,7 +314,6 @@ export const apiVisitors = pgTable(
   (t) => [primaryKey({ columns: [t.day, t.visitor] })],
 );
 
-/** Searches per day that found nothing. Holds the kind of place and area asked for, never the words or location. */
 export const apiEmptySearches = pgTable(
   'api_empty_searches',
   {

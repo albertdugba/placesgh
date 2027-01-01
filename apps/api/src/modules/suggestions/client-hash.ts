@@ -7,9 +7,8 @@ import { clientIp } from '../../lib/client-ip';
 
 const SALT = env.SUGGESTION_SALT ?? randomBytes(16).toString('hex');
 
-export function clientHash(c: Context): string {
-  return createHash('sha256')
-    .update(`${SALT}:${clientIp(c)}`)
-    .digest('hex')
-    .slice(0, 32);
+export function hashAddress(address: string): string {
+  return createHash('sha256').update(`${SALT}:${address}`).digest('hex').slice(0, 32);
 }
+
+export const clientHash = (c: Context) => hashAddress(clientIp(c));

@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { locate } from './locate';
 
 describe('locate', () => {
-  it('finds the country and network, also for IPv4 written as IPv6', async () => {
+  it('finds the country and network, also for an IPv6 network', async () => {
     expect((await locate('102.176.1.1')).country).toBe('Ghana');
-    expect(await locate('::ffff:8.8.8.8')).toEqual({ country: 'United States', network: 'Google LLC' });
+    expect(await locate('2001:4860:4860:0::/64')).toEqual({ country: 'United States', network: 'Google LLC' });
   });
 
   it('answers nothing for private, missing and unreadable addresses', async () => {

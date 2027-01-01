@@ -1,9 +1,7 @@
 import { createTally, laterOf } from './tally';
 
-/** One finished request. */
 export type UsageEvent = { keyId: string; userId: string; route: string; status: number; ms: number };
 
-/** Every request in one hour that shares a key, endpoint and status. */
 export type UsageTotal = Omit<UsageEvent, 'ms'> & { hour: Date; requests: number; totalMs: number; lastAt: Date };
 
 const HOUR_MS = 3_600_000;

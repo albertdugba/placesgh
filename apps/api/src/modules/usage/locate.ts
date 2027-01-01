@@ -2,7 +2,6 @@ import { createRequire } from 'node:module';
 import { BlockList, isIP } from 'node:net';
 import { type AsnResponse, type CountryResponse, open, type Reader } from 'maxmind';
 
-/** Where an address is registered: its country, and the company that runs its network. */
 export type Origin = { country: string | null; network: string | null };
 
 type CountryRow = CountryResponse & { country_code?: string };
@@ -10,7 +9,7 @@ type Lists = { countries: Reader<CountryRow>; networks: Reader<AsnResponse> };
 
 const require = createRequire(import.meta.url);
 const countryNames = new Intl.DisplayNames(['en'], { type: 'region' });
-const IPV4_IN_IPV6 = /^::ffff:/i;
+const NOWHERE: Origin = { country: null, network: null };
 
 const PRIVATE_RANGES = [
   ['10.0.0.0', 8],
@@ -42,13 +41,26 @@ async function openLists(): Promise<Lists> {
   return { countries, networks };
 }
 
-/** Looks addresses up in lists on this machine, so none is sent to anyone. Opens the lists on first use. */
-export async function locate(ip: string | null): Promise<Origin> {
-  const address = ip?.replace(IPV4_IN_IPV6, '') ?? '';
-  if (!isPublic(address)) return { country: null, network: null };
-
+async function readLists(): Promise<Lists | null> {
   lists ??= openLists();
-  const { countries, networks } = await lists;
+
+  try {
+    return await lists;
+  } catch (error) {
+    lists = null;
+    console.error('Opening the IP location lists failed; showing addresses without a location.', error);
+    return null;
+  }
+}
+
+export async function locate(ip: string | null): Promise<Origin> {
+  const address = ip?.split('/')[0] ?? '';
+  if (!isPublic(address)) return NOWHERE;
+
+  const opened = await readLists();
+  if (!opened) return NOWHERE;
+
+  const { countries, networks } = opened;
   const code = countries.get(address)?.country_code;
 
   return {

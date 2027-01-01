@@ -1,22 +1,29 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { authClient } from '../../lib/auth-client';
 import { signInWithGitHub } from '../../lib/sign-in';
 import { count, fetchUsage, RANGES, type Range, shortDate, type Usage } from '../../lib/usage';
 import DailyChart from './DailyChart';
 import ReviewQueue from './ReviewQueue';
-import { Accounts, Callers, EmptySearches, Endpoints, Failures, Visitors } from './UsageTables';
+import { Callers, Failures } from './Shares';
+import { Accounts, EmptySearches, Endpoints, Visitors } from './UsageTables';
 import '../keys.css';
 import './usage.css';
 
 type View = 'loading' | 'signed-out' | 'not-owner' | 'failed' | 'ready';
 
-async function load(range: Range): Promise<{ view: View; usage: Usage | null }> {
+type Loaded = { view: View; usage: Usage | null };
+
+async function readUsage(range: Range): Promise<Loaded> {
   const { data, error } = await authClient.getSession();
-  if (error) return { view: 'failed', usage: null };
+  if (error) return FAILED;
   if (!data?.session) return { view: 'signed-out', usage: null };
   const usage = await fetchUsage(range);
   return { view: usage ? 'ready' : 'not-owner', usage };
 }
+
+const FAILED: Loaded = { view: 'failed', usage: null };
+
+const load = (range: Range) => readUsage(range).catch(() => FAILED);
 
 function Figure({ label, value, note }: { label: string; value: number; note?: string }) {
   return (
@@ -37,55 +44,44 @@ function Message({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
-export default function UsageDashboard() {
-  const [range, setRange] = useState<Range>(30);
-  const [view, setView] = useState<View>('loading');
-  const [usage, setUsage] = useState<Usage | null>(null);
+function Failed({ onRetry }: { onRetry: () => void }) {
+  return (
+    <Message title="We couldn't load usage">
+      <button className="btn primary" type="button" onClick={onRetry}>
+        Try again
+      </button>
+    </Message>
+  );
+}
 
-  const refresh = useCallback(async () => {
-    const result = await load(range).catch(() => ({ view: 'failed' as const, usage: null }));
-    setView(result.view);
-    setUsage(result.usage);
-  }, [range]);
+function NotOwner() {
+  return (
+    <Message title="This page is private">
+      <p className="keys-state-sub">The account you're signed in with can't open it.</p>
+    </Message>
+  );
+}
 
-  useEffect(() => {
-    refresh();
-  }, [refresh]);
+function SignIn() {
+  const [hasFailed, setHasFailed] = useState(false);
 
-  if (view === 'loading') return <div className="keys-state">Loading…</div>;
+  return (
+    <Message title="Sign in to see usage">
+      <button
+        className="btn primary"
+        type="button"
+        onClick={() => signInWithGitHub(window.location.href).catch(() => setHasFailed(true))}
+      >
+        Continue with GitHub
+      </button>
+      {hasFailed ? <p className="keys-state-error">We couldn't reach GitHub. Try again.</p> : null}
+    </Message>
+  );
+}
 
-  if (view === 'signed-out') {
-    return (
-      <Message title="Sign in to see usage">
-        <button
-          className="btn primary"
-          type="button"
-          onClick={() => signInWithGitHub(window.location.href).catch(() => setView('failed'))}
-        >
-          Continue with GitHub
-        </button>
-      </Message>
-    );
-  }
+type ReportProps = { usage: Usage; range: Range; onRange: (range: Range) => void };
 
-  if (view === 'not-owner') {
-    return (
-      <Message title="This page is private">
-        <p className="keys-state-sub">The account you're signed in with can't open it.</p>
-      </Message>
-    );
-  }
-
-  if (view === 'failed' || !usage) {
-    return (
-      <Message title="We couldn't load usage">
-        <button className="btn primary" type="button" onClick={refresh}>
-          Try again
-        </button>
-      </Message>
-    );
-  }
-
+function Report({ usage, range, onRange }: ReportProps) {
   const { requests, people } = usage;
 
   return (
@@ -102,8 +98,8 @@ export default function UsageDashboard() {
         <Figure label="Requests today" value={requests.today} />
         <Figure label="Last 7 days" value={requests.week} />
         <Figure label="Last 30 days" value={requests.month} />
-        <Figure label="Accounts" value={people.accounts} note={`${count(people.new_accounts)} new in ${range} days`} />
-        <Figure label="Active keys" value={people.keys} note={`${count(people.new_keys)} new in ${range} days`} />
+        <Figure label="Accounts" value={people.accounts} note={`${count(people.new_accounts)} new in ${usage.days} days`} />
+        <Figure label="Active keys" value={people.keys} note={`${count(people.new_keys)} new in ${usage.days} days`} />
       </dl>
 
       <ReviewQueue review={usage.review} />
@@ -111,7 +107,7 @@ export default function UsageDashboard() {
       <fieldset className="usage-range">
         <legend>Show the last</legend>
         {RANGES.map((days) => (
-          <button key={days} type="button" aria-pressed={days === range} onClick={() => setRange(days)}>
+          <button key={days} type="button" aria-pressed={days === range} onClick={() => onRange(days)}>
             {days} days
           </button>
         ))}
@@ -151,8 +147,8 @@ export default function UsageDashboard() {
       <section>
         <h2>Without a key</h2>
         <p className="usage-note">
-          {count(usage.visitors.total)} different visitors in {range} days, {count(usage.visitors.today)} today. Addresses are removed
-          after 30 days; after that you'll see a code instead.
+          {count(usage.visitors.total)} different visitors in {usage.days} days, {count(usage.visitors.today)} today. Addresses are
+          removed after 30 days; after that you'll see a code instead.
         </p>
         <Visitors visitors={usage.visitors.top} />
         <p className="usage-credit">
@@ -166,4 +162,26 @@ export default function UsageDashboard() {
       </section>
     </div>
   );
+}
+
+export default function UsageDashboard() {
+  const [request, setRequest] = useState<{ range: Range }>({ range: 30 });
+  const [{ view, usage }, setLoaded] = useState<Loaded>({ view: 'loading', usage: null });
+
+  useEffect(() => {
+    let isCurrent = true;
+    load(request.range).then((loaded) => {
+      if (isCurrent) setLoaded(loaded);
+    });
+    return () => {
+      isCurrent = false;
+    };
+  }, [request]);
+
+  if (view === 'loading') return <div className="keys-state">Loading…</div>;
+  if (view === 'signed-out') return <SignIn />;
+  if (view === 'not-owner') return <NotOwner />;
+  if (!usage) return <Failed onRetry={() => setRequest({ ...request })} />;
+
+  return <Report usage={usage} range={request.range} onRange={(range) => setRequest({ range })} />;
 }

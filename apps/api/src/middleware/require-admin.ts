@@ -9,7 +9,6 @@ export function isAdmin(user: SignedIn | undefined, adminEmails: string[]): bool
   return Boolean(user?.emailVerified && adminEmails.includes(user.email.toLowerCase()));
 }
 
-/** Answers 404 to everyone else, so the page doesn't announce itself. */
 export const requireAdmin = () =>
   createMiddleware(async (c, next) => {
     const session = await auth.api.getSession({ headers: c.req.raw.headers });

@@ -4,6 +4,7 @@ import { importLocalities } from './areas/localities';
 import { cleanUpTask } from './clean-up';
 import { ingestSource } from './ingest-source';
 import { publicPlacesTask } from './public-places';
+import { reviewedBatchTask } from './reviewed-batch';
 import { sources } from './sources';
 import type { Task } from './task';
 
@@ -20,6 +21,7 @@ export const tasks: Record<string, Task> = {
   },
   'clean-up-2026-12': cleanUpTask,
   'public-places-2027-01': publicPlacesTask,
+  'reviewed-places-2027-01': reviewedBatchTask,
   ...sourceTasks,
 };
 

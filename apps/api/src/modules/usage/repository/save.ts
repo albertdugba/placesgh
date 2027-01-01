@@ -1,11 +1,13 @@
-import { apiEmptySearches, apiUsage, apiVisitors } from '@placesgh/db';
+import { apiEmptySearches, apiSources, apiUsage, apiVisitors } from '@placesgh/db';
 import { sql } from 'drizzle-orm';
 import { db } from '../../../lib/db';
 import type { UsageTotal } from '../counter';
 import type { EmptySearchTotal } from '../empty-searches';
+import type { SourceTotal } from '../sources';
 import type { VisitorTotal } from '../visitors';
 
 const KEEP_VISITORS_DAYS = 90;
+const KEEP_SOURCES_DAYS = 90;
 const KEEP_IPS_DAYS = 30;
 
 export async function addUsage(totals: UsageTotal[]) {
@@ -32,6 +34,19 @@ export async function addVisitors(totals: VisitorTotal[]) {
         requests: sql`${apiVisitors.requests} + excluded.requests`,
         rateLimited: sql`${apiVisitors.rateLimited} + excluded.rate_limited`,
         lastAt: sql`greatest(${apiVisitors.lastAt}, excluded.last_at)`,
+      },
+    });
+}
+
+export async function addSources(totals: SourceTotal[]) {
+  await db
+    .insert(apiSources)
+    .values(totals)
+    .onConflictDoUpdate({
+      target: [apiSources.day, apiSources.userId, apiSources.source, apiSources.country],
+      set: {
+        requests: sql`${apiSources.requests} + excluded.requests`,
+        lastAt: sql`greatest(${apiSources.lastAt}, excluded.last_at)`,
       },
     });
 }
@@ -63,4 +78,8 @@ export async function forgetOldIps() {
 
 export async function forgetOldVisitors() {
   await db.execute(sql`DELETE FROM api_visitors WHERE day <= (now() AT TIME ZONE 'UTC')::date - ${KEEP_VISITORS_DAYS}::int`);
+}
+
+export async function forgetOldSources() {
+  await db.execute(sql`DELETE FROM api_sources WHERE day <= (now() AT TIME ZONE 'UTC')::date - ${KEEP_SOURCES_DAYS}::int`);
 }

@@ -48,17 +48,19 @@ async function traffic(since: string) {
 }
 
 async function audience(since: string) {
-  const [people, accounts, visitors, topVisitors] = await Promise.all([
+  const [people, accounts, visitors, topVisitors, sources] = await Promise.all([
     repo.people(since),
     repo.accounts(since),
     repo.countVisitors(since),
     repo.topVisitors(since),
+    repo.sources(since),
   ]);
 
   return {
     people,
     limits: FREE_LIMITS,
     accounts: await Promise.all(accounts.map(withDailyUse)),
+    sources: [...sources],
     visitors: { ...visitors, top: await Promise.all(topVisitors.map(withOrigin)) },
   };
 }

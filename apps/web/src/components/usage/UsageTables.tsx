@@ -6,6 +6,7 @@ import {
   type Endpoint,
   type Limits,
   resetsIn,
+  type Source,
   shortDate,
   type Visitor,
 } from '../../lib/usage';
@@ -73,6 +74,21 @@ export function Visitors({ visitors }: { visitors: Visitor[] }) {
       empty="Nobody has called without a key yet."
     />
   );
+}
+
+const ownerOf = ({ account, user_id }: Source) => account ?? (user_id === 'none' ? 'No key' : 'Deleted account');
+const sourceKey = (source: Source) => [source.user_id, source.source, source.country].join('|');
+
+const SOURCE_COLUMNS: Column<Source>[] = [
+  { title: 'Website or app', cell: (source) => <strong>{source.source}</strong> },
+  { title: 'Who', cell: ownerOf },
+  { title: 'Country', cell: (source) => source.country || 'Unknown' },
+  { title: 'Requests', isNumber: true, cell: (source) => count(source.requests) },
+  { title: 'Last call', cell: (source) => ago(source.last_call_at) },
+];
+
+export function Sources({ sources }: { sources: Source[] }) {
+  return <DataTable columns={SOURCE_COLUMNS} rows={sources} keyOf={sourceKey} empty="No calls from other websites or apps yet." />;
 }
 
 const SEARCHED_BY: Record<EmptySearch['searched_by'], string> = {

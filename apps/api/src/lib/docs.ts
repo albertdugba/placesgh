@@ -1,17 +1,21 @@
 import { PUBLIC_API_URL } from '../env';
 
 export const API_DESCRIPTION = `
-Open data on **places in Ghana**: schools from crèche to university, churches and
-mosques, banks, savings & loans and microfinance companies, ATMs and forex bureaus,
-hospitals, clinics and pharmacies, police and
-fire stations, government offices and courts, hotels and tourist sites, network service
-centres, markets and malls, coworking spaces, innovation hubs and event venues, fuel
-stations, student hostels, arts centres, theatres and cinemas, parks and community
-centres, across all **16 regions**, **261 districts** and **9,000+ towns and neighbourhoods**.
+Search Ghana’s schools, clinics, public offices and other places across all 16 regions.
+Start with a collection when you know the type of place, or use \`/v1/places\` to search across categories.
 
-PlacesGH maps **places and institutions**, not infrastructure. Roads, bridges, dams and
-utility works are out of scope, so landmarks like the Akosombo Dam or Adomi Bridge won't
-appear here — though the hotels, schools and offices around them do.
+## Choose a request
+
+| I want to… | Try this |
+|---|---|
+| Find nearby pharmacies | \`/v1/pharmacies?near=5.6216,-0.1735&radius=2000\` |
+| Find a school by name | \`/v1/schools?q=Prempeh\` |
+| Look up a recorded digital address | \`/v1/places?digital_address=AKW-169-5134\` |
+| Find a passport office | \`/v1/government?agency=passport\` |
+| Find NHIS or SSNIT offices | \`/v1/government?agency=nhia,ssnit\` |
+
+Open an endpoint in the sidebar to inspect its response or send a request.
+The previews show saved examples. Live results depend on published records.
 
 ## Authentication
 
@@ -27,7 +31,28 @@ also saves your IP address with your session. We don't save the words or exact
 locations in your searches. When a search finds nothing, we count the kind of place, region and
 district asked for.
 
-## Try it
+## Follow a place from search to detail
+
+\`\`\`bash
+# Search by name, then use the stable id from data[0]
+curl "${PUBLIC_API_URL}/v1/schools?q=Prempeh"
+curl "${PUBLIC_API_URL}/v1/places/gh_pl_ye3vf4rk7j2g"
+\`\`\`
+
+The list returns \`data\` and \`next_cursor\`. The detail request returns one place
+with \`sources\` so you can check its origin and licence.
+
+| To build… | Read these fields |
+|---|---|
+| A search result | \`display_name\`, \`address\` and \`distance_m\` (metres when using \`near\`) |
+| A map | \`location\` for the pin, \`directions_url\` for navigation |
+| A contact card | \`contacts.phones\`, \`contacts.website\` and \`opening_hours\` |
+| A service directory | \`services[].id\`, \`appointment_required\` and \`booking_url\` on each service |
+| A gallery | \`images\` with licence and attribution, or \`image\` for the primary photo |
+
+Optional details can be absent. Treat a missing service, phone or schedule as unknown.
+
+## More searches
 
 \`\`\`bash
 # ATMs near Accra Mall
@@ -80,15 +105,26 @@ core parameters, so you only learn them once:
 
 | Parameter | Example | What it does |
 |---|---|---|
+| \`service\` | \`blood_donation\` | Only places that list this service. Few places list services so far |
 | \`near\` | \`5.6037,-0.1870\` | Places near a point, closest first, with \`distance_m\` |
 | \`radius\` | \`5000\` | Search radius in metres for \`near\` (default 2,000, max 50,000) |
 | \`q\` | \`achimota\` | Search by name, tolerant of typos |
 | \`region\` | \`ashanti\` | Region slug or id (\`GH-AH\`) |
 | \`district\` | \`kumasi-metropolitan\` | District slug or id |
 | \`locality\` / \`neighbourhood\` | \`gh_lc_…\` | A town or neighbourhood, from \`/v1/localities?q=\` |
-| \`postcode\` | \`GA183\` | Exact postcode across all categories, also accepts GA-183 |
-| \`digital_address\` | \`GA-183-8164\` | The place at a GhanaPostGPS address, with or without dashes |
+| \`postcode\` | \`AKW169\` | Exact postcode across all categories, also accepts AKW-169 |
+| \`digital_address\` | \`AKW-169-5134\` | The place at a GhanaPostGPS address, with or without dashes |
 | \`limit\`, \`cursor\` | \`50\` | Paging: pass \`next_cursor\` back as \`cursor\` |
+
+## Find a government office
+
+\`\`\`bash
+curl "${PUBLIC_API_URL}/v1/government?agency=nhia"
+curl "${PUBLIC_API_URL}/v1/government?agency=nia,ssnit"
+\`\`\`
+
+Check \`contacts.phones[].scope\` before labelling a number as a branch line.
+A missing scope means we don't know whether it's the branch or a shared line.
 
 ## Every place tells you where it is and how sure we are
 
@@ -106,8 +142,8 @@ Use \`digital_address\` to find places recorded at a specific address. Use \`pos
 for the wider postal area. Keep leading zeros when you build a query.
 
 \`\`\`bash
-curl "${PUBLIC_API_URL}/v1/places?digital_address=GA-183-8164"
-curl "${PUBLIC_API_URL}/v1/schools?postcode=GA183"
+curl "${PUBLIC_API_URL}/v1/places?digital_address=AKW-169-5134"
+curl "${PUBLIC_API_URL}/v1/schools?postcode=AKW169"
 \`\`\`
 
 A place can have a postcode even when its digital address is missing. PlacesGH

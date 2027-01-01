@@ -108,6 +108,10 @@ export const DOCS_CSS = `
   background: url("${LOGO_ON_LIGHT}") no-repeat left center;
   background-size: 1.3rem;
 }
+/* Keep collapsed groups on the page background. */
+.light-mode .section-container.tag-section-collapsed {
+  background-color: transparent;
+}
 .section-header h1, .section-header h2, h1.section-header-label, .introduction-section h1 {
   font-weight: 800 !important;
   font-stretch: 85%;

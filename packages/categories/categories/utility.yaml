@@ -1,0 +1,11 @@
+- id: utility.electricity
+  name: Electricity service centre
+  attributes: [operator, provider, payment_methods, contacts, services, opening_hours, images]
+
+- id: utility.water
+  name: Water service centre
+  attributes: [operator, provider, payment_methods, contacts, services, opening_hours, images]
+
+- id: utility.payment_point
+  name: Utility payment point
+  attributes: [operator, provider, payment_methods, contacts, services, opening_hours, images]

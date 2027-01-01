@@ -53,3 +53,22 @@
   name: Playground
   osm: { leisure: playground }
   attributes: [access, fee, surface, operator]
+
+- id: civic.water_point
+  name: Water point
+  description: Water collection and refill points. Check the water quality locally before drinking.
+  attributes: [drinking_water, operator, fee, pump]
+
+- id: civic.water_well
+  name: Well or borehole
+  osm: { man_made: water_well }
+  attributes: [drinking_water, operator, pump]
+
+- id: civic.recycling
+  name: Recycling point
+  osm: { amenity: recycling }
+  attributes: [operator, recycling_type]
+
+- id: civic.waste_collection
+  name: Waste collection point
+  attributes: [operator, waste, access]

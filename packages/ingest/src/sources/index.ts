@@ -2,6 +2,7 @@ import type { Source } from '../define-source';
 import community from './community';
 import mohHealthFacilities from './moh-health-facilities';
 import osmCivic from './osm-civic';
+import osmCommunityServices from './osm-community-services';
 import osmEducation from './osm-education';
 import osmEveryday from './osm-everyday';
 import osmFinance from './osm-finance';
@@ -24,6 +25,7 @@ export const sources: Source[] = [
   osmWorkspaces,
   osmFuel,
   osmCivic,
+  osmCommunityServices,
   osmEveryday,
   overturePlaces,
   overtureWorship,

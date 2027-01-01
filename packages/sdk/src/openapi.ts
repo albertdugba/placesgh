@@ -48,6 +48,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Match a listed service ID, e.g. blood_donation. */
+                    service?: string;
                     /** @description Only places that have a photo (`has_image=true`). */
                     has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
@@ -78,7 +80,10 @@ export interface paths {
                          *           "id": "gh_pl_ye3vf4rk7j2g",
                          *           "name": "Prempeh College",
                          *           "display_name": "Prempeh College",
-                         *           "alt_names": [],
+                         *           "alt_names": [
+                         *             "Amanfuo",
+                         *             "PC"
+                         *           ],
                          *           "category": "education.school.shs",
                          *           "location": {
                          *             "lat": 6.7045963,
@@ -105,9 +110,38 @@ export interface paths {
                          *             }
                          *           },
                          *           "address": "Sofoline, Kumasi, Ashanti",
-                         *           "digital_address": null,
+                         *           "digital_address": "AKW-169-5134",
+                         *           "digital_address_center": {
+                         *             "lat": 6.704589753803151,
+                         *             "lng": -1.646095229825572
+                         *           },
+                         *           "bounds": {
+                         *             "north": 6.70461223671863,
+                         *             "south": 6.70456729592152,
+                         *             "east": -1.64607292658371,
+                         *             "west": -1.64611784234791
+                         *           },
+                         *           "postcode": "AKW169",
                          *           "plus_code": "6CRWP933+RH",
                          *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=6.7045963,-1.6460801",
+                         *           "contacts": {
+                         *             "phones": [
+                         *               {
+                         *                 "number": "+233 24 317 4491"
+                         *               }
+                         *             ],
+                         *             "emails": [
+                         *               "prempehshs@ges.gov.gh"
+                         *             ]
+                         *           },
+                         *           "images": [
+                         *             {
+                         *               "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Prempeh%20College%20Alumni%20Group%20UK.jpeg?width=1024",
+                         *               "source": "wikidata",
+                         *               "license": "CC BY-SA 4.0",
+                         *               "attribution": "King Gorazo / Wikimedia Commons"
+                         *             }
+                         *           ],
                          *           "attributes": {
                          *             "email": [
                          *               "prempehshs@ges.gov.gh"
@@ -131,7 +165,7 @@ export interface paths {
                          *           "verification": "unverified",
                          *           "confidence": 0.6,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-24T14:30:37.100Z",
+                         *           "updated_at": "2026-12-31T00:30:17.945Z",
                          *           "distance_m": null
                          *         }
                          *       ],
@@ -200,6 +234,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Match a listed service ID, e.g. blood_donation. */
+                    service?: string;
                     /** @description Only places that have a photo (`has_image=true`). */
                     has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
@@ -227,55 +263,63 @@ export interface paths {
                          * @example {
                          *       "data": [
                          *         {
-                         *           "id": "gh_pl_d74qygk0spr7",
-                         *           "name": "Otumfuo Osei Tutu II Hostel",
-                         *           "display_name": "Otumfuo Osei Tutu II Hostel",
-                         *           "alt_names": [
-                         *             "SRC Hostel"
-                         *           ],
+                         *           "id": "gh_pl_046zhcjeceyk",
+                         *           "name": "Jodok Hostel",
+                         *           "display_name": "Jodok Hostel",
+                         *           "alt_names": [],
                          *           "category": "education.hostel",
                          *           "location": {
-                         *             "lat": 6.6812327,
-                         *             "lng": -1.5714033
+                         *             "lat": 5.1125536,
+                         *             "lng": -1.2917781
                          *           },
                          *           "area": {
                          *             "region": {
-                         *               "id": "GH-AH",
-                         *               "name": "Ashanti"
+                         *               "id": "GH-CP",
+                         *               "name": "Central"
                          *             },
                          *             "district": {
-                         *               "id": "gh_ds_hbb01r51cdaa",
-                         *               "name": "Oforikrom Municipal District",
-                         *               "type": "municipal"
+                         *               "id": "gh_ds_44bw7y7p7mvy",
+                         *               "name": "Cape Coast Metropolitan District",
+                         *               "type": "metropolitan"
                          *             },
                          *             "locality": {
-                         *               "id": "gh_lc_pd8cxp7t1182",
-                         *               "name": "Kumasi",
+                         *               "id": "gh_lc_nvkj29yaq7s1",
+                         *               "name": "Cape Coast",
                          *               "type": "city"
                          *             },
                          *             "neighbourhood": {
-                         *               "id": "gh_lc_3a3c7v46vv0j",
-                         *               "name": "Bomso"
+                         *               "id": "gh_lc_gpb1jqsfww3v",
+                         *               "name": "Apewosika"
                          *             }
                          *           },
-                         *           "address": "Chapel link, Bomso, Kumasi, Ashanti",
-                         *           "digital_address": null,
-                         *           "plus_code": "6CRWMCJH+FC",
-                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=6.6812327,-1.5714033",
+                         *           "address": "Apewosika, Cape Coast, Central",
+                         *           "digital_address": "CC-193-3921",
+                         *           "digital_address_center": {
+                         *             "lat": 5.112551585043617,
+                         *             "lng": -1.291799746712963
+                         *           },
+                         *           "bounds": {
+                         *             "north": 5.11257417086996,
+                         *             "south": 5.11252912716189,
+                         *             "east": -1.29177737853491,
+                         *             "west": -1.29182229429912
+                         *           },
+                         *           "postcode": "CC193",
+                         *           "plus_code": "6CQW4P75+27",
+                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.1125536,-1.2917781",
+                         *           "opening_hours": "05:00-24:00",
                          *           "attributes": {
-                         *             "street": "Chapel link",
-                         *             "operator": "Kwame Nkrumah University of Science and Technology, Kumasi",
                          *             "wheelchair": "no",
+                         *             "opening_hours": "05:00-24:00",
                          *             "internet_access": "wlan",
-                         *             "air_conditioning": "no",
-                         *             "internet_access:fee": "yes"
+                         *             "internet_access:fee": "customers"
                          *           },
                          *           "image": null,
                          *           "status": "active",
                          *           "verification": "unverified",
                          *           "confidence": 0.5,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-29T10:41:33.144Z",
+                         *           "updated_at": "2026-12-31T00:30:17.945Z",
                          *           "distance_m": null
                          *         }
                          *       ],
@@ -348,6 +392,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Match a listed service ID, e.g. blood_donation. */
+                    service?: string;
                     /** @description Only places that have a photo (`has_image=true`). */
                     has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
@@ -405,9 +451,28 @@ export interface paths {
                          *             }
                          *           },
                          *           "address": "Adum, Kumasi, Ashanti",
-                         *           "digital_address": null,
+                         *           "digital_address": "AK-018-5692",
+                         *           "digital_address_center": {
+                         *             "lat": 6.693714227812677,
+                         *             "lng": -1.623412769406219
+                         *           },
+                         *           "bounds": {
+                         *             "north": 6.69373670952305,
+                         *             "south": 6.69369176993106,
+                         *             "east": -1.6233904656602,
+                         *             "west": -1.6234353814244
+                         *           },
+                         *           "postcode": "AK018",
                          *           "plus_code": "6CRWM9VG+FJ",
                          *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=6.6937257,-1.6234282",
+                         *           "images": [
+                         *             {
+                         *               "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Wesley%20Methodist%20Cathedral%2C%20Kumasi%2C%20Ghana.jpg?width=1024",
+                         *               "source": "wikidata",
+                         *               "license": "CC BY-SA 3.0",
+                         *               "attribution": "ZSM / Wikimedia Commons"
+                         *             }
+                         *           ],
                          *           "attributes": {
                          *             "religion": "christian",
                          *             "wikidata": "Q386380",
@@ -424,7 +489,7 @@ export interface paths {
                          *           "verification": "unverified",
                          *           "confidence": 0.55,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-24T00:40:48.277Z",
+                         *           "updated_at": "2026-12-31T00:30:17.945Z",
                          *           "distance_m": null
                          *         }
                          *       ],
@@ -491,6 +556,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Match a listed service ID, e.g. blood_donation. */
+                    service?: string;
                     /** @description Only places that have a photo (`has_image=true`). */
                     has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
@@ -550,9 +617,27 @@ export interface paths {
                          *             }
                          *           },
                          *           "address": "Dagbandabo Fong, Tamale, Northern",
-                         *           "digital_address": null,
+                         *           "digital_address": "NT-0007-7369",
+                         *           "digital_address_center": {
+                         *             "lat": 9.401791589884734,
+                         *             "lng": -0.841114752601287
+                         *           },
+                         *           "bounds": {
+                         *             "north": 9.4018140478466,
+                         *             "south": 9.40176913200335,
+                         *             "east": -0.841092600502251,
+                         *             "west": -0.841137516266456
+                         *           },
+                         *           "postcode": "NT0007",
                          *           "plus_code": "6CXXC525+PH",
                          *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=9.401801,-0.8411023",
+                         *           "contacts": {
+                         *             "phones": [
+                         *               {
+                         *                 "number": "+233240462537"
+                         *               }
+                         *             ]
+                         *           },
                          *           "attributes": {
                          *             "phone": "+233240462537",
                          *             "religion": "muslim"
@@ -562,7 +647,7 @@ export interface paths {
                          *           "verification": "corroborated",
                          *           "confidence": 0.75,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-21T22:29:07.363Z",
+                         *           "updated_at": "2026-12-31T00:30:17.945Z",
                          *           "distance_m": 227
                          *         }
                          *       ],
@@ -629,6 +714,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Match a listed service ID, e.g. blood_donation. */
+                    service?: string;
                     /** @description Only places that have a photo (`has_image=true`). */
                     has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
@@ -688,9 +775,35 @@ export interface paths {
                          *             }
                          *           },
                          *           "address": "Zongo Lane, Korle Dudor, Accra, Greater Accra",
-                         *           "digital_address": null,
+                         *           "digital_address": "GA-140-2008",
+                         *           "digital_address_center": {
+                         *             "lat": 5.548611482317471,
+                         *             "lng": -0.214674789296385
+                         *           },
+                         *           "bounds": {
+                         *             "north": 5.54863400764915,
+                         *             "south": 5.54858902443581,
+                         *             "east": -0.214652437135547,
+                         *             "west": -0.214697352899752
+                         *           },
+                         *           "postcode": "GA140",
                          *           "plus_code": "6CQXGQXP+C4",
                          *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.5486113,-0.2146632",
+                         *           "contacts": {
+                         *             "phones": [
+                         *               {
+                         *                 "number": "+233 30 267 8243"
+                         *               },
+                         *               {
+                         *                 "number": "+233 30 267 8245"
+                         *               }
+                         *             ],
+                         *             "emails": [
+                         *               "ecobankenquiries@ecobank.com"
+                         *             ],
+                         *             "website": "https://ecobank.com/gh/"
+                         *           },
+                         *           "opening_hours": "Mo-Fr 08:30-16:00; Sa 09:00-14:00; PH off",
                          *           "attributes": {
                          *             "brand": "Ecobank",
                          *             "email": [
@@ -710,7 +823,7 @@ export interface paths {
                          *           "verification": "unverified",
                          *           "confidence": 0.6,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-29T10:42:08.659Z",
+                         *           "updated_at": "2026-12-31T00:30:17.945Z",
                          *           "distance_m": null
                          *         }
                          *       ],
@@ -777,6 +890,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Match a listed service ID, e.g. blood_donation. */
+                    service?: string;
                     /** @description Only places that have a photo (`has_image=true`). */
                     has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
@@ -836,9 +951,32 @@ export interface paths {
                          *             }
                          *           },
                          *           "address": "Tetteh Quarshie Interchange, Shiashie, La-Dade-Kotopon, Greater Accra",
-                         *           "digital_address": null,
+                         *           "digital_address": "GL-152-4345",
+                         *           "digital_address_center": {
+                         *             "lat": 5.622240026193683,
+                         *             "lng": -0.173217536099419
+                         *           },
+                         *           "bounds": {
+                         *             "north": 5.62226254060284,
+                         *             "south": 5.622217568312,
+                         *             "east": -0.173195186774361,
+                         *             "west": -0.173240102538566
+                         *           },
+                         *           "postcode": "GL152",
                          *           "plus_code": "6CQXJRCG+WP",
                          *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.6222561,-0.1732067",
+                         *           "contacts": {
+                         *             "phones": [
+                         *               {
+                         *                 "number": "+233 30 242 9150"
+                         *               }
+                         *             ],
+                         *             "emails": [
+                         *               "service.excellence.GH@absa.africa"
+                         *             ],
+                         *             "website": "https://www.absa.com.gh"
+                         *           },
+                         *           "opening_hours": "24/7",
                          *           "attributes": {
                          *             "brand": "Absa",
                          *             "email": [
@@ -857,7 +995,7 @@ export interface paths {
                          *           "verification": "unverified",
                          *           "confidence": 0.6,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-29T10:42:07.140Z",
+                         *           "updated_at": "2026-12-31T00:30:48.234Z",
                          *           "distance_m": 79
                          *         }
                          *       ],
@@ -922,6 +1060,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Match a listed service ID, e.g. blood_donation. */
+                    service?: string;
                     /** @description Only places that have a photo (`has_image=true`). */
                     has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
@@ -979,9 +1119,23 @@ export interface paths {
                          *             }
                          *           },
                          *           "address": "Sawaba, Ayawaso West, Greater Accra",
-                         *           "digital_address": null,
+                         *           "digital_address": "G4-007-6142",
+                         *           "digital_address_center": null,
+                         *           "bounds": null,
+                         *           "postcode": "G4007",
                          *           "plus_code": "6CQXHRR9+7C",
                          *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.5906416,-0.1813762",
+                         *           "contacts": {
+                         *             "phones": [
+                         *               {
+                         *                 "number": "+233 24 842 5604"
+                         *               }
+                         *             ],
+                         *             "emails": [
+                         *               "giosapforexbureaulimited@gmail.com"
+                         *             ],
+                         *             "website": "https://www.giosap.com/"
+                         *           },
                          *           "attributes": {
                          *             "email": [
                          *               "giosapforexbureaulimited@gmail.com"
@@ -997,7 +1151,7 @@ export interface paths {
                          *           "verification": "unverified",
                          *           "confidence": 0.6,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-29T10:42:06.742Z",
+                         *           "updated_at": "2026-12-29T20:01:56.552Z",
                          *           "distance_m": null
                          *         }
                          *       ],
@@ -1064,6 +1218,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Match a listed service ID, e.g. blood_donation. */
+                    service?: string;
                     /** @description Only places that have a photo (`has_image=true`). */
                     has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
@@ -1121,9 +1277,28 @@ export interface paths {
                          *             }
                          *           },
                          *           "address": "Nii Sentse Street, Accra New Town, Accra, Greater Accra",
-                         *           "digital_address": null,
+                         *           "digital_address": "G3-045-9629",
+                         *           "digital_address_center": {
+                         *             "lat": 5.585540434565623,
+                         *             "lng": -0.206769613378755
+                         *           },
+                         *           "bounds": {
+                         *             "north": 5.58556295438106,
+                         *             "south": 5.58551797668394,
+                         *             "east": -0.206747262635473,
+                         *             "west": -0.206792178399678
+                         *           },
+                         *           "postcode": "G3045",
                          *           "plus_code": "6CQXHQPV+68",
                          *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.5855485,-0.2067484",
+                         *           "contacts": {
+                         *             "phones": [
+                         *               {
+                         *                 "number": "+233244279058"
+                         *               }
+                         *             ]
+                         *           },
+                         *           "opening_hours": "Mo-Fr 09:00-17:00",
                          *           "attributes": {
                          *             "phone": [
                          *               "+233244279058"
@@ -1137,7 +1312,7 @@ export interface paths {
                          *           "verification": "unverified",
                          *           "confidence": 0.6,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-26T15:16:42.038Z",
+                         *           "updated_at": "2026-12-31T00:29:41.463Z",
                          *           "distance_m": null
                          *         }
                          *       ],
@@ -1211,6 +1386,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Match a listed service ID, e.g. blood_donation. */
+                    service?: string;
                     /** @description Only places that have a photo (`has_image=true`). */
                     has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
@@ -1241,7 +1418,9 @@ export interface paths {
                          *           "id": "gh_pl_jcxb392b38zb",
                          *           "name": "Komfo Anokye Teaching Hospital",
                          *           "display_name": "Komfo Anokye Teaching Hospital",
-                         *           "alt_names": [],
+                         *           "alt_names": [
+                         *             "KATH"
+                         *           ],
                          *           "category": "health.hospital",
                          *           "location": {
                          *             "lat": 6.6967953,
@@ -1268,9 +1447,23 @@ export interface paths {
                          *             }
                          *           },
                          *           "address": "Adum, Kumasi, Ashanti",
-                         *           "digital_address": null,
+                         *           "digital_address": "AK-035-1461",
+                         *           "digital_address_center": {
+                         *             "lat": 6.696815071246956,
+                         *             "lng": -1.629790807779598
+                         *           },
+                         *           "bounds": {
+                         *             "north": 6.69683755329848,
+                         *             "south": 6.69679261336535,
+                         *             "east": -1.6297685041773,
+                         *             "west": -1.62981341994151
+                         *           },
+                         *           "postcode": "AK035",
                          *           "plus_code": "6CRWM9WC+P3",
                          *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=6.6967953,-1.6297951",
+                         *           "contacts": {
+                         *             "website": "http://www.kathhsp.org"
+                         *           },
                          *           "attributes": {
                          *             "website": "http://www.kathhsp.org",
                          *             "wikidata": "Q6428308",
@@ -1285,7 +1478,7 @@ export interface paths {
                          *           "verification": "corroborated",
                          *           "confidence": 0.73,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-22T15:20:33.337Z",
+                         *           "updated_at": "2026-12-31T00:30:48.234Z",
                          *           "distance_m": 920
                          *         }
                          *       ],
@@ -1324,7 +1517,7 @@ export interface paths {
         /**
          * Clinics, health centres and CHPS
          * @description Everything below a hospital: clinics and health centres, polyclinics, CHPS compounds,
-         *     maternity homes, dental and eye clinics, and diagnostic laboratories.
+         *     maternity homes, dental and eye clinics, laboratories, imaging, dialysis and blood donation centres.
          *     Filter with `type=chps` or several: `type=clinic,polyclinic`.
          *
          *     Combine with `near=lat,lng` (closest first), `q` (name search), and area filters (`region`, `district`, `locality`, `neighbourhood`).
@@ -1332,7 +1525,7 @@ export interface paths {
         get: {
             parameters: {
                 query?: {
-                    /** @description One or more of: clinic, polyclinic, chps, maternity, dental, eye, laboratory. */
+                    /** @description One or more of: blood_donation, dialysis, imaging, clinic, polyclinic, chps, maternity, dental, eye, laboratory. */
                     type?: string;
                     /** @description Who runs it, comma-separated: `government` (Ghana Health Service, assemblies), `mission` (CHAG: church and Islamic hospitals), `quasi_government` (police, military, university, SSNIT), `private`. Only facilities whose ownership is known match; `attributes.ownership_from` says whether it came from an OpenStreetMap tag (`tag`), the Ministry of Health list (`moh_list`) or the name (`name`). */
                     ownership?: string;
@@ -1356,6 +1549,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Match a listed service ID, e.g. blood_donation. */
+                    service?: string;
                     /** @description Only places that have a photo (`has_image=true`). */
                     has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
@@ -1410,7 +1605,18 @@ export interface paths {
                          *             "neighbourhood": null
                          *           },
                          *           "address": "Pong Tamale, Northern",
-                         *           "digital_address": null,
+                         *           "digital_address": "NV-0554-2078",
+                         *           "digital_address_center": {
+                         *             "lat": 9.680691912988115,
+                         *             "lng": -0.830020540210201
+                         *           },
+                         *           "bounds": {
+                         *             "north": 9.68071438044522,
+                         *             "south": 9.68066945510675,
+                         *             "east": -0.829998406743624,
+                         *             "west": -0.830043322507829
+                         *           },
+                         *           "postcode": "NV0554",
                          *           "plus_code": "6CXXM5J9+7X",
                          *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=9.6806869,-0.8300194",
                          *           "attributes": {
@@ -1422,7 +1628,7 @@ export interface paths {
                          *           "verification": "unverified",
                          *           "confidence": 0.55,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-21T16:31:50.259Z",
+                         *           "updated_at": "2026-12-31T00:30:48.234Z",
                          *           "distance_m": null
                          *         }
                          *       ],
@@ -1490,6 +1696,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Match a listed service ID, e.g. blood_donation. */
+                    service?: string;
                     /** @description Only places that have a photo (`has_image=true`). */
                     has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
@@ -1547,7 +1755,18 @@ export interface paths {
                          *             }
                          *           },
                          *           "address": "Airport West, Ayawaso West, Greater Accra",
-                         *           "digital_address": null,
+                         *           "digital_address": "G4-154-4821",
+                         *           "digital_address_center": {
+                         *             "lat": 5.616663411186126,
+                         *             "lng": -0.181976110335502
+                         *           },
+                         *           "bounds": {
+                         *             "north": 5.6166859264108,
+                         *             "south": 5.61664095330448,
+                         *             "east": -0.18195376079433,
+                         *             "west": -0.181998676558535
+                         *           },
+                         *           "postcode": "G4154",
                          *           "plus_code": "6CQXJR89+M6",
                          *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.6166671,-0.181997",
                          *           "attributes": {},
@@ -1556,7 +1775,7 @@ export interface paths {
                          *           "verification": "unverified",
                          *           "confidence": 0.55,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-21T16:07:12.342Z",
+                         *           "updated_at": "2026-12-31T00:29:41.463Z",
                          *           "distance_m": 1088
                          *         }
                          *       ],
@@ -1626,6 +1845,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Match a listed service ID, e.g. blood_donation. */
+                    service?: string;
                     /** @description Only places that have a photo (`has_image=true`). */
                     has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
@@ -1683,18 +1904,27 @@ export interface paths {
                          *             }
                          *           },
                          *           "address": "Airport City, La-Dade-Kotopon, Greater Accra",
-                         *           "digital_address": null,
+                         *           "digital_address": "GL-136-6716",
+                         *           "digital_address_center": {
+                         *             "lat": 5.607443785111037,
+                         *             "lng": -0.176631134751933
+                         *           },
+                         *           "bounds": {
+                         *             "north": 5.60746630168894,
+                         *             "south": 5.60742132722938,
+                         *             "east": -0.176608784853938,
+                         *             "west": -0.176653700618143
+                         *           },
+                         *           "postcode": "GL136",
                          *           "plus_code": "6CQXJR4F+X8",
                          *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.6074516,-0.1766364",
-                         *           "attributes": {
-                         *             "phone": "+233302773906"
-                         *           },
+                         *           "attributes": {},
                          *           "image": null,
                          *           "status": "active",
-                         *           "verification": "corroborated",
-                         *           "confidence": 0.75,
+                         *           "verification": "unverified",
+                         *           "confidence": 0.55,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-23T17:46:45.905Z",
+                         *           "updated_at": "2026-12-31T00:30:48.234Z",
                          *           "distance_m": 1221
                          *         }
                          *       ],
@@ -1742,7 +1972,7 @@ export interface paths {
         get: {
             parameters: {
                 query?: {
-                    /** @description One or more of: assembly, ministry, office, post_office, prison. */
+                    /** @description One or more of: nhis, nia, passport, ssnit, gra, birth_death_registry, assembly, ministry, office, post_office, prison. */
                     type?: string;
                     /** @description One or more agencies, comma-separated. */
                     agency?: string;
@@ -1766,6 +1996,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Match a listed service ID, e.g. blood_donation. */
+                    service?: string;
                     /** @description Only places that have a photo (`has_image=true`). */
                     has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
@@ -1823,7 +2055,18 @@ export interface paths {
                          *             }
                          *           },
                          *           "address": "Ridge, Accra, Greater Accra",
-                         *           "digital_address": null,
+                         *           "digital_address": "GR-053-1204",
+                         *           "digital_address_center": {
+                         *             "lat": 5.561926218915936,
+                         *             "lng": -0.192576232797531
+                         *           },
+                         *           "bounds": {
+                         *             "north": 5.56194874225181,
+                         *             "south": 5.56190376103428,
+                         *             "east": -0.192553881146702,
+                         *             "west": -0.192598796910907
+                         *           },
+                         *           "postcode": "GR053",
                          *           "plus_code": "6CQXHR64+QX",
                          *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.5619149,-0.192567",
                          *           "attributes": {
@@ -1834,7 +2077,7 @@ export interface paths {
                          *           "verification": "unverified",
                          *           "confidence": 0.55,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-21T16:17:29.528Z",
+                         *           "updated_at": "2026-12-31T00:30:48.234Z",
                          *           "distance_m": null
                          *         }
                          *       ],
@@ -1903,6 +2146,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Match a listed service ID, e.g. blood_donation. */
+                    service?: string;
                     /** @description Only places that have a photo (`has_image=true`). */
                     has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
@@ -1960,11 +2205,29 @@ export interface paths {
                          *             }
                          *           },
                          *           "address": "Accra Central, Accra, Greater Accra",
-                         *           "digital_address": null,
+                         *           "digital_address": "GA-183-3939",
+                         *           "digital_address_center": {
+                         *             "lat": 5.545507624282886,
+                         *             "lng": -0.204838237054232
+                         *           },
+                         *           "bounds": {
+                         *             "north": 5.54553015008074,
+                         *             "south": 5.54548516640122,
+                         *             "east": -0.204815884774659,
+                         *             "west": -0.204860800538864
+                         *           },
+                         *           "postcode": "GA183",
                          *           "plus_code": "6CQXGQWW+63",
                          *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.545502,-0.2048258",
+                         *           "images": [
+                         *             {
+                         *               "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Supreme%20Court%20of%20Ghana.jpg?width=1024",
+                         *               "source": "wikidata",
+                         *               "license": "CC BY-SA 2.0",
+                         *               "attribution": "Guido Sohne from Accra, Ghana / Wikimedia Commons"
+                         *             }
+                         *           ],
                          *           "attributes": {
-                         *             "phone": "+233302667706",
                          *             "wikidata": "Q1513611",
                          *             "court_level": "supreme"
                          *           },
@@ -1975,10 +2238,10 @@ export interface paths {
                          *             "attribution": "Guido Sohne from Accra, Ghana / Wikimedia Commons"
                          *           },
                          *           "status": "active",
-                         *           "verification": "corroborated",
-                         *           "confidence": 0.75,
+                         *           "verification": "unverified",
+                         *           "confidence": 0.55,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-24T00:40:27.884Z",
+                         *           "updated_at": "2026-12-31T00:30:48.234Z",
                          *           "distance_m": null
                          *         }
                          *       ],
@@ -2048,6 +2311,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Match a listed service ID, e.g. blood_donation. */
+                    service?: string;
                     /** @description Only places that have a photo (`has_image=true`). */
                     has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
@@ -2104,28 +2369,40 @@ export interface paths {
                          *               "name": "Ministerial Area"
                          *             }
                          *           },
-                         *           "address": "66 Gamel Abdel Nasser Road, Ministerial Area, Accra, Greater Accra",
-                         *           "digital_address": null,
+                         *           "address": "Ministerial Area, Accra, Greater Accra",
+                         *           "digital_address": "GR-110-2223",
+                         *           "digital_address_center": {
+                         *             "lat": 5.553784507598623,
+                         *             "lng": -0.196618651887991
+                         *           },
+                         *           "bounds": {
+                         *             "north": 5.55380703215409,
+                         *             "south": 5.55376204971695,
+                         *             "east": -0.19659629992515,
+                         *             "west": -0.196641215689355
+                         *           },
+                         *           "postcode": "GR110",
                          *           "plus_code": "6CQXHR33+G9",
                          *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.5537864,-0.1966239",
+                         *           "contacts": {
+                         *             "phones": [
+                         *               {
+                         *                 "number": "+233 242 436000"
+                         *               }
+                         *             ],
+                         *             "website": "https://www.kempinski.com/en/accra/hotel-gold-coast-city/"
+                         *           },
                          *           "attributes": {
                          *             "brand": "Kempinski",
-                         *             "email": [
-                         *               "reservations.accra@kempinski.com"
-                         *             ],
-                         *             "phone": [
-                         *               "+233 242 436000"
-                         *             ],
-                         *             "street": "Gamel Abdel Nasser Road",
-                         *             "website": "https://www.kempinski.com/en/accra/hotel-gold-coast-city/",
-                         *             "house_number": "66"
+                         *             "phone": "+233 242 436000",
+                         *             "website": "https://www.kempinski.com/en/accra/hotel-gold-coast-city/"
                          *           },
                          *           "image": null,
                          *           "status": "active",
                          *           "verification": "unverified",
                          *           "confidence": 0.55,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-26T15:16:42.038Z",
+                         *           "updated_at": "2026-12-31T00:30:48.234Z",
                          *           "distance_m": null
                          *         }
                          *       ],
@@ -2199,6 +2476,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Match a listed service ID, e.g. blood_donation. */
+                    service?: string;
                     /** @description Only places that have a photo (`has_image=true`). */
                     has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
@@ -2253,9 +2532,20 @@ export interface paths {
                          *             "neighbourhood": null
                          *           },
                          *           "address": "Cape Coast, Central",
-                         *           "digital_address": null,
+                         *           "digital_address": "CC-023-7124",
+                         *           "digital_address_center": null,
+                         *           "bounds": null,
+                         *           "postcode": "CC023",
                          *           "plus_code": "6CQW4Q35+FJ",
                          *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.1036866,-1.2409744",
+                         *           "images": [
+                         *             {
+                         *               "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cape%20Coast%20Castle%2C%20Cape%20Coast%2C%20Ghana.JPG?width=1024",
+                         *               "source": "wikidata",
+                         *               "license": "CC BY-SA 3.0",
+                         *               "attribution": "Rjruiziii / Wikimedia Commons"
+                         *             }
+                         *           ],
                          *           "attributes": {
                          *             "heritage": "1",
                          *             "wikidata": "Q1254826",
@@ -2271,7 +2561,7 @@ export interface paths {
                          *           "verification": "unverified",
                          *           "confidence": 0.55,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-24T00:22:38.701Z",
+                         *           "updated_at": "2026-12-29T20:01:56.552Z",
                          *           "distance_m": null
                          *         }
                          *       ],
@@ -2342,6 +2632,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Match a listed service ID, e.g. blood_donation. */
+                    service?: string;
                     /** @description Only places that have a photo (`has_image=true`). */
                     has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
@@ -2372,7 +2664,9 @@ export interface paths {
                          *           "id": "gh_pl_1y27g2vsp32p",
                          *           "name": "MTN Service Centre",
                          *           "display_name": "MTN Service Centre",
-                         *           "alt_names": [],
+                         *           "alt_names": [
+                         *             "MTN Office - 37 Shell"
+                         *           ],
                          *           "category": "telecom.service_centre",
                          *           "location": {
                          *             "lat": 5.5944459,
@@ -2398,19 +2692,33 @@ export interface paths {
                          *               "name": "Airport City"
                          *             }
                          *           },
-                         *           "address": "Liberation Road, Airport City, Ayawaso West, Greater Accra",
+                         *           "address": "Airport City, Ayawaso West, Greater Accra",
                          *           "digital_address": "G4-007-8127",
+                         *           "digital_address_center": {
+                         *             "lat": 5.594445888507015,
+                         *             "lng": -0.180493890975606
+                         *           },
+                         *           "bounds": {
+                         *             "north": 5.59446840700255,
+                         *             "south": 5.59442343062534,
+                         *             "east": -0.180471540575566,
+                         *             "west": -0.180516456339771
+                         *           },
+                         *           "postcode": "G4007",
                          *           "plus_code": "6CQXHRV9+QQ",
                          *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.5944459,-0.1805073",
+                         *           "contacts": {
+                         *             "phones": [
+                         *               {
+                         *                 "number": "+233 24 430 0000"
+                         *               }
+                         *             ],
+                         *             "website": "https://mtn.com.gh/"
+                         *           },
+                         *           "opening_hours": "Mo-Fr 08:00-17:00; Sa 10:00-15:00",
                          *           "attributes": {
                          *             "brand": "MTN",
-                         *             "email": [
-                         *               "customercare.gh@mtn.com"
-                         *             ],
-                         *             "phone": [
-                         *               "+233 24 430 0000"
-                         *             ],
-                         *             "street": "Liberation Road",
+                         *             "phone": "+233 24 430 0000",
                          *             "network": "mtn",
                          *             "website": "https://mtn.com.gh/",
                          *             "operator": "Scancom PLC (MTN Ghana)",
@@ -2421,7 +2729,7 @@ export interface paths {
                          *           "verification": "unverified",
                          *           "confidence": 0.55,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-26T15:16:42.038Z",
+                         *           "updated_at": "2026-12-31T00:29:41.463Z",
                          *           "distance_m": null
                          *         }
                          *       ],
@@ -2489,6 +2797,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Match a listed service ID, e.g. blood_donation. */
+                    service?: string;
                     /** @description Only places that have a photo (`has_image=true`). */
                     has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
@@ -2546,7 +2856,18 @@ export interface paths {
                          *             }
                          *           },
                          *           "address": "Adum, Kumasi, Ashanti",
-                         *           "digital_address": null,
+                         *           "digital_address": "AK-017-6502",
+                         *           "digital_address_center": {
+                         *             "lat": 6.698657612575719,
+                         *             "lng": -1.623008527299297
+                         *           },
+                         *           "bounds": {
+                         *             "north": 6.69868009483088,
+                         *             "south": 6.69863515469411,
+                         *             "east": -1.62298622378235,
+                         *             "west": -1.62303113954656
+                         *           },
+                         *           "postcode": "AK017",
                          *           "plus_code": "6CRWM9XG+FQ",
                          *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=6.6986629,-1.6230163",
                          *           "attributes": {},
@@ -2555,7 +2876,7 @@ export interface paths {
                          *           "verification": "unverified",
                          *           "confidence": 0.55,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-21T19:05:00.778Z",
+                         *           "updated_at": "2026-12-31T00:30:17.945Z",
                          *           "distance_m": null
                          *         }
                          *       ],
@@ -2628,6 +2949,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Match a listed service ID, e.g. blood_donation. */
+                    service?: string;
                     /** @description Only places that have a photo (`has_image=true`). */
                     has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
@@ -2686,10 +3009,32 @@ export interface paths {
                          *               "name": "Baatsona"
                          *             }
                          *           },
-                         *           "address": "14 Otu Adzin Road, Baatsona, Tema West, Greater Accra",
-                         *           "digital_address": null,
+                         *           "address": "Baatsona, Tema West, Greater Accra",
+                         *           "digital_address": "GQ-344-2430",
+                         *           "digital_address_center": {
+                         *             "lat": 5.639553874288861,
+                         *             "lng": -0.093222559378056
+                         *           },
+                         *           "bounds": {
+                         *             "north": 5.639576386182,
+                         *             "south": 5.6395314164072,
+                         *             "east": -0.093200210725311,
+                         *             "west": -0.093245126489516
+                         *           },
+                         *           "postcode": "GQ344",
                          *           "plus_code": "6CQXJWQ4+RP",
                          *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.6395506,-0.0932266",
+                         *           "contacts": {
+                         *             "phones": [
+                         *               {
+                         *                 "number": "0302779757"
+                         *               }
+                         *             ],
+                         *             "emails": [
+                         *               "info@ispacegh.com"
+                         *             ],
+                         *             "website": "https://www.ispacegh.com/"
+                         *           },
                          *           "attributes": {
                          *             "email": [
                          *               "info@ispacegh.com"
@@ -2697,9 +3042,7 @@ export interface paths {
                          *             "phone": [
                          *               "0302779757"
                          *             ],
-                         *             "street": "Otu Adzin Road",
                          *             "website": "https://www.ispacegh.com/",
-                         *             "house_number": "14",
                          *             "internet_access": "wlan"
                          *           },
                          *           "image": null,
@@ -2707,7 +3050,7 @@ export interface paths {
                          *           "verification": "corroborated",
                          *           "confidence": 0.73,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-26T15:16:42.038Z",
+                         *           "updated_at": "2026-12-31T00:30:17.945Z",
                          *           "distance_m": null
                          *         }
                          *       ],
@@ -2774,6 +3117,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Match a listed service ID, e.g. blood_donation. */
+                    service?: string;
                     /** @description Only places that have a photo (`has_image=true`). */
                     has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
@@ -2830,13 +3175,27 @@ export interface paths {
                          *               "name": "Community 4"
                          *             }
                          *           },
-                         *           "address": "Valco Roundabout, Community 4, Tema, Greater Accra",
-                         *           "digital_address": null,
+                         *           "address": "Community 4, Tema, Greater Accra",
+                         *           "digital_address": "GT-041-4406",
+                         *           "digital_address_center": {
+                         *             "lat": 5.660958755315126,
+                         *             "lng": -0.002492714849836
+                         *           },
+                         *           "bounds": {
+                         *             "north": 5.66098126413428,
+                         *             "south": 5.66093629743345,
+                         *             "east": -0.002470367031273,
+                         *             "west": -0.002515282795478
+                         *           },
+                         *           "postcode": "GT041",
                          *           "plus_code": "6CQXMX6X+92",
                          *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.6609386,-0.0024863",
+                         *           "contacts": {
+                         *             "website": "https://fragaoil.com/"
+                         *           },
+                         *           "opening_hours": "24/7",
                          *           "attributes": {
                          *             "brand": "Fraga Oil",
-                         *             "street": "Valco Roundabout",
                          *             "website": "https://fragaoil.com/",
                          *             "operator": "Fraga Oil Company Limited",
                          *             "opening_hours": "24/7"
@@ -2846,7 +3205,7 @@ export interface paths {
                          *           "verification": "unverified",
                          *           "confidence": 0.6,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-26T15:16:42.038Z",
+                         *           "updated_at": "2026-12-31T00:30:17.945Z",
                          *           "distance_m": null
                          *         }
                          *       ],
@@ -2913,6 +3272,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Match a listed service ID, e.g. blood_donation. */
+                    service?: string;
                     /** @description Only places that have a photo (`has_image=true`). */
                     has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
@@ -2969,12 +3330,23 @@ export interface paths {
                          *               "name": "Four Star Estates"
                          *             }
                          *           },
-                         *           "address": "Prempeh II Link, Four Star Estates, Kumasi, Ashanti",
-                         *           "digital_address": null,
+                         *           "address": "Four Star Estates, Kumasi, Ashanti",
+                         *           "digital_address": "AOK-314-7880",
+                         *           "digital_address_center": {
+                         *             "lat": 6.675199530410066,
+                         *             "lng": -1.573017282824593
+                         *           },
+                         *           "bounds": {
+                         *             "north": 6.6752220101252,
+                         *             "south": 6.67517707252846,
+                         *             "east": -1.57299497822222,
+                         *             "west": -1.57303989398643
+                         *           },
+                         *           "postcode": "AOK314",
                          *           "plus_code": "6CRWMCGG+3R",
                          *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=6.6752105,-1.5729983",
+                         *           "opening_hours": "Mo-Sa 09:00-22:00",
                          *           "attributes": {
-                         *             "street": "Prempeh II Link",
                          *             "toilets": "yes",
                          *             "operator": "KNUST",
                          *             "wheelchair": "yes",
@@ -2989,7 +3361,7 @@ export interface paths {
                          *           "verification": "unverified",
                          *           "confidence": 0.6,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-26T15:16:42.038Z",
+                         *           "updated_at": "2026-12-31T00:30:17.945Z",
                          *           "distance_m": null
                          *         }
                          *       ],
@@ -3059,6 +3431,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Match a listed service ID, e.g. blood_donation. */
+                    service?: string;
                     /** @description Only places that have a photo (`has_image=true`). */
                     has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
@@ -3086,45 +3460,54 @@ export interface paths {
                          * @example {
                          *       "data": [
                          *         {
-                         *           "id": "gh_pl_m4rhehb43zr9",
-                         *           "name": "Aburi Botanic Gardens",
-                         *           "display_name": "Aburi Botanic Gardens",
+                         *           "id": "gh_pl_0yx81mx4mvk5",
+                         *           "name": "NTI Park",
+                         *           "display_name": "NTI Park",
                          *           "alt_names": [],
                          *           "category": "civic.park",
                          *           "location": {
-                         *             "lat": 5.8542755,
-                         *             "lng": -0.1768253
+                         *             "lat": 7.5575648,
+                         *             "lng": -1.7139738
                          *           },
                          *           "area": {
                          *             "region": {
-                         *               "id": "GH-EP",
-                         *               "name": "Eastern"
+                         *               "id": "GH-BE",
+                         *               "name": "Bono East"
                          *             },
                          *             "district": {
-                         *               "id": "gh_ds_j8xa9b2rcxws",
-                         *               "name": "Akuapim South District",
-                         *               "type": "district"
+                         *               "id": "gh_ds_fqc4n7k1bk2a",
+                         *               "name": "Nkoranza South Municipal District",
+                         *               "type": "municipal"
                          *             },
                          *             "locality": {
-                         *               "id": "gh_lc_63ya6w014evt",
-                         *               "name": "Aburi",
+                         *               "id": "gh_lc_mzgkfck1msec",
+                         *               "name": "Nkoranza",
                          *               "type": "town"
                          *             },
                          *             "neighbourhood": null
                          *           },
-                         *           "address": "Aburi, Eastern",
-                         *           "digital_address": null,
-                         *           "plus_code": "6CQXVR3F+P7",
-                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.8542755,-0.1768253",
-                         *           "attributes": {
-                         *             "wikidata": "Q4055198"
+                         *           "address": "Nkoranza, Bono East",
+                         *           "digital_address": "TO-0019-4089",
+                         *           "digital_address_center": {
+                         *             "lat": 7.557550587093497,
+                         *             "lng": -1.71396290738409
                          *           },
+                         *           "bounds": {
+                         *             "north": 7.5575731830446,
+                         *             "south": 7.55752812921197,
+                         *             "east": -1.71394064629742,
+                         *             "west": -1.71398556206162
+                         *           },
+                         *           "postcode": "TO0019",
+                         *           "plus_code": "6CVWH75P+2C",
+                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=7.5575648,-1.7139738",
+                         *           "attributes": {},
                          *           "image": null,
                          *           "status": "active",
                          *           "verification": "unverified",
                          *           "confidence": 0.5,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-29T10:41:38.759Z",
+                         *           "updated_at": "2026-12-31T00:30:17.945Z",
                          *           "distance_m": null
                          *         }
                          *       ],
@@ -3190,6 +3573,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Match a listed service ID, e.g. blood_donation. */
+                    service?: string;
                     /** @description Only places that have a photo (`has_image=true`). */
                     has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
@@ -3217,54 +3602,54 @@ export interface paths {
                          * @example {
                          *       "data": [
                          *         {
-                         *           "id": "gh_pl_thdb9ftscptw",
-                         *           "name": "Enchi Community Centre",
-                         *           "display_name": "Enchi Community Centre",
+                         *           "id": "gh_pl_0s9wkr5ev5pm",
+                         *           "name": "Ankwanda Community and Events Centre",
+                         *           "display_name": "Ankwanda Community and Events Centre",
                          *           "alt_names": [],
                          *           "category": "civic.community_centre",
                          *           "location": {
-                         *             "lat": 5.8215243,
-                         *             "lng": -2.8223946
+                         *             "lat": 5.0737621,
+                         *             "lng": -1.3919105
                          *           },
                          *           "area": {
                          *             "region": {
-                         *               "id": "GH-WN",
-                         *               "name": "Western North"
+                         *               "id": "GH-CP",
+                         *               "name": "Central"
                          *             },
                          *             "district": {
-                         *               "id": "gh_ds_k3kxwv2vqk8r",
-                         *               "name": "Aowin Municipal District",
+                         *               "id": "gh_ds_4hkvmh5vjqws",
+                         *               "name": "Komenda/Edina/Eguafo/Abirem Municipal District",
                          *               "type": "municipal"
                          *             },
                          *             "locality": {
-                         *               "id": "gh_lc_68j2h24tv6fx",
-                         *               "name": "Enchi",
-                         *               "type": "town"
+                         *               "id": "gh_lc_d1q47js6t8zv",
+                         *               "name": "Ankwanda",
+                         *               "type": "village"
                          *             },
-                         *             "neighbourhood": {
-                         *               "id": "gh_lc_wjyv0541qs0w",
-                         *               "name": "Akutubo"
-                         *             }
+                         *             "neighbourhood": null
                          *           },
-                         *           "address": "65 Annor Assemah High Street, Akutubo, Aowin, Western North",
-                         *           "digital_address": null,
-                         *           "plus_code": "6CQVR5CH+J2",
-                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.8215243,-2.8223946",
-                         *           "attributes": {
-                         *             "phone": [
-                         *               "+233 24 665 7110"
-                         *             ],
-                         *             "street": "Annor Assemah High Street",
-                         *             "operator": "Aowin Municipal Assembly",
-                         *             "house_number": "65",
-                         *             "opening_hours": "24/7"
+                         *           "address": "Ankwanda, Central",
+                         *           "digital_address": "CK-0240-1060",
+                         *           "digital_address_center": {
+                         *             "lat": 5.0737671715384,
+                         *             "lng": -1.391916986486165
                          *           },
+                         *           "bounds": {
+                         *             "north": 5.07378976144195,
+                         *             "south": 5.07374471365671,
+                         *             "east": -1.39189461694779,
+                         *             "west": -1.39193953271199
+                         *           },
+                         *           "postcode": "CK0240",
+                         *           "plus_code": "6CQW3JF5+G6",
+                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.0737621,-1.3919105",
+                         *           "attributes": {},
                          *           "image": null,
                          *           "status": "active",
                          *           "verification": "unverified",
                          *           "confidence": 0.5,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-29T10:41:35.939Z",
+                         *           "updated_at": "2026-12-31T00:29:41.463Z",
                          *           "distance_m": null
                          *         }
                          *       ],
@@ -3332,6 +3717,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Match a listed service ID, e.g. blood_donation. */
+                    service?: string;
                     /** @description Only places that have a photo (`has_image=true`). */
                     has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
@@ -3388,16 +3775,26 @@ export interface paths {
                          *               "name": "Kwapro"
                          *             }
                          *           },
-                         *           "address": "2 University Avenue, Kwapro, Cape Coast, Central",
-                         *           "digital_address": null,
+                         *           "address": "Kwapro, Cape Coast, Central",
+                         *           "digital_address": "CC-191-2486",
+                         *           "digital_address_center": {
+                         *             "lat": 5.11998372994062,
+                         *             "lng": -1.292473482914173
+                         *           },
+                         *           "bounds": {
+                         *             "north": 5.12000631494875,
+                         *             "south": 5.11996127205889,
+                         *             "east": -1.29245111499799,
+                         *             "west": -1.29249603076219
+                         *           },
+                         *           "postcode": "CC191",
                          *           "plus_code": "6CQW4P95+X2",
                          *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.1199809,-1.2924759",
+                         *           "opening_hours": "24/7",
                          *           "attributes": {
                          *             "fee": "no",
                          *             "access": "yes",
-                         *             "street": "University Avenue",
                          *             "wheelchair": "yes",
-                         *             "house_number": "2",
                          *             "opening_hours": "24/7",
                          *             "changing_table": "no",
                          *             "toilets:disposal": "flush",
@@ -3409,7 +3806,7 @@ export interface paths {
                          *           "verification": "unverified",
                          *           "confidence": 0.6,
                          *           "last_verified_at": null,
-                         *           "updated_at": "2026-12-26T15:16:42.038Z",
+                         *           "updated_at": "2026-12-31T00:30:17.945Z",
                          *           "distance_m": 3
                          *         }
                          *       ],
@@ -3449,6 +3846,7 @@ export interface paths {
          * Search across every type
          * @description Every place in one endpoint. Combine any of:
          *
+         *     - `service=ecg_bill_payment` matches explicit service listings across categories, including bank branches.
          *     - `category=finance.atm`: one category, or a group like `education`
          *     - `near=5.6037,-0.1870&radius=2000`: closest first
          *     - `digital_address=AK-041-1588` matches the address recorded on a place.
@@ -3461,7 +3859,7 @@ export interface paths {
             parameters: {
                 query?: {
                     /** @description A category or a group: `education` matches every school; `finance.atm` only ATMs. */
-                    category?: "business" | "business.coworking" | "business.event_space" | "business.hub" | "civic" | "civic.community_centre" | "civic.library" | "civic.park" | "civic.playground" | "civic.toilet" | "culture" | "culture.arts_centre" | "culture.cinema" | "culture.theatre" | "education" | "education.childcare" | "education.college" | "education.college.education" | "education.college.nursing" | "education.hostel" | "education.school" | "education.school.basic" | "education.school.jhs" | "education.school.kindergarten" | "education.school.primary" | "education.school.shs" | "education.training" | "education.tvet" | "education.university" | "education.university.technical" | "emergency" | "emergency.ambulance" | "emergency.fire_station" | "emergency.police" | "finance" | "finance.atm" | "finance.bank" | "finance.forex_bureau" | "finance.mobile_money" | "government" | "government.assembly" | "government.ministry" | "government.office" | "government.post_office" | "government.prison" | "health" | "health.chemical_seller" | "health.chps" | "health.clinic" | "health.dentist" | "health.eye_clinic" | "health.hospital" | "health.laboratory" | "health.maternity" | "health.pharmacy" | "health.polyclinic" | "justice" | "justice.court" | "religion" | "religion.church" | "religion.mosque" | "religion.other" | "shopping" | "shopping.mall" | "shopping.market" | "shopping.supermarket" | "telecom" | "telecom.service_centre" | "tourism" | "tourism.attraction" | "tourism.beach" | "tourism.guest_house" | "tourism.heritage" | "tourism.hotel" | "tourism.museum" | "tourism.park" | "tourism.resort" | "transport" | "transport.fuel_station" | "transport.lorry_station";
+                    category?: "business" | "business.coworking" | "business.event_space" | "business.hub" | "civic" | "civic.community_centre" | "civic.library" | "civic.park" | "civic.playground" | "civic.recycling" | "civic.toilet" | "civic.waste_collection" | "civic.water_point" | "civic.water_well" | "culture" | "culture.arts_centre" | "culture.cinema" | "culture.theatre" | "education" | "education.childcare" | "education.college" | "education.college.education" | "education.college.nursing" | "education.hostel" | "education.school" | "education.school.basic" | "education.school.jhs" | "education.school.kindergarten" | "education.school.primary" | "education.school.shs" | "education.training" | "education.tvet" | "education.university" | "education.university.technical" | "emergency" | "emergency.ambulance" | "emergency.fire_station" | "emergency.police" | "finance" | "finance.atm" | "finance.bank" | "finance.forex_bureau" | "finance.mobile_money" | "government" | "government.assembly" | "government.birth_death_registry" | "government.gra" | "government.ministry" | "government.nhis" | "government.nia" | "government.office" | "government.passport" | "government.post_office" | "government.prison" | "government.ssnit" | "health" | "health.blood_donation" | "health.chemical_seller" | "health.chps" | "health.clinic" | "health.dentist" | "health.dialysis" | "health.eye_clinic" | "health.hospital" | "health.imaging" | "health.laboratory" | "health.maternity" | "health.pharmacy" | "health.polyclinic" | "justice" | "justice.court" | "religion" | "religion.church" | "religion.mosque" | "religion.other" | "shopping" | "shopping.mall" | "shopping.market" | "shopping.supermarket" | "telecom" | "telecom.service_centre" | "tourism" | "tourism.attraction" | "tourism.beach" | "tourism.guest_house" | "tourism.heritage" | "tourism.hotel" | "tourism.museum" | "tourism.park" | "tourism.resort" | "transport" | "transport.fuel_station" | "transport.lorry_station" | "utility" | "utility.electricity" | "utility.payment_point" | "utility.water";
                     /** @description Search by name. Tolerates typos: `achimota`, `prempe`. */
                     q?: string;
                     /** @description Only places near this point, closest first: `lat,lng`. */
@@ -3482,6 +3880,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Match a listed service ID, e.g. blood_donation. */
+                    service?: string;
                     /** @description Only places that have a photo (`has_image=true`). */
                     has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
@@ -3505,6 +3905,105 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
+                        /**
+                         * @example {
+                         *       "data": [
+                         *         {
+                         *           "id": "gh_pl_ye3vf4rk7j2g",
+                         *           "name": "Prempeh College",
+                         *           "display_name": "Prempeh College",
+                         *           "alt_names": [
+                         *             "Amanfuo",
+                         *             "PC"
+                         *           ],
+                         *           "category": "education.school.shs",
+                         *           "location": {
+                         *             "lat": 6.7045963,
+                         *             "lng": -1.6460801
+                         *           },
+                         *           "area": {
+                         *             "region": {
+                         *               "id": "GH-AH",
+                         *               "name": "Ashanti"
+                         *             },
+                         *             "district": {
+                         *               "id": "gh_ds_qgavs4rvh63t",
+                         *               "name": "Kumasi Metropolitan District",
+                         *               "type": "metropolitan"
+                         *             },
+                         *             "locality": {
+                         *               "id": "gh_lc_pd8cxp7t1182",
+                         *               "name": "Kumasi",
+                         *               "type": "city"
+                         *             },
+                         *             "neighbourhood": {
+                         *               "id": "gh_lc_meq35pvd26d2",
+                         *               "name": "Sofoline"
+                         *             }
+                         *           },
+                         *           "address": "Sofoline, Kumasi, Ashanti",
+                         *           "digital_address": "AKW-169-5134",
+                         *           "digital_address_center": {
+                         *             "lat": 6.704589753803151,
+                         *             "lng": -1.646095229825572
+                         *           },
+                         *           "bounds": {
+                         *             "north": 6.70461223671863,
+                         *             "south": 6.70456729592152,
+                         *             "east": -1.64607292658371,
+                         *             "west": -1.64611784234791
+                         *           },
+                         *           "postcode": "AKW169",
+                         *           "plus_code": "6CRWP933+RH",
+                         *           "directions_url": "https://www.google.com/maps/dir/?api=1&destination=6.7045963,-1.6460801",
+                         *           "contacts": {
+                         *             "phones": [
+                         *               {
+                         *                 "number": "+233 24 317 4491"
+                         *               }
+                         *             ],
+                         *             "emails": [
+                         *               "prempehshs@ges.gov.gh"
+                         *             ]
+                         *           },
+                         *           "images": [
+                         *             {
+                         *               "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Prempeh%20College%20Alumni%20Group%20UK.jpeg?width=1024",
+                         *               "source": "wikidata",
+                         *               "license": "CC BY-SA 4.0",
+                         *               "attribution": "King Gorazo / Wikimedia Commons"
+                         *             }
+                         *           ],
+                         *           "attributes": {
+                         *             "email": [
+                         *               "prempehshs@ges.gov.gh"
+                         *             ],
+                         *             "phone": [
+                         *               "+233 24 317 4491"
+                         *             ],
+                         *             "operator": "Ghana Education Service",
+                         *             "religion": "christian",
+                         *             "wikidata": "Q7240509",
+                         *             "isced:level": "3",
+                         *             "operator:type": "public"
+                         *           },
+                         *           "image": {
+                         *             "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Prempeh%20College%20Alumni%20Group%20UK.jpeg?width=1024",
+                         *             "source": "wikidata",
+                         *             "license": "CC BY-SA 4.0",
+                         *             "attribution": "King Gorazo / Wikimedia Commons"
+                         *           },
+                         *           "status": "active",
+                         *           "verification": "unverified",
+                         *           "confidence": 0.6,
+                         *           "last_verified_at": null,
+                         *           "updated_at": "2026-12-31T00:30:17.945Z",
+                         *           "distance_m": null
+                         *         }
+                         *       ],
+                         *       "next_cursor": null
+                         *     }
+                         */
                         "application/json": components["schemas"]["PlaceList"];
                     };
                 };
@@ -3558,6 +4057,109 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
+                        /**
+                         * @example {
+                         *       "id": "gh_pl_ye3vf4rk7j2g",
+                         *       "name": "Prempeh College",
+                         *       "display_name": "Prempeh College",
+                         *       "alt_names": [
+                         *         "Amanfuo",
+                         *         "PC"
+                         *       ],
+                         *       "category": "education.school.shs",
+                         *       "location": {
+                         *         "lat": 6.7045963,
+                         *         "lng": -1.6460801
+                         *       },
+                         *       "area": {
+                         *         "region": {
+                         *           "id": "GH-AH",
+                         *           "name": "Ashanti"
+                         *         },
+                         *         "district": {
+                         *           "id": "gh_ds_qgavs4rvh63t",
+                         *           "name": "Kumasi Metropolitan District",
+                         *           "type": "metropolitan"
+                         *         },
+                         *         "locality": {
+                         *           "id": "gh_lc_pd8cxp7t1182",
+                         *           "name": "Kumasi",
+                         *           "type": "city"
+                         *         },
+                         *         "neighbourhood": {
+                         *           "id": "gh_lc_meq35pvd26d2",
+                         *           "name": "Sofoline"
+                         *         }
+                         *       },
+                         *       "address": "Sofoline, Kumasi, Ashanti",
+                         *       "digital_address": "AKW-169-5134",
+                         *       "digital_address_center": {
+                         *         "lat": 6.704589753803151,
+                         *         "lng": -1.646095229825572
+                         *       },
+                         *       "bounds": {
+                         *         "north": 6.70461223671863,
+                         *         "south": 6.70456729592152,
+                         *         "east": -1.64607292658371,
+                         *         "west": -1.64611784234791
+                         *       },
+                         *       "postcode": "AKW169",
+                         *       "plus_code": "6CRWP933+RH",
+                         *       "directions_url": "https://www.google.com/maps/dir/?api=1&destination=6.7045963,-1.6460801",
+                         *       "contacts": {
+                         *         "phones": [
+                         *           {
+                         *             "number": "+233 24 317 4491"
+                         *           }
+                         *         ],
+                         *         "emails": [
+                         *           "prempehshs@ges.gov.gh"
+                         *         ]
+                         *       },
+                         *       "images": [
+                         *         {
+                         *           "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Prempeh%20College%20Alumni%20Group%20UK.jpeg?width=1024",
+                         *           "source": "wikidata",
+                         *           "license": "CC BY-SA 4.0",
+                         *           "attribution": "King Gorazo / Wikimedia Commons"
+                         *         }
+                         *       ],
+                         *       "attributes": {
+                         *         "email": [
+                         *           "prempehshs@ges.gov.gh"
+                         *         ],
+                         *         "phone": [
+                         *           "+233 24 317 4491"
+                         *         ],
+                         *         "operator": "Ghana Education Service",
+                         *         "religion": "christian",
+                         *         "wikidata": "Q7240509",
+                         *         "isced:level": "3",
+                         *         "operator:type": "public"
+                         *       },
+                         *       "image": {
+                         *         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Prempeh%20College%20Alumni%20Group%20UK.jpeg?width=1024",
+                         *         "source": "wikidata",
+                         *         "license": "CC BY-SA 4.0",
+                         *         "attribution": "King Gorazo / Wikimedia Commons"
+                         *       },
+                         *       "status": "active",
+                         *       "verification": "unverified",
+                         *       "confidence": 0.6,
+                         *       "last_verified_at": null,
+                         *       "updated_at": "2026-12-31T00:30:17.945Z",
+                         *       "distance_m": null,
+                         *       "sources": [
+                         *         {
+                         *           "source": "osm",
+                         *           "source_id": "way/560833322",
+                         *           "license": "ODbL-1.0",
+                         *           "url": "https://www.openstreetmap.org/way/560833322",
+                         *           "fetched_at": "2026-12-29T11:31:09.454Z"
+                         *         }
+                         *       ]
+                         *     }
+                         */
                         "application/json": components["schemas"]["PlaceDetail"];
                     };
                 };
@@ -3639,7 +4241,7 @@ export interface paths {
         };
         /**
          * Coverage statistics
-         * @description How many places, by category and region. Shows where data is thin.
+         * @description How many places the API lists by default, by category and region. Shows where data is thin.
          */
         get: {
             parameters: {
@@ -4420,53 +5022,96 @@ export interface components {
         };
         /**
          * @example {
-         *       "id": "gh_pl_ne83r7z9s2kq",
-         *       "name": "Fidelity Bank ATM",
-         *       "display_name": "Fidelity Bank ATM",
-         *       "alt_names": [],
-         *       "category": "finance.atm",
+         *       "id": "gh_pl_ye3vf4rk7j2g",
+         *       "name": "Prempeh College",
+         *       "display_name": "Prempeh College",
+         *       "alt_names": [
+         *         "Amanfuo",
+         *         "PC"
+         *       ],
+         *       "category": "education.school.shs",
          *       "location": {
-         *         "lat": 5.546559,
-         *         "lng": -0.2154766
+         *         "lat": 6.7045963,
+         *         "lng": -1.6460801
          *       },
          *       "area": {
          *         "region": {
-         *           "id": "GH-AA",
-         *           "name": "Greater Accra"
+         *           "id": "GH-AH",
+         *           "name": "Ashanti"
          *         },
          *         "district": {
-         *           "id": "gh_ds_q6cpjs91ehrn",
-         *           "name": "Accra Metropolitan District",
+         *           "id": "gh_ds_qgavs4rvh63t",
+         *           "name": "Kumasi Metropolitan District",
          *           "type": "metropolitan"
          *         },
          *         "locality": {
-         *           "id": "gh_lc_kmt11z8kscbq",
-         *           "name": "Accra",
+         *           "id": "gh_lc_pd8cxp7t1182",
+         *           "name": "Kumasi",
          *           "type": "city"
          *         },
          *         "neighbourhood": {
-         *           "id": "gh_lc_ckha142sg6zk",
-         *           "name": "Korle Dudor"
+         *           "id": "gh_lc_meq35pvd26d2",
+         *           "name": "Sofoline"
          *         }
          *       },
-         *       "address": "Korle Dudor, Accra, Greater Accra",
-         *       "digital_address": null,
-         *       "digital_address_center": null,
-         *       "bounds": null,
-         *       "postcode": null,
-         *       "plus_code": "6CQXGQWM+JR",
-         *       "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.546559,-0.2154766",
-         *       "attributes": {
-         *         "brand": "Fidelity Bank",
-         *         "operator": "Fidelity Bank"
+         *       "address": "Sofoline, Kumasi, Ashanti",
+         *       "digital_address": "AKW-169-5134",
+         *       "digital_address_center": {
+         *         "lat": 6.704589753803151,
+         *         "lng": -1.646095229825572
          *       },
-         *       "image": null,
+         *       "bounds": {
+         *         "north": 6.70461223671863,
+         *         "south": 6.70456729592152,
+         *         "east": -1.64607292658371,
+         *         "west": -1.64611784234791
+         *       },
+         *       "postcode": "AKW169",
+         *       "plus_code": "6CRWP933+RH",
+         *       "directions_url": "https://www.google.com/maps/dir/?api=1&destination=6.7045963,-1.6460801",
+         *       "contacts": {
+         *         "phones": [
+         *           {
+         *             "number": "+233 24 317 4491"
+         *           }
+         *         ],
+         *         "emails": [
+         *           "prempehshs@ges.gov.gh"
+         *         ]
+         *       },
+         *       "images": [
+         *         {
+         *           "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Prempeh%20College%20Alumni%20Group%20UK.jpeg?width=1024",
+         *           "source": "wikidata",
+         *           "license": "CC BY-SA 4.0",
+         *           "attribution": "King Gorazo / Wikimedia Commons"
+         *         }
+         *       ],
+         *       "attributes": {
+         *         "email": [
+         *           "prempehshs@ges.gov.gh"
+         *         ],
+         *         "phone": [
+         *           "+233 24 317 4491"
+         *         ],
+         *         "operator": "Ghana Education Service",
+         *         "religion": "christian",
+         *         "wikidata": "Q7240509",
+         *         "isced:level": "3",
+         *         "operator:type": "public"
+         *       },
+         *       "image": {
+         *         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Prempeh%20College%20Alumni%20Group%20UK.jpeg?width=1024",
+         *         "source": "wikidata",
+         *         "license": "CC BY-SA 4.0",
+         *         "attribution": "King Gorazo / Wikimedia Commons"
+         *       },
          *       "status": "active",
          *       "verification": "unverified",
          *       "confidence": 0.6,
          *       "last_verified_at": null,
-         *       "updated_at": "2026-12-21T14:23:12.094Z",
-         *       "distance_m": 456
+         *       "updated_at": "2026-12-31T00:30:17.945Z",
+         *       "distance_m": null
          *     }
          */
         Place: {
@@ -4506,6 +5151,55 @@ export interface components {
             plus_code: string;
             /** @description Opens directions to the pin in Google Maps. */
             directions_url: string;
+            description?: string;
+            contacts?: {
+                phones?: {
+                    number: string;
+                    purpose?: string;
+                    /** @enum {string} */
+                    scope?: "branch" | "national" | "shared";
+                }[];
+                emails?: string[];
+                whatsapp?: string[];
+                /** Format: uri */
+                website?: string;
+                /** Format: uri */
+                booking_url?: string;
+                socials?: {
+                    [key: string]: string;
+                };
+            };
+            images?: {
+                /** Format: uri */
+                url: string;
+                /** @enum {string} */
+                source: "wikimedia" | "wikidata" | "osm" | "mapillary";
+                license: string | null;
+                attribution: string | null;
+                caption?: string;
+                /** Format: uri */
+                thumbnail_url?: string;
+            }[];
+            services?: {
+                id: string;
+                name?: string;
+                /** Format: uri */
+                booking_url?: string;
+                appointment_required?: boolean;
+                /** Format: uri */
+                source_url?: string;
+                /** Format: date-time */
+                last_verified_at?: string;
+            }[];
+            opening_hours?: string | {
+                timezone: string;
+                weekly: {
+                    [key: string]: string[];
+                };
+            };
+            landmark?: string;
+            directions_text?: string;
+            parent_place_id?: string;
             /** @description Category-specific details: `denomination`, `brand`, `operator`, `opening_hours`, `street`, `house_number`… */
             attributes: {
                 [key: string]: unknown;
@@ -4578,53 +5272,96 @@ export interface components {
         };
         /**
          * @example {
-         *       "id": "gh_pl_ne83r7z9s2kq",
-         *       "name": "Fidelity Bank ATM",
-         *       "display_name": "Fidelity Bank ATM",
-         *       "alt_names": [],
-         *       "category": "finance.atm",
+         *       "id": "gh_pl_ye3vf4rk7j2g",
+         *       "name": "Prempeh College",
+         *       "display_name": "Prempeh College",
+         *       "alt_names": [
+         *         "Amanfuo",
+         *         "PC"
+         *       ],
+         *       "category": "education.school.shs",
          *       "location": {
-         *         "lat": 5.546559,
-         *         "lng": -0.2154766
+         *         "lat": 6.7045963,
+         *         "lng": -1.6460801
          *       },
          *       "area": {
          *         "region": {
-         *           "id": "GH-AA",
-         *           "name": "Greater Accra"
+         *           "id": "GH-AH",
+         *           "name": "Ashanti"
          *         },
          *         "district": {
-         *           "id": "gh_ds_q6cpjs91ehrn",
-         *           "name": "Accra Metropolitan District",
+         *           "id": "gh_ds_qgavs4rvh63t",
+         *           "name": "Kumasi Metropolitan District",
          *           "type": "metropolitan"
          *         },
          *         "locality": {
-         *           "id": "gh_lc_kmt11z8kscbq",
-         *           "name": "Accra",
+         *           "id": "gh_lc_pd8cxp7t1182",
+         *           "name": "Kumasi",
          *           "type": "city"
          *         },
          *         "neighbourhood": {
-         *           "id": "gh_lc_ckha142sg6zk",
-         *           "name": "Korle Dudor"
+         *           "id": "gh_lc_meq35pvd26d2",
+         *           "name": "Sofoline"
          *         }
          *       },
-         *       "address": "Korle Dudor, Accra, Greater Accra",
-         *       "digital_address": null,
-         *       "digital_address_center": null,
-         *       "bounds": null,
-         *       "postcode": null,
-         *       "plus_code": "6CQXGQWM+JR",
-         *       "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.546559,-0.2154766",
-         *       "attributes": {
-         *         "brand": "Fidelity Bank",
-         *         "operator": "Fidelity Bank"
+         *       "address": "Sofoline, Kumasi, Ashanti",
+         *       "digital_address": "AKW-169-5134",
+         *       "digital_address_center": {
+         *         "lat": 6.704589753803151,
+         *         "lng": -1.646095229825572
          *       },
-         *       "image": null,
+         *       "bounds": {
+         *         "north": 6.70461223671863,
+         *         "south": 6.70456729592152,
+         *         "east": -1.64607292658371,
+         *         "west": -1.64611784234791
+         *       },
+         *       "postcode": "AKW169",
+         *       "plus_code": "6CRWP933+RH",
+         *       "directions_url": "https://www.google.com/maps/dir/?api=1&destination=6.7045963,-1.6460801",
+         *       "contacts": {
+         *         "phones": [
+         *           {
+         *             "number": "+233 24 317 4491"
+         *           }
+         *         ],
+         *         "emails": [
+         *           "prempehshs@ges.gov.gh"
+         *         ]
+         *       },
+         *       "images": [
+         *         {
+         *           "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Prempeh%20College%20Alumni%20Group%20UK.jpeg?width=1024",
+         *           "source": "wikidata",
+         *           "license": "CC BY-SA 4.0",
+         *           "attribution": "King Gorazo / Wikimedia Commons"
+         *         }
+         *       ],
+         *       "attributes": {
+         *         "email": [
+         *           "prempehshs@ges.gov.gh"
+         *         ],
+         *         "phone": [
+         *           "+233 24 317 4491"
+         *         ],
+         *         "operator": "Ghana Education Service",
+         *         "religion": "christian",
+         *         "wikidata": "Q7240509",
+         *         "isced:level": "3",
+         *         "operator:type": "public"
+         *       },
+         *       "image": {
+         *         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Prempeh%20College%20Alumni%20Group%20UK.jpeg?width=1024",
+         *         "source": "wikidata",
+         *         "license": "CC BY-SA 4.0",
+         *         "attribution": "King Gorazo / Wikimedia Commons"
+         *       },
          *       "status": "active",
          *       "verification": "unverified",
          *       "confidence": 0.6,
          *       "last_verified_at": null,
-         *       "updated_at": "2026-12-21T14:23:12.094Z",
-         *       "distance_m": 456
+         *       "updated_at": "2026-12-31T00:30:17.945Z",
+         *       "distance_m": null
          *     }
          */
         PlaceDetail: components["schemas"]["Place"] & {
@@ -4634,7 +5371,7 @@ export interface components {
         PlaceSource: {
             /** @example osm */
             source: string;
-            /** @example node/13144525310 */
+            /** @example way/560833322 */
             source_id: string;
             /** @example ODbL-1.0 */
             license: string;

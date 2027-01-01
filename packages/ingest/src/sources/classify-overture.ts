@@ -161,6 +161,17 @@ function classifyReligiousOrganization(name: string) {
   return null;
 }
 
+const VENUES = new Map([
+  ['lodging > hotel', 'tourism.hotel'],
+  ['lodging > resort', 'tourism.resort'],
+  ['lodging > private_lodging > guest_house', 'tourism.guest_house'],
+  ['geographic_entities > land_feature > beach', 'tourism.beach'],
+  ['geographic_entities > water_feature > waterfall', 'tourism.attraction'],
+  ['shopping > shopping_mall', 'shopping.mall'],
+  ['shopping > market > farmers_market', 'shopping.market'],
+  ['shopping > second_hand_store > flea_market', 'shopping.market'],
+]);
+
 export function classifyOverture(path: string, name: string): string | null {
   const healthOrFinance = applyRules(HEALTH_AND_FINANCE, path, name);
   if (healthOrFinance !== undefined) return healthOrFinance;
@@ -175,5 +186,5 @@ export function classifyOverture(path: string, name: string): string | null {
   const educationOrPublic = applyRules(EDUCATION_AND_PUBLIC, path, name);
   if (educationOrPublic !== undefined) return educationOrPublic;
 
-  return classifyCoworking(path, name);
+  return classifyCoworking(path, name) ?? VENUES.get(path) ?? null;
 }

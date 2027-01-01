@@ -28,3 +28,27 @@
   description: Ghana Prisons Service facilities
   osm: { amenity: prison }
   attributes: [operator]
+
+- id: government.nhis
+  name: NHIS office
+  attributes: [operator, agency, branch_code, contacts, services, opening_hours, images]
+
+- id: government.nia
+  name: NIA office
+  attributes: [operator, agency, branch_code, contacts, services, opening_hours, images]
+
+- id: government.passport
+  name: Passport application centre
+  attributes: [operator, agency, branch_code, contacts, services, opening_hours, images]
+
+- id: government.ssnit
+  name: SSNIT branch
+  attributes: [operator, agency, branch_code, contacts, services, opening_hours, images]
+
+- id: government.gra
+  name: GRA office
+  attributes: [operator, agency, branch_code, contacts, services, opening_hours, images]
+
+- id: government.birth_death_registry
+  name: Births and deaths registry
+  attributes: [operator, agency, branch_code, contacts, services, opening_hours, images]

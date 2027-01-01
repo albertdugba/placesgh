@@ -24,14 +24,17 @@ type Filters = {
   attributeIn?: Record<string, readonly string[]>;
   denominations?: readonly string[];
   brand?: string;
+  service?: string;
   hasImage?: boolean;
   minConfidence?: number;
 };
 
 const MAX_SEARCHES_PER_DAY = 20_000;
 
-const isNarrowed = ({ attributeIn, denominations, brand, hasImage, minConfidence }: Filters) =>
-  Object.keys(attributeIn ?? {}).length > 0 || Boolean(denominations?.length || brand || hasImage) || minConfidence !== undefined;
+const isNarrowed = ({ attributeIn, denominations, brand, service, hasImage, minConfidence }: Filters) =>
+  Object.keys(attributeIn ?? {}).length > 0 ||
+  Boolean(denominations?.length || brand || service || hasImage) ||
+  minConfidence !== undefined;
 
 function searchedBy(query: Query, filters: Filters): SearchedBy {
   if (query.q) return 'name';

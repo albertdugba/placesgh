@@ -1,0 +1,47 @@
+import { defineSource } from '../define-source';
+import { withoutRepeats } from './osm-everyday';
+import { type OsmPlace, type Tags, toOsmRecords } from './osm-records';
+import { overpassGhana, pickTags } from './overpass';
+
+const groups: Record<string, Record<string, string>> = {
+  amenity: {
+    drinking_water: 'civic.water_point',
+    water_point: 'civic.water_point',
+    water_refill: 'civic.water_point',
+    recycling: 'civic.recycling',
+    waste_disposal: 'civic.waste_collection',
+    waste_transfer_station: 'civic.waste_collection',
+  },
+  man_made: { water_well: 'civic.water_well', water_tap: 'civic.water_point' },
+};
+
+const selectors = Object.entries(groups)
+  .map(([key, types]) => `nwr["${key}"~"^(${Object.keys(types).join('|')})$"]["name"](area.gh);`)
+  .join('\n');
+
+const attributes = ['access', 'operator', 'fee', 'charge', 'pump', 'drinking_water', 'waste', 'recycling_type'];
+
+export function describeService(tags: Tags): OsmPlace | null {
+  const name = tags.name?.trim();
+  if (!name || name.length < 2 || /^(private|no|staff|students|permit|restricted)$/i.test(tags.access ?? '')) return null;
+  if (tags.disused === 'yes' || tags.abandoned === 'yes' || tags.construction === 'yes') return null;
+  if (tags.tourism || tags.healthcare || tags.shop || tags.emergency || tags.public_transport || tags.highway) return null;
+  if (tags.amenity && !Object.hasOwn(groups.amenity!, tags.amenity)) return null;
+
+  for (const [key, types] of Object.entries(groups)) {
+    const value = tags[key];
+    if (!value || !Object.hasOwn(types, value)) continue;
+    return { name, category: types[value]!, attributes: pickTags(tags, attributes) };
+  }
+  return null;
+}
+
+export default defineSource({
+  id: 'osm',
+  name: 'osm-community-services',
+  description: 'Named water points, wells, recycling and waste points in Ghana from OpenStreetMap',
+  license: 'ODbL-1.0',
+  baseConfidence: 0.5,
+  holdBackWithin: 30,
+  fetch: async () => withoutRepeats(toOsmRecords(await overpassGhana(selectors), describeService)),
+});

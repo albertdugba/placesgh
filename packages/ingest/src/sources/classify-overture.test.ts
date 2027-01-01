@@ -25,3 +25,11 @@ describe('classifyOverture business rules', () => {
     assert.equal(classifyOverture(path, name), null);
   });
 });
+
+test('classifies places to stay and shop, and leaves out food, suppliers and couriers', () => {
+  assert.equal(classifyOverture('food_and_drink > restaurant > african_restaurant', 'Adjoa Chop Bar'), null);
+  assert.equal(classifyOverture('lodging > hotel', 'Garden Hotel'), 'tourism.hotel');
+  assert.equal(classifyOverture('shopping > shopping_mall', 'Town Mall'), 'shopping.mall');
+  assert.equal(classifyOverture('services_and_business > hotel_supply_service', 'Hotel Supply'), null);
+  assert.equal(classifyOverture('transportation > courier', 'Courier'), null);
+});

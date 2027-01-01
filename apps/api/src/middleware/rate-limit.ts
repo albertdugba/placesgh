@@ -4,6 +4,7 @@ import { RateLimiterMemory, RateLimiterRedis, RateLimiterRes } from 'rate-limite
 import { env } from '../env';
 import { clientIp } from '../lib/client-ip';
 import { errorBody } from '../lib/errors';
+import { networkAddress } from '../lib/network-address';
 import { redis } from '../lib/redis';
 import type { ApiKeyContext, Tier } from './require-api-key';
 
@@ -57,8 +58,19 @@ function tooMany(error: unknown): error is RateLimiterRes {
   return error instanceof RateLimiterRes;
 }
 
+const userIdentity = (userId: string) => `user:${userId}`;
+
 function identityOf(c: Context, apiKey: ApiKeyContext | undefined): string {
-  return apiKey ? `user:${apiKey.userId}` : `ip:${clientIp(c)}`;
+  return apiKey ? userIdentity(apiKey.userId) : `ip:${networkAddress(clientIp(c))}`;
+}
+
+export const FREE_LIMITS = { per_minute: PER_MINUTE.free, per_day: PER_DAY.free };
+
+export async function dailyUse(userId: string): Promise<{ used: number; resets_in_s: number | null }> {
+  const current = await perDay.free.get(userIdentity(userId));
+  if (!current) return { used: 0, resets_in_s: null };
+
+  return { used: Math.min(current.consumedPoints, PER_DAY.free), resets_in_s: Math.ceil(current.msBeforeNext / 1000) };
 }
 
 export const rateLimit = () =>

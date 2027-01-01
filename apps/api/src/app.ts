@@ -17,6 +17,7 @@ import { limitConcurrency } from './middleware/limit-concurrency';
 import { memoryCache } from './middleware/memory-cache';
 import { publicCache } from './middleware/public-cache';
 import { rateLimit } from './middleware/rate-limit';
+import { recordUsage } from './middleware/record-usage';
 import { requestLog } from './middleware/request-log';
 import { requireApiKey } from './middleware/require-api-key';
 import { areasRoutes } from './modules/areas/routes';
@@ -28,6 +29,7 @@ import { reportsRoutes } from './modules/reports/routes';
 import { webhookRoutes } from './modules/review/webhook';
 import { statsRoutes } from './modules/stats/routes';
 import { suggestionsRoutes } from './modules/suggestions/routes';
+import { usageRoutes } from './modules/usage/routes';
 
 type Router = OpenAPIHono;
 
@@ -47,18 +49,24 @@ const publicCors = cors({
 });
 const authCors = cors({ origin: WEB_ORIGINS, credentials: true });
 
+const SESSION_PATHS = ['/v1/auth', '/v1/admin'];
+const usesSession = (path: string) => SESSION_PATHS.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
+
 function useMiddleware(app: Router) {
   app.use(requestId());
   app.use(requestLog());
   app.use(secureHeaders({ referrerPolicy: 'strict-origin-when-cross-origin' }));
-  app.use('/v1/*', (c, next) => (c.req.path.startsWith('/v1/auth') ? authCors(c, next) : publicCors(c, next)));
-  app.use('/v1/*', (c, next) => (c.req.path.startsWith('/v1/auth') ? next() : requireApiKey()(c, next)));
+  app.use('/v1/*', (c, next) => (usesSession(c.req.path) ? authCors(c, next) : publicCors(c, next)));
+  app.use('/v1/*', (c, next) => (usesSession(c.req.path) ? next() : recordUsage()(c, next)));
+  app.use('/v1/*', (c, next) => (usesSession(c.req.path) ? next() : requireApiKey()(c, next)));
   app.use('/v1/*', rateLimit());
-  app.use('/v1/auth/*', async (c, next) => {
-    await next();
-    c.header('Cache-Control', 'no-store');
-  });
-  app.use('/v1/*', (c, next) => (c.req.path.startsWith('/v1/auth') ? next() : etag()(c, next)));
+  for (const path of SESSION_PATHS) {
+    app.use(`${path}/*`, async (c, next) => {
+      await next();
+      c.header('Cache-Control', 'no-store');
+    });
+  }
+  app.use('/v1/*', (c, next) => (usesSession(c.req.path) ? next() : etag()(c, next)));
   app.use('/v1/*', publicCache());
 
   for (const path of MEMORY_CACHED_PATHS) app.use(path, memoryCache());
@@ -75,6 +83,7 @@ function useRoutes(app: Router) {
   app.route('/v1/categories', categoriesRoutes);
   app.route('/v1/stats', statsRoutes);
   app.route('/v1/suggestions', suggestionsRoutes);
+  app.route('/v1/admin/usage', usageRoutes);
   app.route('/v1', reportsRoutes);
   app.route('/v1', areasRoutes);
 }

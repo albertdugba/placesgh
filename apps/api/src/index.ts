@@ -7,6 +7,7 @@ import { migrateOnStart } from './lib/migrate-on-start';
 import { redis } from './lib/redis';
 import { startOneTimeImports } from './lib/start-one-time-imports';
 import { startSweeping } from './modules/review/publish';
+import { saveUsage, startSavingUsage } from './modules/usage/recorder';
 
 const pathTo = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
@@ -17,11 +18,14 @@ const server = serve({ fetch: createApp().fetch, port: env.PORT }, (info) => {
 });
 
 const stopSweeping = startSweeping();
+const stopSavingUsage = startSavingUsage();
 const stopImports = startOneTimeImports(pathTo('../../../packages/ingest'));
 
 async function shutDown() {
   stopSweeping();
   stopImports();
+  stopSavingUsage();
+  await saveUsage();
   await closeDb();
   await redis?.quit().catch(() => {});
   process.exit(0);

@@ -8,7 +8,7 @@ const site = process.env.PUBLIC_SITE_URL ?? 'https://placesgh.dev';
 
 export default defineConfig({
   site,
-  integrations: [sitemap(), react()],
+  integrations: [sitemap({ filter: (page) => !page.endsWith('/usage/') }), react()],
   // Static HTML, no client JavaScript unless a component asks for it.
   output: 'static',
   build: { inlineStylesheets: 'always' }, // one request for first paint

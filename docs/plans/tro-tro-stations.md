@@ -46,7 +46,7 @@ Leave out names with police, filling, fire, railway or a fuel brand, and roads s
 within 200 m when their distinctive words match. This has to happen in the source: the shared matcher only compares
 against _other_ sources, so it never sees two OSM records for one station.
 
-**Names.** Skip unnamed stations unless a route names them (step 2). Keep "Bus Station" and "Taxi Rank": with a town
+**Names.** Skip unnamed stations unless a route starts there (step 2). Keep "Bus Station" and "Taxi Rank": with a town
 beside them they are still useful.
 
 ## Step 2: destinations
@@ -54,9 +54,9 @@ beside them they are still useful.
 Build from `type=route` relations with `network=trô trô`.
 
 1. Take the first stop of each route. That is where the car loads.
-2. Attach it to a station within 100 m, or within 250 m if the names share a distinctive word. In the prototype 434 of
-   547 routes attach.
-3. Otherwise the first stop becomes a station itself, with the stop's OSM id as its source id. This adds 113.
+2. Attach it to a station within 100 m, or within 150 m if the names share a distinctive word. Loading bays are often
+   mapped by where their cars go, so the "Banana Inn" bay at Kaneshie becomes "Kaneshie (Banana Inn)".
+3. Otherwise the first stop becomes a station itself, with the stop's OSM id as its source id.
 4. Save each destination on the station:
 
 ```json

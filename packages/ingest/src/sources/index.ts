@@ -10,6 +10,7 @@ import osmFuel from './osm-fuel';
 import osmHealth from './osm-health';
 import osmLeisure from './osm-leisure';
 import osmPublic from './osm-public';
+import osmTransport from './osm-transport';
 import osmWorkspaces from './osm-workspaces';
 import osmWorship from './osm-worship';
 import overturePlaces, { overtureWorship } from './overture-places';
@@ -27,6 +28,7 @@ export const sources: Source[] = [
   osmCivic,
   osmCommunityServices,
   osmEveryday,
+  osmTransport,
   overturePlaces,
   overtureWorship,
   mohHealthFacilities,

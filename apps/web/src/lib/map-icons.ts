@@ -10,8 +10,10 @@ import bedDouble from 'lucide-static/icons/bed-double.svg?raw';
 import bookOpen from 'lucide-static/icons/book-open.svg?raw';
 import bookmark from 'lucide-static/icons/bookmark.svg?raw';
 import building2 from 'lucide-static/icons/building-2.svg?raw';
+import bus from 'lucide-static/icons/bus.svg?raw';
 import calendarDays from 'lucide-static/icons/calendar-days.svg?raw';
 import camera from 'lucide-static/icons/camera.svg?raw';
+import carTaxiFront from 'lucide-static/icons/car-taxi-front.svg?raw';
 import castle from 'lucide-static/icons/castle.svg?raw';
 import check from 'lucide-static/icons/check.svg?raw';
 import chevronDown from 'lucide-static/icons/chevron-down.svg?raw';
@@ -118,6 +120,8 @@ const SVGS: Record<string, string> = {
   'circle-minus': circleMinus,
   utensils,
   ellipsis,
+  bus,
+  'car-taxi-front': carTaxiFront,
 };
 
 type Theme = 'light' | 'dark';
@@ -166,6 +170,8 @@ const ICON_BY_CATEGORY: [string, string][] = [
   ['shopping.supermarket', 'shopping-cart'],
   ['shopping.', 'store'],
   ['transport.fuel_station', 'fuel'],
+  ['transport.taxi_rank', 'car-taxi-front'],
+  ['transport.', 'bus'],
   ['civic.library', 'book-open'],
   ['civic.park', 'trees'],
   ['civic.playground', 'trees'],

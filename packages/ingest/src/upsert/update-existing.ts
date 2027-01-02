@@ -38,9 +38,7 @@ export function isUnchanged(existing: ExistingRecord, record: SourceRecord, shar
 
   if (!sameRaw || missingAltNames(existing, record.altNames).length) return false;
 
-  if (shared) {
-    return Object.keys(record.attributes ?? {}).every((key) => key in existing.attributes);
-  }
+  if (shared) return stableJson(sharedAttributes(existing, record)) === stableJson(existing.attributes);
 
   const locked = new Set(existing.lockedFields);
 
@@ -56,8 +54,16 @@ function sameLocation(a: LngLat, b: LngLat): boolean {
   return a.lng === b.lng && a.lat === b.lat;
 }
 
+const REPLACED_ATTRIBUTES = ['destinations'];
+
+function sharedAttributes(existing: ExistingRecord, record: SourceRecord): Record<string, unknown> {
+  const replaced = Object.entries(record.attributes ?? {}).filter(([key]) => REPLACED_ATTRIBUTES.includes(key));
+
+  return { ...record.attributes, ...existing.attributes, ...Object.fromEntries(replaced) };
+}
+
 function attributeChange(existing: ExistingRecord, record: SourceRecord, shared: boolean) {
-  return shared ? { ...(record.attributes ?? {}), ...existing.attributes } : (record.attributes ?? {});
+  return shared ? sharedAttributes(existing, record) : (record.attributes ?? {});
 }
 
 // What this source may still set, once shared places and locked fields are left out.

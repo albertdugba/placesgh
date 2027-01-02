@@ -65,4 +65,13 @@ describe('isUnchanged', () => {
   test('a changed source coordinate is a change', () => {
     assert.equal(isUnchanged(existing(), record({ location: { lat: 5.61, lng: -0.2 } }), false), false);
   });
+
+  test('destinations on a shared place are replaced, while its other attributes are kept', () => {
+    const listed = existing({ attributes: { operator: 'GPRTU', destinations: [{ name: 'Osu' }] } });
+    const same = record({ attributes: { operator: 'PROTOA', destinations: [{ name: 'Osu' }] } });
+    const moved = record({ attributes: { destinations: [{ name: 'Madina' }] } });
+
+    assert.equal(isUnchanged(listed, same, true), true);
+    assert.equal(isUnchanged(listed, moved, true), false);
+  });
 });

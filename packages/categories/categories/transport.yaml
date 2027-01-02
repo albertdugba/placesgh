@@ -1,6 +1,19 @@
 - id: transport.lorry_station
   name: Lorry or tro-tro station
-  attributes: [destinations]
+  description: Where tro-tros and long-distance cars load
+  osm: { amenity: bus_station }
+  attributes: [destinations, operator]
+
+- id: transport.taxi_rank
+  name: Taxi rank
+  description: Where shared and hired taxis load
+  osm: { amenity: taxi }
+  attributes: [destinations, operator]
+
+- id: transport.coach_terminal
+  name: Coach terminal
+  description: Intercity bus company stations, such as STC, VIP, OA and Metro Mass
+  attributes: [operator]
 
 - id: transport.fuel_station
   name: Fuel station

@@ -24,6 +24,12 @@ const selectors = Object.entries(groups)
   .map(([key, types]) => `nwr["${key}"~"^(${Object.keys(types).join('|')})$"]["name"](area.gh);`)
   .join('\n');
 
+const PLACEHOLDER_NAME = /^(yes|no|none|unknown|unnamed)$/i;
+
+const NATURAL_WATER = /\b(streams?|rivers?|river\s?water|lagoons?|lakes?|ponds?|dams?)\b/i;
+
+const WATER_CATEGORIES = new Set(['civic.water_point', 'civic.water_well']);
+
 const attributes = [
   'access',
   'operator',
@@ -43,9 +49,12 @@ const attributes = [
   'recycling_type',
 ];
 
+const isOpenWater = (category: string, name: string) => WATER_CATEGORIES.has(category) && NATURAL_WATER.test(name);
+
 export function describeService(tags: Tags): OsmPlace | null {
   const name = tags.name?.trim();
-  if (!name || name.length < 2 || /^(private|no|staff|students|permit|restricted)$/i.test(tags.access ?? '')) return null;
+  if (!name || name.length < 2 || PLACEHOLDER_NAME.test(name)) return null;
+  if (/^(private|no|staff|students|permit|restricted)$/i.test(tags.access ?? '')) return null;
   if (tags.disused === 'yes' || tags.abandoned === 'yes' || tags.construction === 'yes') return null;
   if (tags.tourism || tags.healthcare || tags.shop || tags.emergency || tags.public_transport || tags.highway) return null;
   if (tags.amenity && !Object.hasOwn(groups.amenity!, tags.amenity)) return null;
@@ -54,6 +63,7 @@ export function describeService(tags: Tags): OsmPlace | null {
     const value = tags[key];
     if (!value || !Object.hasOwn(types, value)) continue;
     const base = types[value]!;
+    if (isOpenWater(base, name)) return null;
     const category = base.startsWith('food.') && /\bchop[ -]?bar\b/i.test(name) ? 'food.chop_bar' : base;
     return { name, category, attributes: pickTags(tags, attributes) };
   }

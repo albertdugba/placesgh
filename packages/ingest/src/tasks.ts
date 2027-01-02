@@ -2,6 +2,7 @@ import { assignAreas } from './areas/assign';
 import { importBoundaries } from './areas/boundaries';
 import { importLocalities } from './areas/localities';
 import { cleanUpTask } from './clean-up';
+import { communityServicesTask } from './community-services';
 import { ingestSource } from './ingest-source';
 import { publicPlacesTask } from './public-places';
 import { reviewedBatchTask } from './reviewed-batch';
@@ -22,6 +23,7 @@ export const tasks: Record<string, Task> = {
   'clean-up-2026-12': cleanUpTask,
   'public-places-2027-01': publicPlacesTask,
   'reviewed-places-2027-01': reviewedBatchTask,
+  'community-services-2027-01': communityServicesTask,
   ...sourceTasks,
 };
 

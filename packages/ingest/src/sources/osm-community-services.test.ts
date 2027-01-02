@@ -42,4 +42,13 @@ describe('community services', () => {
       expect(describeService({ name: 'Example', amenity: 'restaurant', ...tags })).toBeNull();
     }
   });
+  it('skips open water, which is not safe to send people to, and placeholder names', () => {
+    for (const name of ['Kornokli Stream', 'Kornokli Dam', 'Fosu Lagoon', 'Pleyo Riverwater Site', 'no']) {
+      expect(describeService({ name, amenity: 'drinking_water' })).toBeNull();
+    }
+  });
+  it('keeps taps and wells, and eateries named after water', () => {
+    expect(describeService({ name: 'Mechanized borehole tap', man_made: 'water_tap' })?.category).toBe('civic.water_point');
+    expect(describeService({ name: 'River View Restaurant', amenity: 'restaurant' })?.category).toBe('food.restaurant');
+  });
 });
